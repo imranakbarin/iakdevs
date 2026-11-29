@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-29T10:35:47.202Z",
+  "generated_at": "2026-11-29T19:22:33.592Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,12 +16,52 @@
   ],
   "stories": [
     {
-      "title": "Good News in History, November 29",
-      "url": "https://www.goodnewsnetwork.org/events061129/",
-      "source": "Good News Network",
-      "category": "Good news",
+      "title": "Blue Planet III shows thriving bluefin tuna",
+      "url": "https://www.bbc.co.uk/news/videos/cmewvnnwrrwxo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
+      "category": "Science",
       "tone": "light",
-      "published_at": "2026-11-29T08:00:00.000Z"
+      "published_at": "2026-11-29T12:31:23.000Z"
+    },
+    {
+      "title": "Huw Edwards says he sometimes regrets pleading guilty to making indecent images of children",
+      "url": "https://www.bbc.co.uk/news/articles/crp3evzxy71lo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-11-29T11:00:22.000Z"
+    },
+    {
+      "title": "Antonelli wins in Qatar despite offering victory to Russell",
+      "url": "https://www.bbc.co.uk/sport/formula1/articles/c3pw4v8z9p2yo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-11-29T18:40:36.000Z"
+    },
+    {
+      "title": "Review: VisionQuest is a satisfying end to WandaVision trilogy",
+      "url": "https://arstechnica.com/culture/2026/11/review-visionquest-is-a-satisfying-end-to-wandavision-trilogy/",
+      "source": "Ars Technica",
+      "category": "Technology",
+      "tone": "light",
+      "published_at": "2026-11-29T18:23:27.000Z"
+    },
+    {
+      "title": "Why solo dining is a rising self-care trend",
+      "url": "https://www.bbc.co.uk/news/articles/cw8dv11dp2yeo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-11-29T14:37:52.000Z"
+    },
+    {
+      "title": "About 2,000 migrants arrive in Crete by boat since Friday, Greek officials say",
+      "url": "https://www.bbc.co.uk/news/articles/c60rk0kgxklzo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-11-29T17:36:28.000Z"
     },
     {
       "title": "APOD: 2026 November 29 – Barnard 68: Dark Molecular Cloud",
@@ -32,60 +72,20 @@
       "published_at": "2026-11-29T05:05:00.000Z"
     },
     {
-      "title": "Huw Edwards says he sometimes regrets pleading guilty to making indecent images of children",
-      "url": "https://www.bbc.co.uk/news/articles/crp3evzxy71lo?at_medium=RSS&at_campaign=rss",
+      "title": "'No present quite like a book,' says Queen Camilla in open letter to nation",
+      "url": "https://www.bbc.co.uk/news/articles/cqm25dee40zxo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-11-29T02:37:22.000Z"
+      "published_at": "2026-11-28T22:03:14.000Z"
     },
     {
-      "title": "GB's Smith ends 'dream' captaincy as likely successor emerges",
-      "url": "https://www.bbc.co.uk/sport/tennis/articles/cqlym4j2g7evo?at_medium=RSS&at_campaign=rss",
+      "title": "Brilliant Bouaddi and Anderson impress - Arsenal v Man City player ratings",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqn7060pjkreo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-11-29T09:01:32.000Z"
-    },
-    {
-      "title": "Pensions and benefits services still down after 'cyber incident'",
-      "url": "https://www.bbc.co.uk/news/articles/cm1wrgqyq4d8o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-11-28T16:01:09.000Z"
-    },
-    {
-      "title": "I spend £200 a month on fancy meals by myself - would you dine solo?",
-      "url": "https://www.bbc.co.uk/news/articles/cw8dv11dp2yeo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-11-29T09:45:02.000Z"
-    },
-    {
-      "title": "Israeli leadership rivals begin talks to break election deadlock",
-      "url": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-11-29T09:15:55.000Z"
-    },
-    {
-      "title": "‘Worthless’ Chinese Coins in Shoebox Sell for $36k After Plumed Hat is Spotted – ‘The Ultimate Sleeper’",
-      "url": "https://www.goodnewsnetwork.org/worthless-chinese-coins-kept-in-shoebox-sell-for-36k/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-11-28T18:34:09.000Z"
-    },
-    {
-      "title": "Macy's Thanksgiving Day Parade returns for 100th year after historic postponement",
-      "url": "https://www.bbc.co.uk/news/articles/cm62pnnv5q4po?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-11-28T19:54:16.000Z"
+      "published_at": "2026-11-29T18:34:56.000Z"
     }
   ]
 }
