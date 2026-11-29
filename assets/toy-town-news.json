@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-28T20:59:43.759Z",
+  "generated_at": "2026-11-29T02:12:23.865Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -32,12 +32,12 @@
       "published_at": "2026-11-28T12:45:19.000Z"
     },
     {
-      "title": "Wales create ‘own buzz’ in front of empty seats",
-      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cm62pn9vnqygo?at_medium=RSS&at_campaign=rss",
+      "title": "What Farke is doing right at Leeds United",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cq7420v0ene3o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-11-28T20:16:24.000Z"
+      "published_at": "2026-11-29T00:02:04.000Z"
     },
     {
       "title": "Pensions and benefits services still down after 'cyber incident'",
@@ -80,12 +80,12 @@
       "published_at": "2026-11-28T12:30:41.000Z"
     },
     {
-      "title": "Joy for Wendigo's thousands of owners as he wins Gold Cup thriller at Newbury",
-      "url": "https://www.bbc.co.uk/sport/horse-racing/articles/cmze7wyxy9yjo?at_medium=RSS&at_campaign=rss",
+      "title": "How 'clever' Damsgaard picked apart Man Utd",
+      "url": "https://www.bbc.co.uk/sport/football/videos/crlyeqw8ve0lo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-11-28T20:11:43.000Z"
+      "published_at": "2026-11-29T00:02:01.000Z"
     }
   ]
 }
