@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-01T02:26:33.045Z",
+  "generated_at": "2026-12-01T21:23:50.973Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "Service Dog Receives ‘Dogtorate,’ for Helping Owner Through University",
-      "url": "https://www.goodnewsnetwork.org/assistance-dog-receives-dogtorate/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-11-30T19:16:36.000Z"
-    },
-    {
-      "title": "Hubble Studies Galaxy Similar to Milky Way",
-      "url": "https://www.nasa.gov/image-article/hubble-studies-galaxy-similar-to-milky-way/",
+      "title": "NASA Launches Foundation Model to Support Medical Research",
+      "url": "https://science.nasa.gov/science-research/biological-foundation-model-open-source/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-11-30T16:16:57.000Z"
+      "published_at": "2026-12-01T20:00:48.000Z"
     },
     {
-      "title": "Dirty Sanchez co-star 'overwhelmed' by support for Pancho ahead of funeral",
-      "url": "https://www.bbc.co.uk/news/articles/cmvg2vvjpwv6o?at_medium=RSS&at_campaign=rss",
+      "title": "Tributes paid to 'titan of British cinema' Sir Michael Caine",
+      "url": "https://www.bbc.co.uk/news/articles/cr89487pl9xyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-11-30T22:51:34.000Z"
+      "published_at": "2026-12-01T20:46:02.000Z"
     },
     {
-      "title": "Wu holds off Holt as Ding stuns Carter at UK Championship",
-      "url": "https://www.bbc.co.uk/sport/snooker/articles/cry490qk24xyo?at_medium=RSS&at_campaign=rss",
+      "title": "Freedman in talks over Forest sporting director job",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c65y190e0rnmo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-11-30T22:43:06.000Z"
+      "published_at": "2026-12-01T20:55:47.000Z"
     },
     {
-      "title": "How gaming chip maker Nvidia became an AI giant worth trillions – in charts",
-      "url": "https://www.bbc.co.uk/news/articles/cmlywr43871do?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
+      "title": "Germany's Isar Aerospace unveils plan for Europe's first super heavy rocket",
+      "url": "https://arstechnica.com/space/2026/12/germanys-isar-aerospace-unveils-plan-for-europes-first-super-heavy-rocket/",
+      "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-01T00:04:39.000Z"
+      "published_at": "2026-12-01T21:21:33.000Z"
     },
     {
-      "title": "Flights resume at Edinburgh Airport after 'scary' EasyJet plane incident",
-      "url": "https://www.bbc.co.uk/news/articles/cmy0ey401g65o?at_medium=RSS&at_campaign=rss",
+      "title": "Discount retailer Poundstretcher up for sale, boss tells staff",
+      "url": "https://www.bbc.co.uk/news/articles/c5kg7drm3gv0o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-11-30T18:40:42.000Z"
+      "published_at": "2026-12-01T18:19:26.000Z"
     },
     {
-      "title": "North Korea's Kim Jong Un heads to China for state visit",
-      "url": "https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo?at_medium=RSS&at_campaign=rss",
+      "title": "UN tells BBC it's ending support for third country migrants deported from US to Cameroon",
+      "url": "https://www.bbc.co.uk/news/articles/crgqxz05zz1jo?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-01T01:11:55.000Z"
+      "published_at": "2026-12-01T19:24:34.000Z"
     },
     {
-      "title": "London Cabbies Volunteer to Take Sick Children on Tour of the City’s Christmas Lights",
-      "url": "https://www.goodnewsnetwork.org/london-cabbies-volunteer-to-take-sick-children-on-tour-of-the-citys-christmas-lights/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-11-30T16:30:27.000Z"
-    },
-    {
-      "title": "Scientist, 100, protects rare plant 70 years on",
-      "url": "https://www.bbc.co.uk/news/articles/c6vg2vw4mee9o?at_medium=RSS&at_campaign=rss",
+      "title": "I was rescued by boat but heavy rain ruined my car",
+      "url": "https://www.bbc.co.uk/news/videos/cm1j69r7l102o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-11-30T06:09:29.000Z"
+      "published_at": "2026-12-01T15:28:54.000Z"
+    },
+    {
+      "title": "Sir Michael Caine: Extraordinary life of an icon of British cinema",
+      "url": "https://www.bbc.co.uk/news/articles/cqqnkze7xzwo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-01T18:32:36.000Z"
+    },
+    {
+      "title": "Briton Peace fined for riding through Tour of Flanders level crossing",
+      "url": "https://www.bbc.co.uk/sport/cycling/articles/c6j9my2y2j1no?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-01T20:17:13.000Z"
     }
   ]
 }
