@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-30T11:46:23.744Z",
+  "generated_at": "2026-12-01T02:26:33.045Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,12 +16,68 @@
   ],
   "stories": [
     {
-      "title": "Good News in History, November 30",
-      "url": "https://www.goodnewsnetwork.org/events061130/",
+      "title": "Service Dog Receives ‘Dogtorate,’ for Helping Owner Through University",
+      "url": "https://www.goodnewsnetwork.org/assistance-dog-receives-dogtorate/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-11-30T08:00:00.000Z"
+      "published_at": "2026-11-30T19:16:36.000Z"
+    },
+    {
+      "title": "Hubble Studies Galaxy Similar to Milky Way",
+      "url": "https://www.nasa.gov/image-article/hubble-studies-galaxy-similar-to-milky-way/",
+      "source": "NASA",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-11-30T16:16:57.000Z"
+    },
+    {
+      "title": "Dirty Sanchez co-star 'overwhelmed' by support for Pancho ahead of funeral",
+      "url": "https://www.bbc.co.uk/news/articles/cmvg2vvjpwv6o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-11-30T22:51:34.000Z"
+    },
+    {
+      "title": "Wu holds off Holt as Ding stuns Carter at UK Championship",
+      "url": "https://www.bbc.co.uk/sport/snooker/articles/cry490qk24xyo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-11-30T22:43:06.000Z"
+    },
+    {
+      "title": "How gaming chip maker Nvidia became an AI giant worth trillions – in charts",
+      "url": "https://www.bbc.co.uk/news/articles/cmlywr43871do?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
+      "category": "Technology",
+      "tone": "light",
+      "published_at": "2026-12-01T00:04:39.000Z"
+    },
+    {
+      "title": "Flights resume at Edinburgh Airport after 'scary' EasyJet plane incident",
+      "url": "https://www.bbc.co.uk/news/articles/cmy0ey401g65o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-11-30T18:40:42.000Z"
+    },
+    {
+      "title": "North Korea's Kim Jong Un heads to China for state visit",
+      "url": "https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-01T01:11:55.000Z"
+    },
+    {
+      "title": "London Cabbies Volunteer to Take Sick Children on Tour of the City’s Christmas Lights",
+      "url": "https://www.goodnewsnetwork.org/london-cabbies-volunteer-to-take-sick-children-on-tour-of-the-citys-christmas-lights/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-11-30T16:30:27.000Z"
     },
     {
       "title": "Scientist, 100, protects rare plant 70 years on",
@@ -30,62 +86,6 @@
       "category": "Science",
       "tone": "light",
       "published_at": "2026-11-30T06:09:29.000Z"
-    },
-    {
-      "title": "BBC Sound of 2027: Meet your new favourite artists",
-      "url": "https://www.bbc.co.uk/news/articles/ck1wr39prelgo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-11-30T09:29:47.000Z"
-    },
-    {
-      "title": "Cuthbert seeks golf with Murray & relishing Scotland's underdog status",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmd6136xyq19o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-11-30T11:30:21.000Z"
-    },
-    {
-      "title": "Three questions facing Nvidia's Jensen Huang as he appears before Congress",
-      "url": "https://www.bbc.co.uk/news/articles/c6174w90yr4eo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-11-30T10:17:10.000Z"
-    },
-    {
-      "title": "Chancellor to advise households to consider fixing energy prices ahead of January increase",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gnp924ed8o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-11-30T11:18:12.000Z"
-    },
-    {
-      "title": "Modi revives bill to dramatically redraw India's political map",
-      "url": "https://www.bbc.co.uk/news/articles/c3y0xk5488v9o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-11-30T10:07:27.000Z"
-    },
-    {
-      "title": "Tiny Vibrations Harnessed Inside Airplane Wings Could ‘Dramatically’ Cut Fuel Consumption",
-      "url": "https://www.goodnewsnetwork.org/tiny-vibrations-harnessed-inside-airplane-wings-could-dramatically-cut-fuel-cost/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-11-29T23:08:14.000Z"
-    },
-    {
-      "title": "APOD: 2026 November 30 – Supermoon Before Star Cluster",
-      "url": "https://science.nasa.gov/image-article/apod-2026-november-30-supermoon-before-star-cluster/",
-      "source": "NASA",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-11-30T05:05:00.000Z"
     }
   ]
 }
