@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-01T21:23:50.973Z",
+  "generated_at": "2026-12-02T17:31:16.398Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "NASA Launches Foundation Model to Support Medical Research",
-      "url": "https://science.nasa.gov/science-research/biological-foundation-model-open-source/",
+      "title": "Swimming spots 'not meeting minimum standards'",
+      "url": "https://www.bbc.co.uk/news/articles/cw1l0r29l337o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-12-02T16:38:35.000Z"
+    },
+    {
+      "title": "Hit songwriter Kamille to represent UK at Eurovision 2027",
+      "url": "https://www.bbc.co.uk/news/articles/crgqxzjyvlq7o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-02T17:23:59.000Z"
+    },
+    {
+      "title": "Parker thought career was over after positive drugs test",
+      "url": "https://www.bbc.co.uk/sport/boxing/articles/c65y19ej3n58o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-02T17:21:52.000Z"
+    },
+    {
+      "title": "How new materials can beat copper for internal chip wiring",
+      "url": "https://arstechnica.com/science/2026/12/building-nanowires-that-conduct-better-as-they-get-thinner/",
+      "source": "Ars Technica",
+      "category": "Technology",
+      "tone": "light",
+      "published_at": "2026-12-02T17:05:18.000Z"
+    },
+    {
+      "title": "Decision on Rosebank oil field likely to be pushed into next year",
+      "url": "https://www.bbc.co.uk/news/articles/ck7823xn27q9o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-12-02T17:11:36.000Z"
+    },
+    {
+      "title": "Chile judge frees French athletes held after posing at off-bounds geoglyph",
+      "url": "https://www.bbc.co.uk/news/articles/cqkg7dpwe4dgo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-02T16:57:18.000Z"
+    },
+    {
+      "title": "APOD: 2026 December 2 – The Curious Case of Abell 35",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-2-the-curious-case-of-abell-35/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-01T20:00:48.000Z"
+      "published_at": "2026-12-02T05:05:00.000Z"
     },
     {
-      "title": "Tributes paid to 'titan of British cinema' Sir Michael Caine",
+      "title": "Sir Michael Caine 'blew the doors off life': Royal Family leads tributes to acting legend",
       "url": "https://www.bbc.co.uk/news/articles/cr89487pl9xyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-01T20:46:02.000Z"
+      "published_at": "2026-12-02T16:49:54.000Z"
     },
     {
-      "title": "Freedman in talks over Forest sporting director job",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c65y190e0rnmo?at_medium=RSS&at_campaign=rss",
+      "title": "Edwards in Six Nations race as Ospreys seek cover",
+      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cwkgrmjmldxdo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-01T20:55:47.000Z"
-    },
-    {
-      "title": "Germany's Isar Aerospace unveils plan for Europe's first super heavy rocket",
-      "url": "https://arstechnica.com/space/2026/12/germanys-isar-aerospace-unveils-plan-for-europes-first-super-heavy-rocket/",
-      "source": "Ars Technica",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-12-01T21:21:33.000Z"
-    },
-    {
-      "title": "Discount retailer Poundstretcher up for sale, boss tells staff",
-      "url": "https://www.bbc.co.uk/news/articles/c5kg7drm3gv0o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-12-01T18:19:26.000Z"
-    },
-    {
-      "title": "UN tells BBC it's ending support for third country migrants deported from US to Cameroon",
-      "url": "https://www.bbc.co.uk/news/articles/crgqxz05zz1jo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-12-01T19:24:34.000Z"
-    },
-    {
-      "title": "I was rescued by boat but heavy rain ruined my car",
-      "url": "https://www.bbc.co.uk/news/videos/cm1j69r7l102o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-12-01T15:28:54.000Z"
-    },
-    {
-      "title": "Sir Michael Caine: Extraordinary life of an icon of British cinema",
-      "url": "https://www.bbc.co.uk/news/articles/cqqnkze7xzwo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-01T18:32:36.000Z"
-    },
-    {
-      "title": "Briton Peace fined for riding through Tour of Flanders level crossing",
-      "url": "https://www.bbc.co.uk/sport/cycling/articles/c6j9my2y2j1no?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-01T20:17:13.000Z"
+      "published_at": "2026-12-02T16:51:55.000Z"
     }
   ]
 }
