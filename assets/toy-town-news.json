@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-02T17:31:16.398Z",
+  "generated_at": "2026-12-03T19:36:02.356Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "Swimming spots 'not meeting minimum standards'",
-      "url": "https://www.bbc.co.uk/news/articles/cw1l0r29l337o?at_medium=RSS&at_campaign=rss",
+      "title": "Hard to Recycle PVC Plastic Turned into Valuable Engine Lubricants",
+      "url": "https://www.goodnewsnetwork.org/hard-to-recycle-pvc-plastic-turned-into-valuable-engine-lubricants/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-03T19:30:10.000Z"
+    },
+    {
+      "title": "How is El Niño impacting global weather?",
+      "url": "https://www.bbc.co.uk/news/videos/crz6qygx4n65o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-02T16:38:35.000Z"
+      "published_at": "2026-12-03T18:02:08.000Z"
     },
     {
-      "title": "Hit songwriter Kamille to represent UK at Eurovision 2027",
-      "url": "https://www.bbc.co.uk/news/articles/crgqxzjyvlq7o?at_medium=RSS&at_campaign=rss",
+      "title": "Pride and Prejudice director says new series is a 'huge responsibility'",
+      "url": "https://www.bbc.co.uk/news/articles/cv8e05d414l9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-02T17:23:59.000Z"
+      "published_at": "2026-12-03T19:01:39.000Z"
     },
     {
-      "title": "Parker thought career was over after positive drugs test",
-      "url": "https://www.bbc.co.uk/sport/boxing/articles/c65y19ej3n58o?at_medium=RSS&at_campaign=rss",
+      "title": "A bad month for VAR - but has it actually got worse?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cklyew1d45xjo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-02T17:21:52.000Z"
+      "published_at": "2026-12-03T19:02:55.000Z"
     },
     {
-      "title": "How new materials can beat copper for internal chip wiring",
-      "url": "https://arstechnica.com/science/2026/12/building-nanowires-that-conduct-better-as-they-get-thinner/",
+      "title": "NSA advises immediate transition to quantum-safe crypto. What you should know.",
+      "url": "https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/",
       "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-02T17:05:18.000Z"
+      "published_at": "2026-12-03T19:28:02.000Z"
     },
     {
-      "title": "Decision on Rosebank oil field likely to be pushed into next year",
-      "url": "https://www.bbc.co.uk/news/articles/ck7823xn27q9o?at_medium=RSS&at_campaign=rss",
+      "title": "Scottish Budget 2027-28: What could you be paying in tax?",
+      "url": "https://www.bbc.co.uk/news/articles/cw9876neegg6o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-02T17:11:36.000Z"
+      "published_at": "2026-12-03T19:07:34.000Z"
     },
     {
-      "title": "Chile judge frees French athletes held after posing at off-bounds geoglyph",
-      "url": "https://www.bbc.co.uk/news/articles/cqkg7dpwe4dgo?at_medium=RSS&at_campaign=rss",
+      "title": "Ethiopia backs plans for Prime Minister Abiy to become president",
+      "url": "https://www.bbc.co.uk/news/articles/cwkgrj32pmm1o?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-02T16:57:18.000Z"
+      "published_at": "2026-12-03T18:50:25.000Z"
     },
     {
-      "title": "APOD: 2026 December 2 – The Curious Case of Abell 35",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-2-the-curious-case-of-abell-35/",
+      "title": "Dolly Parton’s Final Prayer for Unity that Bono Just Shared with the World",
+      "url": "https://www.goodnewsnetwork.org/dolly-parton-bono-last-prayer-unity/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-03T15:47:45.000Z"
+    },
+    {
+      "title": "First Portion of NASA Hybrid Jet Engine Project Yields Successes",
+      "url": "https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-02T05:05:00.000Z"
-    },
-    {
-      "title": "Sir Michael Caine 'blew the doors off life': Royal Family leads tributes to acting legend",
-      "url": "https://www.bbc.co.uk/news/articles/cr89487pl9xyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-02T16:49:54.000Z"
-    },
-    {
-      "title": "Edwards in Six Nations race as Ospreys seek cover",
-      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cwkgrmjmldxdo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-02T16:51:55.000Z"
+      "published_at": "2026-12-03T18:00:00.000Z"
     }
   ]
 }
