@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-04T10:18:15.416Z",
+  "generated_at": "2026-12-04T19:45:08.639Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,44 +16,44 @@
   ],
   "stories": [
     {
-      "title": "National Trust buys block of land on Jurassic Coast",
-      "url": "https://www.bbc.co.uk/news/articles/c3y0x9141nd5o?at_medium=RSS&at_campaign=rss",
+      "title": "Reform deputy calls for transparency after zoo award",
+      "url": "https://www.bbc.co.uk/news/articles/c6x29095xnx0o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-04T09:58:48.000Z"
+      "published_at": "2026-12-04T17:37:23.000Z"
     },
     {
-      "title": "US 'concerned' by reported plans to extend BBC licence fee to streaming platforms",
-      "url": "https://www.bbc.co.uk/news/articles/cm5y1526nr29o?at_medium=RSS&at_campaign=rss",
+      "title": "Chris Hemsworth charged at by man at Avengers event",
+      "url": "https://www.bbc.co.uk/news/articles/ck9q8prpge2xo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-04T07:12:22.000Z"
+      "published_at": "2026-12-04T17:17:58.000Z"
     },
     {
-      "title": "ECB could block players from Afghanistan league",
-      "url": "https://www.bbc.co.uk/sport/cricket/articles/c9vg2d627gn6o?at_medium=RSS&at_campaign=rss",
+      "title": "Fans will start to trust me when Man Utd win games - Pochettino",
+      "url": "https://www.bbc.co.uk/sport/football/videos/c6zxv1xgyv08o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-04T09:58:59.000Z"
+      "published_at": "2026-12-04T18:49:00.000Z"
     },
     {
-      "title": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
-      "url": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
+      "title": "The European Space Agency is seeking its own human spaceflight program",
+      "url": "https://arstechnica.com/space/2026/12/the-european-space-agency-is-seeking-its-own-human-spaceflight-program/",
+      "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-04T07:16:32.000Z"
+      "published_at": "2026-12-04T18:27:06.000Z"
     },
     {
-      "title": "UK growth forecast upgraded for next year by OECD",
-      "url": "https://www.bbc.co.uk/news/articles/ckj05n9p4v3mo?at_medium=RSS&at_campaign=rss",
+      "title": "Race to find new home for town centre post office",
+      "url": "https://www.bbc.co.uk/news/videos/cwkgrjrmvyzmo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-04T10:02:13.000Z"
+      "published_at": "2026-12-04T18:04:45.000Z"
     },
     {
       "title": "From Adidas to the UN: Why mosaic art is fuelling a row between Morocco and Algeria",
@@ -61,31 +61,31 @@
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-04T09:35:40.000Z"
+      "published_at": "2026-12-04T16:52:39.000Z"
     },
     {
-      "title": "APOD: 2026 December 4 – Northern Mercury from BepiColombo",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
+      "title": "Artemis III Crew Inspects Orion",
+      "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-04T05:05:00.000Z"
+      "published_at": "2026-12-04T17:19:39.000Z"
     },
     {
-      "title": "I had chemo in a room with a picture of me on the wall, says comedian Rhod Gilbert",
-      "url": "https://www.bbc.co.uk/news/articles/c6808154en8go?at_medium=RSS&at_campaign=rss",
+      "title": "GB News loses legal challenge over £100,000 Ofcom fine",
+      "url": "https://www.bbc.co.uk/news/articles/cv0l3xd49n45o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-04T06:07:31.000Z"
+      "published_at": "2026-12-04T16:48:06.000Z"
     },
     {
-      "title": "First-round co-leader Mansell misses cut as McIlroy improves in Melbourne",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/cw05302jy1pro?at_medium=RSS&at_campaign=rss",
+      "title": "BBC to show Dundee & Aberdeen Scottish Cup ties",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9kgmkmnej5eo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-04T09:24:00.000Z"
+      "published_at": "2026-12-04T17:10:22.000Z"
     }
   ]
 }
