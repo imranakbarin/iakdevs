@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-04T19:45:08.639Z",
+  "generated_at": "2026-12-05T02:29:40.116Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,12 +16,12 @@
   ],
   "stories": [
     {
-      "title": "Reform deputy calls for transparency after zoo award",
-      "url": "https://www.bbc.co.uk/news/articles/c6x29095xnx0o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
+      "title": "Sols 5091-5096: The Little Camera That Could",
+      "url": "https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/",
+      "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-04T17:37:23.000Z"
+      "published_at": "2026-12-05T00:20:06.000Z"
     },
     {
       "title": "Chris Hemsworth charged at by man at Avengers event",
@@ -32,44 +32,44 @@
       "published_at": "2026-12-04T17:17:58.000Z"
     },
     {
-      "title": "Fans will start to trust me when Man Utd win games - Pochettino",
-      "url": "https://www.bbc.co.uk/sport/football/videos/c6zxv1xgyv08o?at_medium=RSS&at_campaign=rss",
+      "title": "Murphy calls foul on himself in classy display of sportsmanship",
+      "url": "https://www.bbc.co.uk/sport/snooker/videos/cw33gjemp461o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-04T18:49:00.000Z"
+      "published_at": "2026-12-05T00:51:24.000Z"
     },
     {
-      "title": "The European Space Agency is seeking its own human spaceflight program",
-      "url": "https://arstechnica.com/space/2026/12/the-european-space-agency-is-seeking-its-own-human-spaceflight-program/",
-      "source": "Ars Technica",
+      "title": "The biggest revelations of Jensen Huang's week in Washington",
+      "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-04T18:27:06.000Z"
+      "published_at": "2026-12-05T02:08:26.000Z"
     },
     {
-      "title": "Race to find new home for town centre post office",
-      "url": "https://www.bbc.co.uk/news/videos/cwkgrjrmvyzmo?at_medium=RSS&at_campaign=rss",
+      "title": "Warren Buffett made billions - here's what you can learn from his approach to money",
+      "url": "https://www.bbc.co.uk/news/articles/ck879lwz3xl9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-04T18:04:45.000Z"
+      "published_at": "2026-12-05T01:32:28.000Z"
     },
     {
-      "title": "From Adidas to the UN: Why mosaic art is fuelling a row between Morocco and Algeria",
-      "url": "https://www.bbc.co.uk/news/articles/cqkg7vww22rmo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
+      "title": "US F-16 fighter jet goes down near Strait of Hormuz",
+      "url": "https://www.dw.com/en/us-f-16-fighter-jet-goes-down-near-strait-of-hormuz/a-80147208?maca=en-rss-en-world-4025-xml-mrss",
+      "source": "DW",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-04T16:52:39.000Z"
+      "published_at": "2026-12-05T00:33:00.000Z"
     },
     {
-      "title": "Artemis III Crew Inspects Orion",
-      "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
-      "source": "NASA",
+      "title": "Reform deputy calls for transparency after zoo award",
+      "url": "https://www.bbc.co.uk/news/articles/c6x29095xnx0o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-04T17:19:39.000Z"
+      "published_at": "2026-12-04T17:37:23.000Z"
     },
     {
       "title": "GB News loses legal challenge over £100,000 Ofcom fine",
@@ -80,12 +80,12 @@
       "published_at": "2026-12-04T16:48:06.000Z"
     },
     {
-      "title": "BBC to show Dundee & Aberdeen Scottish Cup ties",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c9kgmkmnej5eo?at_medium=RSS&at_campaign=rss",
+      "title": "MK Dons beat League One rivals Wycombe to reach FA Cup third round",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cjx2rx365g73o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-04T17:10:22.000Z"
+      "published_at": "2026-12-04T23:36:57.000Z"
     }
   ]
 }
