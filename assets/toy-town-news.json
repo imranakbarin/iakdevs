@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-05T12:09:22.069Z",
+  "generated_at": "2026-12-05T20:38:07.776Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -32,15 +32,15 @@
       "published_at": "2026-12-05T01:00:02.000Z"
     },
     {
-      "title": "Burn extends Newcastle deal until summer of 2028",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cwzr50y6yj8do?at_medium=RSS&at_campaign=rss",
+      "title": "Norway mauling shows Wales' dream is long way off",
+      "url": "https://www.bbc.co.uk/sport/football/articles/crly5gjyd8w0o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-05T11:41:23.000Z"
+      "published_at": "2026-12-05T20:27:38.000Z"
     },
     {
-      "title": "TikTok pushed looksmaxxing, self-harm videos to fake teen accounts",
+      "title": "How TikTok turns teenage insecurity into an algorithmic rabbit hole",
       "url": "https://arstechnica.com/tech-policy/2026/12/tiktok-pushed-looksmaxxing-self-harm-videos-to-fake-teen-accounts/",
       "source": "Ars Technica",
       "category": "Technology",
@@ -48,12 +48,12 @@
       "published_at": "2026-12-05T12:00:40.000Z"
     },
     {
-      "title": "Thousands of toys on offer from £1 at charity sale",
-      "url": "https://www.bbc.co.uk/news/articles/cr8685y8q11qo?at_medium=RSS&at_campaign=rss",
+      "title": "Community cafe tackles food poverty and isolation",
+      "url": "https://www.bbc.co.uk/news/articles/c9ly4dnlyd5mo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-05T07:16:33.000Z"
+      "published_at": "2026-12-05T12:20:06.000Z"
     },
     {
       "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
@@ -61,7 +61,7 @@
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-05T11:20:56.000Z"
+      "published_at": "2026-12-05T19:04:15.000Z"
     },
     {
       "title": "APOD: 2026 December 5 – MESSENGER’s First Day",
@@ -80,12 +80,12 @@
       "published_at": "2026-12-04T17:17:58.000Z"
     },
     {
-      "title": "O'Neill 'confident' NI will qualify for Euro 2028",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6742wkpj459o?at_medium=RSS&at_campaign=rss",
+      "title": "Stalwarts McGregor & Forrest 'massive' for Celtic - but where is Hassan?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6zjr1mw81rjo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-05T10:17:27.000Z"
+      "published_at": "2026-12-05T20:17:11.000Z"
     }
   ]
 }
