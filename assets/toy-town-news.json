@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-07T02:37:44.620Z",
+  "generated_at": "2026-12-07T13:42:42.630Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -11,80 +11,81 @@
     "Ars Technica",
     "BBC Science",
     "BBC Culture",
-    "Good News Network"
+    "Good News Network",
+    "NASA"
   ],
   "stories": [
     {
-      "title": "Five celestial events to look out for this winter",
-      "url": "https://www.bbc.co.uk/weather/articles/cr15e70gwe20o?at_medium=RSS&at_campaign=rss",
+      "title": "Ferryboat Crew Plays Hero to Infant with Medical Emergency, Braving Weather When Others Wouldn’t",
+      "url": "https://www.goodnewsnetwork.org/ferryboat-crew-plays-hero-to-infant-with-medical-emergency-braving-weather-when-others-wouldnt/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-07T12:30:09.000Z"
+    },
+    {
+      "title": "Otters returning to Welsh rivers after 50 years",
+      "url": "https://www.bbc.co.uk/news/videos/cwx2e37m525lo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-06T09:49:06.000Z"
+      "published_at": "2026-12-07T10:51:08.000Z"
     },
     {
-      "title": "New plot lines and corners of Hogwarts – Harry Potter cast on the new TV show",
-      "url": "https://www.bbc.co.uk/news/articles/cq39g790rmngo?at_medium=RSS&at_campaign=rss",
+      "title": "Meghan shares rare Christmas message from Prince Archie and Princess Lilibet",
+      "url": "https://www.bbc.co.uk/news/videos/cve87jz4e2d8o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-07T01:20:04.000Z"
+      "published_at": "2026-12-07T07:08:58.000Z"
     },
     {
-      "title": "Were Sunderland 'lucky' with penalty decisions?",
-      "url": "https://www.bbc.co.uk/sport/football/videos/c539g3vmpxzzo?at_medium=RSS&at_campaign=rss",
+      "title": "'Lightning' Tate and 'unleashed' Virgil star in NFL best plays",
+      "url": "https://www.bbc.co.uk/sport/american-football/videos/cjkgkrxnv254o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-07T00:03:34.000Z"
+      "published_at": "2026-12-07T13:32:14.000Z"
     },
     {
-      "title": "India's chipmaking ambitions are taking off, but the real challenge is ahead",
-      "url": "https://www.bbc.co.uk/news/articles/c54gn3mwgx8no?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
+      "title": "SpaceX and Tesla abandon merger, can't agree on how much Tesla is worth",
+      "url": "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth/",
+      "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-07T00:28:13.000Z"
+      "published_at": "2026-12-07T13:20:40.000Z"
     },
     {
-      "title": "Will more budget airlines go bankrupt and ticket prices go up?",
-      "url": "https://www.bbc.co.uk/news/articles/cklyew7pg22go?at_medium=RSS&at_campaign=rss",
+      "title": "What this remote location reveals about your energy bills",
+      "url": "https://www.bbc.co.uk/news/videos/cqm25k82zgpdo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-07T00:05:38.000Z"
+      "published_at": "2026-12-07T13:11:04.000Z"
     },
     {
-      "title": "Eisenkot says he's ready to form Israeli government",
-      "url": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
+      "title": "Taliban crackdown forces Afghan women into informal jobs",
+      "url": "https://www.dw.com/en/taliban-crackdown-forces-afghan-women-into-informal-jobs/a-80159131?maca=en-rss-en-world-4025-xml-mrss",
+      "source": "DW",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-07T01:32:32.000Z"
+      "published_at": "2026-12-07T13:15:00.000Z"
     },
     {
-      "title": "Meet the goats soft-launching Scottish-grown cashmere",
-      "url": "https://www.bbc.co.uk/news/articles/cr4g1gx9d477o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
+      "title": "Good News in History, December 7",
+      "url": "https://www.goodnewsnetwork.org/events061207/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-07T08:00:00.000Z"
+    },
+    {
+      "title": "APOD: 2026 December 7 – Deep Andromeda",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-7-deep-andromeda/",
+      "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-06T08:02:46.000Z"
-    },
-    {
-      "title": "Criticism grows of potential BBC funding proposal as licence fee decision looms",
-      "url": "https://www.bbc.co.uk/news/articles/cw8dv58jd8n6o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-06T15:00:43.000Z"
-    },
-    {
-      "title": "Can anyone catch Arsenal in Premier League title race?",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cqx2edx53p8mo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-06T23:45:07.000Z"
+      "published_at": "2026-12-07T05:05:00.000Z"
     }
   ]
 }
