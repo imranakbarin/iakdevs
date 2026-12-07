@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T20:39:17.983Z",
+  "generated_at": "2026-12-07T02:37:44.620Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -11,18 +11,9 @@
     "Ars Technica",
     "BBC Science",
     "BBC Culture",
-    "Good News Network",
-    "NASA"
+    "Good News Network"
   ],
   "stories": [
-    {
-      "title": "Amazon Delivery Driver who Sang a Christmas Greeting to Doorbell Cam Gets Huge Surprise (MUST-SEE)",
-      "url": "https://www.goodnewsnetwork.org/amazon-driver-who-sang-christmas-greeting-to-camera-gets-huge-surprise/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-06T15:18:11.000Z"
-    },
     {
       "title": "Five celestial events to look out for this winter",
       "url": "https://www.bbc.co.uk/weather/articles/cr15e70gwe20o?at_medium=RSS&at_campaign=rss",
@@ -30,6 +21,54 @@
       "category": "Science",
       "tone": "light",
       "published_at": "2026-12-06T09:49:06.000Z"
+    },
+    {
+      "title": "New plot lines and corners of Hogwarts – Harry Potter cast on the new TV show",
+      "url": "https://www.bbc.co.uk/news/articles/cq39g790rmngo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-07T01:20:04.000Z"
+    },
+    {
+      "title": "Were Sunderland 'lucky' with penalty decisions?",
+      "url": "https://www.bbc.co.uk/sport/football/videos/c539g3vmpxzzo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-07T00:03:34.000Z"
+    },
+    {
+      "title": "India's chipmaking ambitions are taking off, but the real challenge is ahead",
+      "url": "https://www.bbc.co.uk/news/articles/c54gn3mwgx8no?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
+      "category": "Technology",
+      "tone": "light",
+      "published_at": "2026-12-07T00:28:13.000Z"
+    },
+    {
+      "title": "Will more budget airlines go bankrupt and ticket prices go up?",
+      "url": "https://www.bbc.co.uk/news/articles/cklyew7pg22go?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-12-07T00:05:38.000Z"
+    },
+    {
+      "title": "Eisenkot says he's ready to form Israeli government",
+      "url": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-07T01:32:32.000Z"
+    },
+    {
+      "title": "Meet the goats soft-launching Scottish-grown cashmere",
+      "url": "https://www.bbc.co.uk/news/articles/cr4g1gx9d477o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-12-06T08:02:46.000Z"
     },
     {
       "title": "Criticism grows of potential BBC funding proposal as licence fee decision looms",
@@ -40,52 +79,12 @@
       "published_at": "2026-12-06T15:00:43.000Z"
     },
     {
-      "title": "Hibs & Rangers ready for dry run before Hampden final",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cqx2x6k7n6d3o?at_medium=RSS&at_campaign=rss",
+      "title": "Can anyone catch Arsenal in Premier League title race?",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cqx2edx53p8mo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-06T20:19:00.000Z"
-    },
-    {
-      "title": "Prime Video drops Vought Rising trailer at CCXP Brazil",
-      "url": "https://arstechnica.com/culture/2026/12/prime-video-drops-vought-rising-trailer-at-ccxp-brazil/",
-      "source": "Ars Technica",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-12-06T17:29:12.000Z"
-    },
-    {
-      "title": "Burnham's meetings with Man City to be published 'shortly', minister says",
-      "url": "https://www.bbc.co.uk/news/articles/ckq6eq6l16zyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-12-06T12:58:27.000Z"
-    },
-    {
-      "title": "Gambian president wins third term in tight election",
-      "url": "https://www.bbc.co.uk/news/articles/cxq6ejrddn1vo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-12-06T18:53:33.000Z"
-    },
-    {
-      "title": "Teen Makes $20k Repairing and Reselling Gaming Consoles–And Learned it All on YouTube",
-      "url": "https://www.goodnewsnetwork.org/teen-makes-20k-repairing-and-reselling-gaming-consoles/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-06T13:28:11.000Z"
-    },
-    {
-      "title": "APOD: 2026 December 6: Parker: Sounds of the Solar Wind",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/",
-      "source": "NASA",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-12-06T05:05:00.000Z"
+      "published_at": "2026-12-06T23:45:07.000Z"
     }
   ]
 }
