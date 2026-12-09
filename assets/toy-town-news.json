@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-08T15:37:13.760Z",
+  "generated_at": "2026-12-09T01:54:32.639Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "'Serious concerns' over drone factory expansion plans",
-      "url": "https://www.bbc.co.uk/news/articles/cq4gnd4p5vnzo?at_medium=RSS&at_campaign=rss",
+      "title": "Celebrity Designer for Bravo Stars, Taylor Swift, Beyoncé Steps in After Viral Couple Loses Engagement Ring",
+      "url": "https://www.goodnewsnetwork.org/celebrity-jeweler-replaces-lost-engagement-ring/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-08T17:19:16.000Z"
+    },
+    {
+      "title": "E.coli levels cast doubt on River Thames super sewer's clean-up claims",
+      "url": "https://www.bbc.co.uk/news/articles/c6rmgpn9yyzjo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-08T11:07:32.000Z"
+      "published_at": "2026-12-09T01:21:51.000Z"
     },
     {
-      "title": "Lauren Laverne to step down as Desert Island Discs host",
-      "url": "https://www.bbc.co.uk/news/articles/cq0742k85kz9o?at_medium=RSS&at_campaign=rss",
+      "title": "Louise Minchin says she had toe amputations after Arctic challenge",
+      "url": "https://www.bbc.co.uk/news/articles/cmpdwp4pgvxvo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-08T15:17:25.000Z"
+      "published_at": "2026-12-08T22:15:19.000Z"
     },
     {
-      "title": "$1m plan for bare-knuckle 'Champions League'",
-      "url": "https://www.bbc.co.uk/sport/boxing/articles/c6x2814392j4o?at_medium=RSS&at_campaign=rss",
+      "title": "Loss to Barca shows how Man City have fallen behind - and they could fall further",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6j9mpvgwd9eo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-08T14:53:23.000Z"
+      "published_at": "2026-12-09T00:07:34.000Z"
     },
     {
-      "title": "Automakers say EV demand is weak. But are they making enough to find out?",
-      "url": "https://arstechnica.com/cars/2026/12/automakers-say-ev-demand-is-weak-but-are-they-making-enough-to-find-out/",
-      "source": "Ars Technica",
+      "title": "A resurgence for the soap that grows on trees",
+      "url": "https://www.bbc.co.uk/news/articles/cmx29j2918xro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-08T15:00:12.000Z"
+      "published_at": "2026-12-09T00:00:08.000Z"
     },
     {
-      "title": "'Don't go without', says council in festive food offer",
-      "url": "https://www.bbc.co.uk/news/articles/cmx27142y534o?at_medium=RSS&at_campaign=rss",
+      "title": "Millions of people will get a £10 Christmas bonus - who gets it and when?",
+      "url": "https://www.bbc.co.uk/news/articles/cv8e08le9z0eo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-08T13:56:50.000Z"
+      "published_at": "2026-12-09T00:00:11.000Z"
     },
     {
-      "title": "Germany treads carefully in 'de-risking' China partnership",
-      "url": "https://www.dw.com/en/germany-treads-carefully-in-de-risking-china-partnership/a-80169369?maca=en-rss-en-world-4025-xml-mrss",
-      "source": "DW",
+      "title": "Alexandria Ocasio-Cortez to run for Senate in 2028",
+      "url": "https://www.bbc.co.uk/news/articles/c6rmgpnrznwmo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-08T15:29:00.000Z"
+      "published_at": "2026-12-08T19:31:06.000Z"
     },
     {
-      "title": "APOD: 2026 December 8 – Carina Nebula Complex from Roman Space Telescope",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
+      "title": "After Child Called 911 Saying She Was Hungry, Police Officers Pool Money for Groceries",
+      "url": "https://www.goodnewsnetwork.org/244522-2/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-08T16:30:17.000Z"
+    },
+    {
+      "title": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
+      "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-08T08:16:43.000Z"
-    },
-    {
-      "title": "TRNSMT organisers axe Scotland's biggest music festival",
-      "url": "https://www.bbc.co.uk/news/articles/c9vg2zxj3l3vo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-08T14:34:49.000Z"
-    },
-    {
-      "title": "Loughnane equals record for Flat wins in calendar year",
-      "url": "https://www.bbc.co.uk/sport/horse-racing/articles/c3grep0z8y7wo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-08T14:47:36.000Z"
+      "published_at": "2026-12-08T22:09:10.000Z"
     }
   ]
 }
