@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-09T01:54:32.639Z",
+  "generated_at": "2026-12-09T14:59:25.497Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "Celebrity Designer for Bravo Stars, Taylor Swift, Beyoncé Steps in After Viral Couple Loses Engagement Ring",
-      "url": "https://www.goodnewsnetwork.org/celebrity-jeweler-replaces-lost-engagement-ring/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-08T17:19:16.000Z"
-    },
-    {
-      "title": "E.coli levels cast doubt on River Thames super sewer's clean-up claims",
-      "url": "https://www.bbc.co.uk/news/articles/c6rmgpn9yyzjo?at_medium=RSS&at_campaign=rss",
+      "title": "Tiny footprints lead to new nests of the elusive dormouse",
+      "url": "https://www.bbc.co.uk/news/articles/cmz742w13v29o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-09T01:21:51.000Z"
+      "published_at": "2026-12-09T11:25:28.000Z"
     },
     {
-      "title": "Louise Minchin says she had toe amputations after Arctic challenge",
-      "url": "https://www.bbc.co.uk/news/articles/cmpdwp4pgvxvo?at_medium=RSS&at_campaign=rss",
+      "title": "'Please keep the secrets of Avengers: Doomsday', directors tell fans",
+      "url": "https://www.bbc.co.uk/news/articles/c3x291kjrwqpo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-08T22:15:19.000Z"
+      "published_at": "2026-12-09T14:13:06.000Z"
     },
     {
-      "title": "Loss to Barca shows how Man City have fallen behind - and they could fall further",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6j9mpvgwd9eo?at_medium=RSS&at_campaign=rss",
+      "title": "Concern or defiance? Man City fans' verdict on the club they love",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm9d73e63ydxo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-09T00:07:34.000Z"
+      "published_at": "2026-12-09T13:36:11.000Z"
     },
     {
-      "title": "A resurgence for the soap that grows on trees",
-      "url": "https://www.bbc.co.uk/news/articles/cmx29j2918xro?at_medium=RSS&at_campaign=rss",
+      "title": "Anthropic tries to block Claude AI from being used to crack security systems",
+      "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Technology",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-09T00:00:08.000Z"
+      "published_at": "2026-12-09T13:08:04.000Z"
     },
     {
-      "title": "Millions of people will get a £10 Christmas bonus - who gets it and when?",
-      "url": "https://www.bbc.co.uk/news/articles/cv8e08le9z0eo?at_medium=RSS&at_campaign=rss",
+      "title": "How could you get a £10 Christmas bonus?",
+      "url": "https://www.bbc.co.uk/news/videos/ck9d7327qj26o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-09T00:00:11.000Z"
+      "published_at": "2026-12-09T14:56:28.000Z"
     },
     {
-      "title": "Alexandria Ocasio-Cortez to run for Senate in 2028",
-      "url": "https://www.bbc.co.uk/news/articles/c6rmgpnrznwmo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
+      "title": "Rohingya fear return to Myanmar as Malaysia ramps up deportations",
+      "url": "https://www.dw.com/en/rohingya-fear-return-to-myanmar-as-malaysia-ramps-up-deportations/a-80181444?maca=en-rss-en-world-4025-xml-mrss",
+      "source": "DW",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-08T19:31:06.000Z"
+      "published_at": "2026-12-09T14:31:00.000Z"
     },
     {
-      "title": "After Child Called 911 Saying She Was Hungry, Police Officers Pool Money for Groceries",
-      "url": "https://www.goodnewsnetwork.org/244522-2/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-08T16:30:17.000Z"
-    },
-    {
-      "title": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
-      "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/",
+      "title": "APOD: 2026 December 9 – Gaia Discovers Thousands of Potential Exoplanets",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-08T22:09:10.000Z"
+      "published_at": "2026-12-09T05:05:00.000Z"
+    },
+    {
+      "title": "Burnham refuses to rule out options including household levy to fund BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-09T13:41:20.000Z"
+    },
+    {
+      "title": "Aussie star Caslick '100% open' to Red Roses switch",
+      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/c60qj22k0980o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-09T13:18:52.000Z"
     }
   ]
 }
