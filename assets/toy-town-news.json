@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-09T14:59:25.497Z",
+  "generated_at": "2026-12-10T05:46:33.000Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "Tiny footprints lead to new nests of the elusive dormouse",
-      "url": "https://www.bbc.co.uk/news/articles/cmz742w13v29o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-12-09T11:25:28.000Z"
-    },
-    {
-      "title": "'Please keep the secrets of Avengers: Doomsday', directors tell fans",
-      "url": "https://www.bbc.co.uk/news/articles/c3x291kjrwqpo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-09T14:13:06.000Z"
-    },
-    {
-      "title": "Concern or defiance? Man City fans' verdict on the club they love",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm9d73e63ydxo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-09T13:36:11.000Z"
-    },
-    {
-      "title": "Anthropic tries to block Claude AI from being used to crack security systems",
-      "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-12-09T13:08:04.000Z"
-    },
-    {
-      "title": "How could you get a £10 Christmas bonus?",
-      "url": "https://www.bbc.co.uk/news/videos/ck9d7327qj26o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-12-09T14:56:28.000Z"
-    },
-    {
-      "title": "Rohingya fear return to Myanmar as Malaysia ramps up deportations",
-      "url": "https://www.dw.com/en/rohingya-fear-return-to-myanmar-as-malaysia-ramps-up-deportations/a-80181444?maca=en-rss-en-world-4025-xml-mrss",
-      "source": "DW",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-12-09T14:31:00.000Z"
-    },
-    {
-      "title": "APOD: 2026 December 9 – Gaia Discovers Thousands of Potential Exoplanets",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/",
+      "title": "APOD: 2026 December 10 – Toward the Galactic Center Roman",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-09T05:05:00.000Z"
+      "published_at": "2026-12-10T05:05:00.000Z"
     },
     {
-      "title": "Burnham refuses to rule out options including household levy to fund BBC",
+      "title": "'It doesn't feel real yet': Robert Pattinson on Bond - as he makes his Dune debut",
+      "url": "https://www.bbc.co.uk/news/articles/cm879qxlp57qo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-09T22:53:02.000Z"
+    },
+    {
+      "title": "Cordina - the hometown hero backed by Joshua",
+      "url": "https://www.bbc.co.uk/sport/boxing/articles/c84gn5xrpey6o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-10T04:16:42.000Z"
+    },
+    {
+      "title": "More kids on Instagram and TikTok than before Australia's social media ban, survey shows",
+      "url": "https://www.bbc.co.uk/news/articles/c64gn0jqnp09o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
+      "category": "Technology",
+      "tone": "light",
+      "published_at": "2026-12-10T03:04:24.000Z"
+    },
+    {
+      "title": "Can $34,000 buy you a decent job in China? This family thought so",
+      "url": "https://www.bbc.co.uk/news/articles/cwx2e13md5k8o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-12-09T23:05:22.000Z"
+    },
+    {
+      "title": "Watch the moment Diana's iconic 'revenge dress' sells for $5.8m",
+      "url": "https://www.bbc.co.uk/news/videos/c6d91p4x35ngo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-09T16:55:04.000Z"
+    },
+    {
+      "title": "2027 'virtually certain' to be world's hottest on record, says Met Office",
+      "url": "https://www.bbc.co.uk/weather/articles/c95y1ez21rmjo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-12-10T00:31:09.000Z"
+    },
+    {
+      "title": "Authorities warn adding BBC levy to council tax could see non-payment rise",
       "url": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-09T13:41:20.000Z"
+      "published_at": "2026-12-09T22:27:25.000Z"
     },
     {
-      "title": "Aussie star Caslick '100% open' to Red Roses switch",
-      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/c60qj22k0980o?at_medium=RSS&at_campaign=rss",
+      "title": "Arsenal equal unwanted 63-year record as winless run goes on",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmy0x20j9kq7o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-09T13:18:52.000Z"
+      "published_at": "2026-12-10T00:19:27.000Z"
     }
   ]
 }
