@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-10T05:46:33.000Z",
+  "generated_at": "2026-12-10T22:58:33.205Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "APOD: 2026 December 10 – Toward the Galactic Center Roman",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
-      "source": "NASA",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-12-10T05:05:00.000Z"
-    },
-    {
-      "title": "'It doesn't feel real yet': Robert Pattinson on Bond - as he makes his Dune debut",
-      "url": "https://www.bbc.co.uk/news/articles/cm879qxlp57qo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-09T22:53:02.000Z"
-    },
-    {
-      "title": "Cordina - the hometown hero backed by Joshua",
-      "url": "https://www.bbc.co.uk/sport/boxing/articles/c84gn5xrpey6o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-10T04:16:42.000Z"
-    },
-    {
-      "title": "More kids on Instagram and TikTok than before Australia's social media ban, survey shows",
-      "url": "https://www.bbc.co.uk/news/articles/c64gn0jqnp09o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-12-10T03:04:24.000Z"
-    },
-    {
-      "title": "Can $34,000 buy you a decent job in China? This family thought so",
-      "url": "https://www.bbc.co.uk/news/articles/cwx2e13md5k8o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-12-09T23:05:22.000Z"
-    },
-    {
-      "title": "Watch the moment Diana's iconic 'revenge dress' sells for $5.8m",
-      "url": "https://www.bbc.co.uk/news/videos/c6d91p4x35ngo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-12-09T16:55:04.000Z"
-    },
-    {
-      "title": "2027 'virtually certain' to be world's hottest on record, says Met Office",
-      "url": "https://www.bbc.co.uk/weather/articles/c95y1ez21rmjo?at_medium=RSS&at_campaign=rss",
+      "title": "BBC Inside Science",
+      "url": "https://www.bbc.co.uk/sounds/play/w3ct978q?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-10T00:31:09.000Z"
+      "published_at": "2026-12-10T21:00:00.000Z"
     },
     {
-      "title": "Authorities warn adding BBC levy to council tax could see non-payment rise",
-      "url": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
+      "title": "Spoken-word ode to M62 becomes first performance artwork to win Turner Prize",
+      "url": "https://www.bbc.co.uk/news/articles/c65y1z0rmxdgo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-09T22:27:25.000Z"
+      "published_at": "2026-12-10T19:57:46.000Z"
     },
     {
-      "title": "Arsenal equal unwanted 63-year record as winless run goes on",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmy0x20j9kq7o?at_medium=RSS&at_campaign=rss",
+      "title": "Khelif considered quitting boxing after Olympic gender row",
+      "url": "https://www.bbc.co.uk/sport/boxing/articles/cqe85jnz0054o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-10T00:19:27.000Z"
+      "published_at": "2026-12-10T22:30:49.000Z"
+    },
+    {
+      "title": "NIH director says \"Havana syndrome\" research was manipulated, unethical",
+      "url": "https://arstechnica.com/health/2026/12/nih-director-says-havana-syndrome-research-was-manipulated-unethical/",
+      "source": "Ars Technica",
+      "category": "Technology",
+      "tone": "light",
+      "published_at": "2026-12-10T22:31:22.000Z"
+    },
+    {
+      "title": "Huang says Nvidia will overhaul chip sales model amid smuggling concerns",
+      "url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-12-10T21:17:19.000Z"
+    },
+    {
+      "title": "Looking back at the career of American Pie singer Don McLean",
+      "url": "https://www.bbc.co.uk/news/videos/c95y1zjd23r0o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-10T22:16:10.000Z"
+    },
+    {
+      "title": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
+      "url": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/",
+      "source": "NASA",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-12-10T16:30:00.000Z"
+    },
+    {
+      "title": "AI firms want Australia to change copyright laws - artists are crying foul",
+      "url": "https://www.bbc.co.uk/news/articles/cq9vwjr4mrgko?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-10T19:28:58.000Z"
+    },
+    {
+      "title": "Ex-UFC fighters charged with match-fixing",
+      "url": "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/c3vg2qd49488o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-10T22:28:56.000Z"
     }
   ]
 }
