@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-10T22:58:33.205Z",
+  "generated_at": "2026-12-11T12:06:12.930Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "BBC Inside Science",
-      "url": "https://www.bbc.co.uk/sounds/play/w3ct978q?at_medium=RSS&at_campaign=rss",
+      "title": "Rangers Rescue Elephant Calf from Elephant Calf-Sized Crevice, Reuniting it with Mom",
+      "url": "https://www.goodnewsnetwork.org/rangers-rescue-elephant-calf-from-elephant-calf-sized-crevice-reuniting-it-with-mom/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-10T20:30:15.000Z"
+    },
+    {
+      "title": "Riverbank hero finds pulling up invasive plants 'extremely satisfying'",
+      "url": "https://www.bbc.co.uk/news/articles/c38x028kqwvno?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-10T21:00:00.000Z"
+      "published_at": "2026-12-11T09:28:48.000Z"
     },
     {
-      "title": "Spoken-word ode to M62 becomes first performance artwork to win Turner Prize",
-      "url": "https://www.bbc.co.uk/news/articles/c65y1z0rmxdgo?at_medium=RSS&at_campaign=rss",
+      "title": "Clash over Beast Games filming new series in Rome's Colosseum",
+      "url": "https://www.bbc.co.uk/news/articles/cqn0d7njnw0jo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-10T19:57:46.000Z"
+      "published_at": "2026-12-11T11:14:21.000Z"
     },
     {
-      "title": "Khelif considered quitting boxing after Olympic gender row",
-      "url": "https://www.bbc.co.uk/sport/boxing/articles/cqe85jnz0054o?at_medium=RSS&at_campaign=rss",
+      "title": "There is fire in my belly to get better - Kildunne",
+      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/ck792y8289xgo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-10T22:30:49.000Z"
+      "published_at": "2026-12-11T11:18:31.000Z"
     },
     {
-      "title": "NIH director says \"Havana syndrome\" research was manipulated, unethical",
-      "url": "https://arstechnica.com/health/2026/12/nih-director-says-havana-syndrome-research-was-manipulated-unethical/",
-      "source": "Ars Technica",
+      "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
+      "url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-10T22:31:22.000Z"
+      "published_at": "2026-12-11T11:15:53.000Z"
     },
     {
-      "title": "Huang says Nvidia will overhaul chip sales model amid smuggling concerns",
-      "url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
+      "title": "UK economy stalls in October but overall growth robust",
+      "url": "https://www.bbc.co.uk/news/articles/c34gnyrvexzpo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-10T21:17:19.000Z"
+      "published_at": "2026-12-11T10:07:51.000Z"
     },
     {
-      "title": "Looking back at the career of American Pie singer Don McLean",
-      "url": "https://www.bbc.co.uk/news/videos/c95y1zjd23r0o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
+      "title": "What is a US government shutdown?",
+      "url": "https://www.dw.com/en/what-is-a-us-government-shutdown/a-71119963?maca=en-rss-en-world-4025-xml-mrss",
+      "source": "DW",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-10T22:16:10.000Z"
+      "published_at": "2026-12-11T10:09:00.000Z"
     },
     {
-      "title": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
-      "url": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/",
+      "title": "Country’s Few Remaining Old-Growth Oak Forests Protected from Logging After Rapid Fundraiser",
+      "url": "https://www.goodnewsnetwork.org/countrys-few-remaining-old-growth-oak-forests-protected-from-logging-after-rapid-fundraiser/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-10T16:00:57.000Z"
+    },
+    {
+      "title": "APOD: 2026 December 11 – Galaxies in the Furnace",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-11-galaxies-in-the-furnace/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-10T16:30:00.000Z"
-    },
-    {
-      "title": "AI firms want Australia to change copyright laws - artists are crying foul",
-      "url": "https://www.bbc.co.uk/news/articles/cq9vwjr4mrgko?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-10T19:28:58.000Z"
-    },
-    {
-      "title": "Ex-UFC fighters charged with match-fixing",
-      "url": "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/c3vg2qd49488o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-10T22:28:56.000Z"
+      "published_at": "2026-12-11T05:05:00.000Z"
     }
   ]
 }
