@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-11T12:06:12.930Z",
+  "generated_at": "2026-12-12T05:56:11.420Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -11,81 +11,80 @@
     "Ars Technica",
     "BBC Science",
     "BBC Culture",
-    "Good News Network",
-    "NASA"
+    "Good News Network"
   ],
   "stories": [
     {
-      "title": "Rangers Rescue Elephant Calf from Elephant Calf-Sized Crevice, Reuniting it with Mom",
-      "url": "https://www.goodnewsnetwork.org/rangers-rescue-elephant-calf-from-elephant-calf-sized-crevice-reuniting-it-with-mom/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-10T20:30:15.000Z"
-    },
-    {
-      "title": "Riverbank hero finds pulling up invasive plants 'extremely satisfying'",
-      "url": "https://www.bbc.co.uk/news/articles/c38x028kqwvno?at_medium=RSS&at_campaign=rss",
+      "title": "Rare bats get £260k home renovation to protect species",
+      "url": "https://www.bbc.co.uk/news/articles/c6y80dn9xkdyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-11T09:28:48.000Z"
+      "published_at": "2026-12-11T23:01:13.000Z"
     },
     {
-      "title": "Clash over Beast Games filming new series in Rome's Colosseum",
-      "url": "https://www.bbc.co.uk/news/articles/cqn0d7njnw0jo?at_medium=RSS&at_campaign=rss",
+      "title": "First look at Ruth Jones and Steve Speirs comedy '35 years in the making'",
+      "url": "https://www.bbc.co.uk/news/articles/crpdwp031jn5o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-11T11:14:21.000Z"
+      "published_at": "2026-12-11T18:08:17.000Z"
     },
     {
-      "title": "There is fire in my belly to get better - Kildunne",
-      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/ck792y8289xgo?at_medium=RSS&at_campaign=rss",
+      "title": "Joshua outpoints Fury as anticlimactic showdown ends in jeers",
+      "url": "https://www.bbc.co.uk/sport/boxing/articles/cry86e9jv18wo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-11T11:18:31.000Z"
+      "published_at": "2026-12-12T04:32:38.000Z"
     },
     {
-      "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
-      "url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
+      "title": "Ryanair reports data breach, affecting half a million passengers",
+      "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Technology",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-11T11:15:53.000Z"
+      "published_at": "2026-12-12T00:28:04.000Z"
     },
     {
-      "title": "UK economy stalls in October but overall growth robust",
-      "url": "https://www.bbc.co.uk/news/articles/c34gnyrvexzpo?at_medium=RSS&at_campaign=rss",
+      "title": "Drivers charged up to 12p more per litre for petrol in 'blackspots'",
+      "url": "https://www.bbc.co.uk/news/articles/cky97rvwd9eyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-11T10:07:51.000Z"
+      "published_at": "2026-12-11T13:47:05.000Z"
     },
     {
-      "title": "What is a US government shutdown?",
-      "url": "https://www.dw.com/en/what-is-a-us-government-shutdown/a-71119963?maca=en-rss-en-world-4025-xml-mrss",
-      "source": "DW",
+      "title": "Senate passes funding bill to avert US government shutdown",
+      "url": "https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-11T10:09:00.000Z"
+      "published_at": "2026-12-12T03:54:14.000Z"
     },
     {
-      "title": "Country’s Few Remaining Old-Growth Oak Forests Protected from Logging After Rapid Fundraiser",
-      "url": "https://www.goodnewsnetwork.org/countrys-few-remaining-old-growth-oak-forests-protected-from-logging-after-rapid-fundraiser/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-10T16:00:57.000Z"
-    },
-    {
-      "title": "APOD: 2026 December 11 – Galaxies in the Furnace",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-11-galaxies-in-the-furnace/",
-      "source": "NASA",
+      "title": "Will there be clear skies for the peak of the Geminid meteor shower?",
+      "url": "https://www.bbc.co.uk/weather/articles/c6ge3pj23qe1o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-11T05:05:00.000Z"
+      "published_at": "2026-12-11T17:06:23.000Z"
+    },
+    {
+      "title": "God, drugs and rock 'n' roll - the true meanings behind Don McLean's American Pie",
+      "url": "https://www.bbc.co.uk/news/articles/cm8792v3zn8lo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-11T14:55:06.000Z"
+    },
+    {
+      "title": "Joshua beats Fury as Cardiff superfight ends in boos",
+      "url": "https://www.bbc.co.uk/sport/boxing/videos/crd619jj0dl0o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-12T04:30:10.000Z"
     }
   ]
 }
