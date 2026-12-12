@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-12T05:56:11.420Z",
+  "generated_at": "2026-12-12T22:22:41.600Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -11,80 +11,81 @@
     "Ars Technica",
     "BBC Science",
     "BBC Culture",
-    "Good News Network"
+    "Good News Network",
+    "NASA"
   ],
   "stories": [
     {
-      "title": "Rare bats get £260k home renovation to protect species",
+      "title": "Freshwater Fish Populations Increased Over Last 1/4 Century, ‘Encouraging’ Numbers From England’s Rivers",
+      "url": "https://www.goodnewsnetwork.org/freshwater-fish-populations-increased-over-last-1-4-century-in-england/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-12T19:00:25.000Z"
+    },
+    {
+      "title": "Rare bats get £260,000 home renovation to protect species",
       "url": "https://www.bbc.co.uk/news/articles/c6y80dn9xkdyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-11T23:01:13.000Z"
+      "published_at": "2026-12-12T07:12:44.000Z"
     },
     {
-      "title": "First look at Ruth Jones and Steve Speirs comedy '35 years in the making'",
-      "url": "https://www.bbc.co.uk/news/articles/crpdwp031jn5o?at_medium=RSS&at_campaign=rss",
+      "title": "I'd rather sing Welsh anthem, says Katherine Jenkins after Fury v Joshua",
+      "url": "https://www.bbc.co.uk/news/articles/cqn4enddgg4wo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-11T18:08:17.000Z"
+      "published_at": "2026-12-12T19:07:21.000Z"
     },
     {
-      "title": "Joshua outpoints Fury as anticlimactic showdown ends in jeers",
-      "url": "https://www.bbc.co.uk/sport/boxing/articles/cry86e9jv18wo?at_medium=RSS&at_campaign=rss",
+      "title": "Munster win at Bristol after spell with 12 men",
+      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cq782y2jjg32o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-12T04:32:38.000Z"
+      "published_at": "2026-12-12T22:10:48.000Z"
     },
     {
-      "title": "Ryanair reports data breach, affecting half a million passengers",
-      "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
+      "title": "For sale: Custom space program, ready to launch",
+      "url": "https://arstechnica.com/space/2026/12/for-sale-custom-space-program-ready-to-launch/",
+      "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-12T00:28:04.000Z"
+      "published_at": "2026-12-12T12:11:14.000Z"
     },
     {
-      "title": "Drivers charged up to 12p more per litre for petrol in 'blackspots'",
-      "url": "https://www.bbc.co.uk/news/articles/cky97rvwd9eyo?at_medium=RSS&at_campaign=rss",
+      "title": "Free kids' Christmas events at 'challenging time'",
+      "url": "https://www.bbc.co.uk/news/articles/cqx2wd0rxzjlo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-11T13:47:05.000Z"
+      "published_at": "2026-12-12T09:17:46.000Z"
     },
     {
-      "title": "Senate passes funding bill to avert US government shutdown",
-      "url": "https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&at_campaign=rss",
+      "title": "Belgium's prime minister resigns after failed budget negotiations",
+      "url": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-12T03:54:14.000Z"
+      "published_at": "2026-12-12T19:03:04.000Z"
     },
     {
-      "title": "Will there be clear skies for the peak of the Geminid meteor shower?",
-      "url": "https://www.bbc.co.uk/weather/articles/c6ge3pj23qe1o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
+      "title": "Blind Boy Creates First Track Records for 8-yo Age Group So Other Kids Could Set a Goal",
+      "url": "https://www.goodnewsnetwork.org/blind-boy-creates-first-track-records-for-8-yo-age-group/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-12T16:00:46.000Z"
+    },
+    {
+      "title": "APOD: 2026 December 12 – Phaethon’s Brood",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
+      "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-11T17:06:23.000Z"
-    },
-    {
-      "title": "God, drugs and rock 'n' roll - the true meanings behind Don McLean's American Pie",
-      "url": "https://www.bbc.co.uk/news/articles/cm8792v3zn8lo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-11T14:55:06.000Z"
-    },
-    {
-      "title": "Joshua beats Fury as Cardiff superfight ends in boos",
-      "url": "https://www.bbc.co.uk/sport/boxing/videos/crd619jj0dl0o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-12T04:30:10.000Z"
+      "published_at": "2026-12-12T05:05:00.000Z"
     }
   ]
 }
