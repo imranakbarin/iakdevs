@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-12T22:22:41.600Z",
+  "generated_at": "2026-12-13T10:01:44.102Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,36 +16,28 @@
   ],
   "stories": [
     {
-      "title": "Freshwater Fish Populations Increased Over Last 1/4 Century, ‘Encouraging’ Numbers From England’s Rivers",
-      "url": "https://www.goodnewsnetwork.org/freshwater-fish-populations-increased-over-last-1-4-century-in-england/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-12T19:00:25.000Z"
-    },
-    {
-      "title": "Rare bats get £260,000 home renovation to protect species",
-      "url": "https://www.bbc.co.uk/news/articles/c6y80dn9xkdyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
+      "title": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
+      "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-12T07:12:44.000Z"
+      "published_at": "2026-12-13T05:05:00.000Z"
     },
     {
-      "title": "I'd rather sing Welsh anthem, says Katherine Jenkins after Fury v Joshua",
-      "url": "https://www.bbc.co.uk/news/articles/cqn4enddgg4wo?at_medium=RSS&at_campaign=rss",
+      "title": "Pride and Prejudice fans fired-up over 'feminist' scene - how far is too far when reinventing a classic?",
+      "url": "https://www.bbc.co.uk/news/articles/cmr4gpre6pxxo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-12T19:07:21.000Z"
+      "published_at": "2026-12-13T02:21:28.000Z"
     },
     {
-      "title": "Munster win at Bristol after spell with 12 men",
-      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cq782y2jjg32o?at_medium=RSS&at_campaign=rss",
+      "title": "Australia grind out draw in first Test with New Zealand",
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/cqdr1vr5eyk3o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-12T22:10:48.000Z"
+      "published_at": "2026-12-13T09:01:28.000Z"
     },
     {
       "title": "For sale: Custom space program, ready to launch",
@@ -56,36 +48,44 @@
       "published_at": "2026-12-12T12:11:14.000Z"
     },
     {
-      "title": "Free kids' Christmas events at 'challenging time'",
-      "url": "https://www.bbc.co.uk/news/articles/cqx2wd0rxzjlo?at_medium=RSS&at_campaign=rss",
+      "title": "'Everything seems to be three times dearer' - how to keep Christmas affordable",
+      "url": "https://www.bbc.co.uk/news/articles/ckjwj413jdv5o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-12T09:17:46.000Z"
+      "published_at": "2026-12-13T07:12:23.000Z"
     },
     {
-      "title": "Belgium's prime minister resigns after failed budget negotiations",
-      "url": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss",
+      "title": "'My world fell apart' - Cuban migrant deported by US to Central African Republic",
+      "url": "https://www.bbc.co.uk/news/videos/cq4gn63p2d35o?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-12T19:03:04.000Z"
+      "published_at": "2026-12-13T04:13:21.000Z"
     },
     {
-      "title": "Blind Boy Creates First Track Records for 8-yo Age Group So Other Kids Could Set a Goal",
-      "url": "https://www.goodnewsnetwork.org/blind-boy-creates-first-track-records-for-8-yo-age-group/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-12T16:00:46.000Z"
-    },
-    {
-      "title": "APOD: 2026 December 12 – Phaethon’s Brood",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
-      "source": "NASA",
+      "title": "Escaped tiger recaptured alive in India after a week on loose",
+      "url": "https://www.bbc.co.uk/news/articles/c6eq4ee2e997o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-12T05:05:00.000Z"
+      "published_at": "2026-12-13T02:25:54.000Z"
+    },
+    {
+      "title": "Michael Palin 'not sure truce is possible' over John Cleese and Eric Idle feud",
+      "url": "https://www.bbc.co.uk/news/articles/cj752gxznryxo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-13T00:28:39.000Z"
+    },
+    {
+      "title": "Have Hayes' once-intimidating USA lost their aura?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cq4gn396924zo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-13T08:42:42.000Z"
     }
   ]
 }
