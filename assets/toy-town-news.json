@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-14T01:58:51.052Z",
+  "generated_at": "2026-12-14T17:36:09.616Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "She Planted a Front-Yard Garden and Ended Up Growing a Community",
-      "url": "https://www.goodnewsnetwork.org/she-planted-a-front-yard-garden-and-ended-up-growing-a-community/",
+      "title": "Historic Hawaiian Land Once Designated for a Luxury Resort Is Now a Permanent Preserve",
+      "url": "https://www.goodnewsnetwork.org/hawaiian-land-preserve-hanalei/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-13T18:00:08.000Z"
+      "published_at": "2026-12-14T17:02:06.000Z"
     },
     {
-      "title": "What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma",
-      "url": "https://www.bbc.co.uk/news/articles/cwyvd0j1ml0lo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-12-14T01:09:17.000Z"
-    },
-    {
-      "title": "Michael Palin 'not sure truce is possible' over John Cleese and Eric Idle feud",
-      "url": "https://www.bbc.co.uk/news/articles/cj752gxznryxo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-14T01:07:44.000Z"
-    },
-    {
-      "title": "'Positive and brave' - have Arsenal got their confidence back?",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cmwy8z61dwwzo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-13T23:44:16.000Z"
-    },
-    {
-      "title": "Should India's bank customers be worried about their money?",
-      "url": "https://www.bbc.co.uk/news/articles/c6lym1534vj5o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-12-13T23:34:11.000Z"
-    },
-    {
-      "title": "'There's no stigma in asking': How to split the cost of Christmas dinner without falling out",
-      "url": "https://www.bbc.co.uk/news/articles/cm62p4rgnndeo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-12-14T00:01:45.000Z"
-    },
-    {
-      "title": "Can India's rare earth industry challenge China's dominance?",
-      "url": "https://www.dw.com/en/can-india-s-rare-earth-industry-challenge-china-s-dominance/a-80191198?maca=en-rss-en-world-4025-xml-mrss",
-      "source": "DW",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-12-13T14:33:00.000Z"
-    },
-    {
-      "title": "California Opens World’s Largest Wildlife Crossing Over 10-Lane Highway to Make Way for Lions",
-      "url": "https://www.goodnewsnetwork.org/ca-opens-worlds-largest-wildlife-crossing-over-10-lane-highway/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-13T15:00:18.000Z"
-    },
-    {
-      "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
-      "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+      "title": "NASA Data to Discovery Challenge",
+      "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-13T16:59:26.000Z"
+      "published_at": "2026-12-14T14:44:48.000Z"
+    },
+    {
+      "title": "Eamonn Holmes remembered as 'titan of broadcasting' at his funeral",
+      "url": "https://www.bbc.co.uk/news/articles/c5zjrzgm3evgo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-14T15:08:00.000Z"
+    },
+    {
+      "title": "Six-game ban is sad and weird - Springboks' Erasmus",
+      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cwp9d3pem08zo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-14T16:25:43.000Z"
+    },
+    {
+      "title": "Thought regular cars were extinct? The Nissan Sentra says otherwise.",
+      "url": "https://arstechnica.com/cars/2026/12/thought-regular-cars-were-extinct-the-nissan-sentra-says-otherwise/",
+      "source": "Ars Technica",
+      "category": "Technology",
+      "tone": "light",
+      "published_at": "2026-12-14T17:20:58.000Z"
+    },
+    {
+      "title": "What's happening with BP's sell-off in the North Sea?",
+      "url": "https://www.bbc.co.uk/news/videos/cm5y15w1x743o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-12-14T14:38:35.000Z"
+    },
+    {
+      "title": "When dialogue takes courage: DW in Tanzania",
+      "url": "https://www.dw.com/en/when-dialogue-takes-courage-dw-in-tanzania/a-80198269?maca=en-rss-en-world-4025-xml-mrss",
+      "source": "DW",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-14T15:12:00.000Z"
+    },
+    {
+      "title": "Off-Duty Plow Driver Leads Ambulance Carrying Newborn 50 Miles Through Idaho Snowstorm (WATCH)",
+      "url": "https://www.goodnewsnetwork.org/off-duty-plow-driver-leads-ambulance-carrying-newborn-50-miles-through-idaho-snowstorm-watch/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-14T16:30:04.000Z"
+    },
+    {
+      "title": "Geminid meteor shower peaks in one of the most active displays of the year",
+      "url": "https://www.bbc.co.uk/weather/articles/c6ge3pj23qe1o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-12-14T08:12:34.000Z"
     }
   ]
 }
