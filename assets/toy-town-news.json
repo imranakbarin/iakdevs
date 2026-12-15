@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-14T17:36:09.616Z",
+  "generated_at": "2026-12-15T14:04:06.555Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "Historic Hawaiian Land Once Designated for a Luxury Resort Is Now a Permanent Preserve",
-      "url": "https://www.goodnewsnetwork.org/hawaiian-land-preserve-hanalei/",
+      "title": "Mother Dingo Flags Down Motorist to Help Rescue Her Pup, Buried Alive",
+      "url": "https://www.goodnewsnetwork.org/mother-dingo-flags-down-motorist-to-help-rescue-her-pup-buried-alive/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-14T17:02:06.000Z"
+      "published_at": "2026-12-15T12:38:42.000Z"
     },
     {
-      "title": "NASA Data to Discovery Challenge",
-      "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
-      "source": "NASA",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-12-14T14:44:48.000Z"
-    },
-    {
-      "title": "Eamonn Holmes remembered as 'titan of broadcasting' at his funeral",
-      "url": "https://www.bbc.co.uk/news/articles/c5zjrzgm3evgo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-14T15:08:00.000Z"
-    },
-    {
-      "title": "Six-game ban is sad and weird - Springboks' Erasmus",
-      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cwp9d3pem08zo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-14T16:25:43.000Z"
-    },
-    {
-      "title": "Thought regular cars were extinct? The Nissan Sentra says otherwise.",
-      "url": "https://arstechnica.com/cars/2026/12/thought-regular-cars-were-extinct-the-nissan-sentra-says-otherwise/",
-      "source": "Ars Technica",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-12-14T17:20:58.000Z"
-    },
-    {
-      "title": "What's happening with BP's sell-off in the North Sea?",
-      "url": "https://www.bbc.co.uk/news/videos/cm5y15w1x743o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-12-14T14:38:35.000Z"
-    },
-    {
-      "title": "When dialogue takes courage: DW in Tanzania",
-      "url": "https://www.dw.com/en/when-dialogue-takes-courage-dw-in-tanzania/a-80198269?maca=en-rss-en-world-4025-xml-mrss",
-      "source": "DW",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-12-14T15:12:00.000Z"
-    },
-    {
-      "title": "Off-Duty Plow Driver Leads Ambulance Carrying Newborn 50 Miles Through Idaho Snowstorm (WATCH)",
-      "url": "https://www.goodnewsnetwork.org/off-duty-plow-driver-leads-ambulance-carrying-newborn-50-miles-through-idaho-snowstorm-watch/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-14T16:30:04.000Z"
-    },
-    {
-      "title": "Geminid meteor shower peaks in one of the most active displays of the year",
-      "url": "https://www.bbc.co.uk/weather/articles/c6ge3pj23qe1o?at_medium=RSS&at_campaign=rss",
+      "title": "Water firms to cut bills by £209m over poor performance, Ofwat says",
+      "url": "https://www.bbc.co.uk/news/articles/c5y4j3v7eydeo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-14T08:12:34.000Z"
+      "published_at": "2026-12-15T13:46:54.000Z"
+    },
+    {
+      "title": "Clare Balding named as new Desert Island Discs presenter",
+      "url": "https://www.bbc.co.uk/news/articles/cmkg5kngejlwo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-15T13:04:13.000Z"
+    },
+    {
+      "title": "Fury-Joshua watched by 21m - fewer than Paul-Joshua fight",
+      "url": "https://www.bbc.co.uk/sport/boxing/articles/c5pv9g4k7384o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-15T13:19:41.000Z"
+    },
+    {
+      "title": "Ars is looking to hire a senior AI reporter—apply if that's you!",
+      "url": "https://arstechnica.com/staff/2026/12/ars-is-looking-to-hire-a-senior-ai-reporter-apply-if-thats-you/",
+      "source": "Ars Technica",
+      "category": "Technology",
+      "tone": "light",
+      "published_at": "2026-12-15T13:30:27.000Z"
+    },
+    {
+      "title": "Millions of drivers face possible payment delays after car finance compensation scheme axed",
+      "url": "https://www.bbc.co.uk/news/articles/crq5vn2nw4jyo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-12-15T13:58:14.000Z"
+    },
+    {
+      "title": "Will tougher EU trade rules change Southeast Asia?",
+      "url": "https://www.dw.com/en/will-tougher-eu-trade-rules-change-southeast-asia/a-80229847?maca=en-rss-en-world-4025-xml-mrss",
+      "source": "DW",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-15T13:52:00.000Z"
+    },
+    {
+      "title": "Good News in History, December 15",
+      "url": "https://www.goodnewsnetwork.org/events061215/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-15T08:00:00.000Z"
+    },
+    {
+      "title": "Hubble Reveals the Darker Side of Star Formation",
+      "url": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/",
+      "source": "NASA",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-12-15T13:25:33.000Z"
     }
   ]
 }
