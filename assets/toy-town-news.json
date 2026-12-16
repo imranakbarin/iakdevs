@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-16T07:00:23.046Z",
+  "generated_at": "2026-12-16T18:03:27.823Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -15,76 +15,76 @@
   ],
   "stories": [
     {
-      "title": "Scientists Help Tobacco Turn Over New Leaf as a Producer of Critical Chemo Drug",
-      "url": "https://www.goodnewsnetwork.org/scientists-help-tobacco-turn-over-new-leaf-as-a-producer-of-critical-chemo-drug/",
+      "title": "First Responders Execute Daring Road Tunnel Rescue Moments Before Massive Fireball",
+      "url": "https://www.goodnewsnetwork.org/first-responders-execute-daring-road-tunnel-rescue-moments-before-massive-fireball/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-15T19:30:52.000Z"
+      "published_at": "2026-12-16T16:44:29.000Z"
     },
     {
-      "title": "Europe votes to develop independent astronaut programme",
-      "url": "https://www.bbc.co.uk/news/articles/cv0l3dzx1y0go?at_medium=RSS&at_campaign=rss",
+      "title": "Charting a comeback for one of Scotland's rarest birds",
+      "url": "https://www.bbc.co.uk/news/videos/c6205r54e8lqo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-15T16:49:01.000Z"
+      "published_at": "2026-12-16T16:45:38.000Z"
     },
     {
-      "title": "Channel 4 boss denies Huw Edwards film was dropped over 'reputational concerns'",
-      "url": "https://www.bbc.co.uk/news/articles/cmy0erk5yw1eo?at_medium=RSS&at_campaign=rss",
+      "title": "Messy politics of funding the BBC far from over",
+      "url": "https://www.bbc.co.uk/news/articles/c699ezl09n8xo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-15T18:51:50.000Z"
+      "published_at": "2026-12-16T16:01:41.000Z"
     },
     {
-      "title": "The visually impaired 'climbing nerd' whose summit keeps getting higher",
-      "url": "https://www.bbc.co.uk/sport/sport-climbing/articles/cm1ewy04gw17o?at_medium=RSS&at_campaign=rss",
+      "title": "Watford owner Pozzo in talks to sell Championship club",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmz6q559xn6xo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-16T06:44:15.000Z"
+      "published_at": "2026-12-16T17:59:05.000Z"
     },
     {
-      "title": "'Deepfake' among 100 new AI terms developed for BSL users",
-      "url": "https://www.bbc.co.uk/news/articles/c6kg7leedxvlo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
+      "title": "Google’s hard stance on AI search in schools just cost it $1 billion",
+      "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
+      "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-16T06:21:05.000Z"
+      "published_at": "2026-12-16T17:49:10.000Z"
     },
     {
-      "title": "'December is our harvest' - the traders making hay at the busiest time of year",
-      "url": "https://www.bbc.co.uk/news/articles/cmjrewnzlnd5o?at_medium=RSS&at_campaign=rss",
+      "title": "Travelodge criticised for ending bookings for rough sleepers",
+      "url": "https://www.bbc.co.uk/news/articles/c91436106dleo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-16T06:42:32.000Z"
+      "published_at": "2026-12-16T14:12:01.000Z"
     },
     {
-      "title": "Doomsday for Doomsday: Critics pan Marvel's Avengers reunion",
-      "url": "https://www.bbc.co.uk/news/articles/cvkg5k91lj10o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
+      "title": "India-US trade deal: What's at stake for the Indian economy?",
+      "url": "https://www.dw.com/en/india-us-trade-deal-what-s-at-stake-for-the-indian-economy/a-80240648?maca=en-rss-en-world-4025-xml-mrss",
+      "source": "DW",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-16T04:54:22.000Z"
+      "published_at": "2026-12-16T14:27:00.000Z"
     },
     {
-      "title": "Archeologists Follow Old Looters’ Tunnels to a Pair of Unopened Mayan Tombs and a Big Discovery",
-      "url": "https://www.goodnewsnetwork.org/archeologists-follow-old-looters-tunnels-to-a-pair-of-unopened-mayan-tombs-and-a-big-discovery/",
+      "title": "Food Banks Nationwide See Millions of Dollars After Mackenzie Scott’s Record $1 Billion Donation",
+      "url": "https://www.goodnewsnetwork.org/mackenzie-scott-feeding-america-food-banks/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-15T14:30:33.000Z"
+      "published_at": "2026-12-16T16:05:41.000Z"
     },
     {
-      "title": "Ursid meteor shower to light up the night sky this week",
-      "url": "https://www.bbc.co.uk/weather/articles/cq99ed887zpro?at_medium=RSS&at_campaign=rss",
+      "title": "Galaxy discovery casts light on how stars form",
+      "url": "https://www.bbc.co.uk/news/articles/c8p3v0l3v1zko?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-15T16:26:57.000Z"
+      "published_at": "2026-12-16T16:10:04.000Z"
     }
   ]
 }
