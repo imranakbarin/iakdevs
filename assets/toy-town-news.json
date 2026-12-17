@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-17T00:16:13.908Z",
+  "generated_at": "2026-12-17T06:10:15.170Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -24,52 +24,52 @@
       "published_at": "2026-12-16T16:44:29.000Z"
     },
     {
-      "title": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim",
-      "url": "https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/",
+      "title": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-16T23:03:19.000Z"
+      "published_at": "2026-12-17T05:05:00.000Z"
     },
     {
-      "title": "'We had a great chat': New Harry Potter on meeting Daniel Radcliffe",
-      "url": "https://www.bbc.co.uk/news/videos/cqn83d823z4no?at_medium=RSS&at_campaign=rss",
+      "title": "Robert Pattinson will be 'a rock star James Bond', director says",
+      "url": "https://www.bbc.co.uk/news/articles/cqx2x8xd72nyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-16T19:41:08.000Z"
+      "published_at": "2026-12-17T01:07:04.000Z"
     },
     {
-      "title": "'Special' Nyoni impresses as youngsters bring excitement back to Anfield",
-      "url": "https://www.bbc.co.uk/sport/football/articles/ckp800ld82mpo?at_medium=RSS&at_campaign=rss",
+      "title": "Evans named BBC Wales Sports Personality of the Year 2026",
+      "url": "https://www.bbc.co.uk/sport/motorsport/articles/c6rmg0mx341po?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-16T23:56:54.000Z"
+      "published_at": "2026-12-17T06:00:20.000Z"
     },
     {
-      "title": "Nvidia boss Huang admitted more sexual encounters with foreigners during closed hearing",
+      "title": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress",
       "url": "https://www.bbc.co.uk/news/articles/crly5ke0gx7eo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Technology",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-16T22:33:13.000Z"
+      "published_at": "2026-12-17T00:18:13.000Z"
     },
     {
-      "title": "My £83 a year pension forecast was a shock - it's never too late to start saving",
-      "url": "https://www.bbc.co.uk/news/articles/c63rg228pjrpo?at_medium=RSS&at_campaign=rss",
+      "title": "'The moment I realised I couldn't feed my family'",
+      "url": "https://www.bbc.co.uk/news/articles/c69vzv4g1y7go?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-17T00:10:30.000Z"
+      "published_at": "2026-12-17T06:09:28.000Z"
     },
     {
-      "title": "'They give us joy' - Millions of migrating monarch butterflies arrive in Mexico",
-      "url": "https://www.bbc.co.uk/news/videos/cqy8004g4xd8o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
+      "title": "Security Council continues to be in deadlock over next UN chief",
+      "url": "https://www.dw.com/en/security-council-continues-to-be-in-deadlock-over-next-un-chief/a-80246496?maca=en-rss-en-world-4025-xml-mrss",
+      "source": "DW",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-16T21:19:43.000Z"
+      "published_at": "2026-12-17T03:41:00.000Z"
     },
     {
       "title": "Food Banks Nationwide See Millions of Dollars After Mackenzie Scott’s Record $1 Billion Donation",
@@ -80,12 +80,12 @@
       "published_at": "2026-12-16T16:05:41.000Z"
     },
     {
-      "title": "Charting a comeback for one of Scotland's rarest birds",
-      "url": "https://www.bbc.co.uk/news/videos/c6205r54e8lqo?at_medium=RSS&at_campaign=rss",
+      "title": "UK to have warmest year ever in 2026, Met Office says",
+      "url": "https://www.bbc.co.uk/news/articles/cmvg269xzpppo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-16T16:45:38.000Z"
+      "published_at": "2026-12-17T00:51:09.000Z"
     }
   ]
 }
