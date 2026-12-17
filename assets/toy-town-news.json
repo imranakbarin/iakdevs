@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-17T19:05:25.446Z",
+  "generated_at": "2026-12-17T22:51:46.186Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,20 +16,20 @@
   ],
   "stories": [
     {
-      "title": "Meet the 105-Year-Old Prom Queen. See How Her Community Came Together to Celebrate her Big Day",
-      "url": "https://www.goodnewsnetwork.org/105-year-old-winter-wonderland-prom-germantown/",
+      "title": "Key ‘Missing Link’ Now Connects Belgium-Sized Area of Jaguar Habitat, Containing Over 1,000 Cats",
+      "url": "https://www.goodnewsnetwork.org/key-missing-link-now-connects-belgium-sized-area-of-jaguar-habitat-containing-over-1000-cats/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-17T15:22:24.000Z"
+      "published_at": "2026-12-17T19:30:42.000Z"
     },
     {
-      "title": "Northern Coalsack Nebula",
-      "url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
+      "title": "Curiosity Blog, Sols 5097–5103: Flaky Layers and a Sprinkling of Dark Pebbles",
+      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5097-5103-flaky-layers-and-a-sprinkling-of-dark-pebbles/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-17T17:13:58.000Z"
+      "published_at": "2026-12-17T22:05:52.000Z"
     },
     {
       "title": "Comedian Rhod Gilbert paid off my overdraft, says BBC's Elis James",
@@ -40,44 +40,44 @@
       "published_at": "2026-12-17T18:31:52.000Z"
     },
     {
-      "title": "F1 dream 'not finished' for IndyCar recruit Dunne",
-      "url": "https://www.bbc.co.uk/sport/motorsport/articles/ckwy99593lx8o?at_medium=RSS&at_campaign=rss",
+      "title": "Man City to face Everton, Liverpool land Palace in EFL Cup semis",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cklyeeld5eg3o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-17T18:14:55.000Z"
+      "published_at": "2026-12-17T22:30:26.000Z"
     },
     {
-      "title": "TikTok fined $2 billion—largest yet under strict EU tech law",
-      "url": "https://arstechnica.com/tech-policy/2026/12/tiktok-fined-2-billion-largest-yet-under-strict-eu-tech-law/",
+      "title": "OpenAI reportedly delays smart speaker as it mulls potential business use",
+      "url": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/",
       "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-17T18:46:25.000Z"
+      "published_at": "2026-12-17T21:45:45.000Z"
     },
     {
-      "title": "Christmas joy for Poundland workers after jobs are saved",
-      "url": "https://www.bbc.co.uk/news/videos/ckjwjjyy3v8yo?at_medium=RSS&at_campaign=rss",
+      "title": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
+      "url": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-17T18:35:47.000Z"
+      "published_at": "2026-12-17T20:47:12.000Z"
     },
     {
-      "title": "Key moments: Lutnick grilled in Senate over Nvidia chips",
-      "url": "https://www.bbc.co.uk/news/videos/c5dj118z222eo?at_medium=RSS&at_campaign=rss",
+      "title": "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
+      "url": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-17T18:36:14.000Z"
+      "published_at": "2026-12-17T21:20:29.000Z"
     },
     {
-      "title": "Congress Clears Way for Pet Shelters to Receive Donations That Would Otherwise Be Thrown Out",
-      "url": "https://www.goodnewsnetwork.org/congress-clears-way-for-pet-shelters-to-receive-donations-that-would-otherwise-be-thrown-out/",
+      "title": "Meet the 105-Year-Old Prom Queen. See How Her Community Came Together to Celebrate her Big Day",
+      "url": "https://www.goodnewsnetwork.org/105-year-old-winter-wonderland-prom-germantown/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-17T14:00:31.000Z"
+      "published_at": "2026-12-17T15:22:24.000Z"
     },
     {
       "title": "BBC Inside Science",
@@ -85,7 +85,7 @@
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-17T17:00:00.000Z"
+      "published_at": "2026-12-17T21:00:00.000Z"
     }
   ]
 }
