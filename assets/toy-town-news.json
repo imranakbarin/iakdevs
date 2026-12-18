@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-18T16:19:57.153Z",
+  "generated_at": "2026-12-18T21:12:11.112Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,20 +16,20 @@
   ],
   "stories": [
     {
-      "title": "Critically-Endangered Crocodile Reintroduction Celebrated as ‘Miracle on the Orinoco’",
-      "url": "https://www.goodnewsnetwork.org/critically-endangered-crocodile-reintroduction-celebrated-as-miracle-on-the-orinoco/",
+      "title": "‘Built by Galileo’–the Newly-Discovered Words Changing the History of the Telescope",
+      "url": "https://www.goodnewsnetwork.org/built-by-galileo-the-newly-discovered-words-changing-the-history-of-the-telescope/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-18T14:00:32.000Z"
+      "published_at": "2026-12-18T16:30:28.000Z"
     },
     {
-      "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
-      "url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
+      "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
+      "url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-18T15:42:24.000Z"
+      "published_at": "2026-12-18T20:21:49.000Z"
     },
     {
       "title": "US fans enjoy 'Dunesday' as blockbuster films released on same day",
@@ -45,15 +45,15 @@
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-18T16:18:24.000Z"
+      "published_at": "2026-12-18T21:00:50.000Z"
     },
     {
-      "title": "Smartphones have been two-handed devices for years—wide foldables make it official",
-      "url": "https://arstechnica.com/gadgets/2026/12/smartphones-have-been-two-handed-devices-for-years-wide-foldables-make-it-official/",
+      "title": "Here's the roadmap for Starship's first flight from Florida's Space Coast",
+      "url": "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/",
       "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-18T15:47:52.000Z"
+      "published_at": "2026-12-18T21:06:44.000Z"
     },
     {
       "title": "Bee Network fares frozen for whole of 2027",
@@ -64,20 +64,20 @@
       "published_at": "2026-12-18T15:54:49.000Z"
     },
     {
-      "title": "German states back commission to assess possible ban on far-right AfD",
-      "url": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
+      "title": "UN peacekeepers to phase out Lebanon withdrawal over next year",
+      "url": "https://www.bbc.co.uk/news/articles/c65y1yde4ke1o?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-18T15:51:58.000Z"
+      "published_at": "2026-12-18T19:57:35.000Z"
     },
     {
-      "title": "Christmas Lights Were This Pest Control Boss’ Chance to Keep His Team Employed in Winter",
-      "url": "https://www.goodnewsnetwork.org/christmas-lights-were-this-pest-control-boss-chance-to-keep-his-team-employed-in-winter/",
+      "title": "Critically-Endangered Crocodile Reintroduction Celebrated as ‘Miracle on the Orinoco’",
+      "url": "https://www.goodnewsnetwork.org/critically-endangered-crocodile-reintroduction-celebrated-as-miracle-on-the-orinoco/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-18T12:30:50.000Z"
+      "published_at": "2026-12-18T14:00:32.000Z"
     },
     {
       "title": "Volunteer 'goat checkers' wanted in city park",
