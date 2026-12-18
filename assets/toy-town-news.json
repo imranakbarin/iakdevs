@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-18T09:46:24.815Z",
+  "generated_at": "2026-12-18T16:19:57.153Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "Good News in History, December 18",
-      "url": "https://www.goodnewsnetwork.org/events061218/",
+      "title": "Critically-Endangered Crocodile Reintroduction Celebrated as ‘Miracle on the Orinoco’",
+      "url": "https://www.goodnewsnetwork.org/critically-endangered-crocodile-reintroduction-celebrated-as-miracle-on-the-orinoco/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-18T08:00:00.000Z"
+      "published_at": "2026-12-18T14:00:32.000Z"
     },
     {
-      "title": "Perseverance Update: The Martian Graffiti Artist",
-      "url": "https://science.nasa.gov/blog/perseverance-update-the-martian-graffiti-artist/",
+      "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
+      "url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-18T06:12:30.000Z"
+      "published_at": "2026-12-18T15:42:24.000Z"
     },
     {
-      "title": "Punk pioneers: The Undertones celebrate 50 years",
-      "url": "https://www.bbc.co.uk/news/articles/c5742pr9g773o?at_medium=RSS&at_campaign=rss",
+      "title": "US fans enjoy 'Dunesday' as blockbuster films released on same day",
+      "url": "https://www.bbc.co.uk/news/videos/cqzjrjyk3ze9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-18T07:13:45.000Z"
+      "published_at": "2026-12-18T14:21:37.000Z"
     },
     {
-      "title": "Araujo opens up on Barca struggles, sleeping tablets and Reds move",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmewvvdgnk5ko?at_medium=RSS&at_campaign=rss",
+      "title": "World Darts Championship schedule and results",
+      "url": "https://www.bbc.co.uk/sport/darts/articles/cwm2jvy1zml5o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-18T09:15:33.000Z"
+      "published_at": "2026-12-18T16:18:24.000Z"
     },
     {
-      "title": "Anthropic unveils hundreds of potential biological AI discoveries",
-      "url": "https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
+      "title": "Smartphones have been two-handed devices for years—wide foldables make it official",
+      "url": "https://arstechnica.com/gadgets/2026/12/smartphones-have-been-two-handed-devices-for-years-wide-foldables-make-it-official/",
+      "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-18T07:06:04.000Z"
+      "published_at": "2026-12-18T15:47:52.000Z"
     },
     {
-      "title": "Grand Theft Auto VI release boosts UK retail sales",
-      "url": "https://www.bbc.co.uk/news/articles/ckvg22dl1nq2o?at_medium=RSS&at_campaign=rss",
+      "title": "Bee Network fares frozen for whole of 2027",
+      "url": "https://www.bbc.co.uk/news/articles/cm5y11nd32xko?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-18T09:26:43.000Z"
+      "published_at": "2026-12-18T15:54:49.000Z"
     },
     {
-      "title": "Why UN's search for a new leader has proven to be so difficult",
-      "url": "https://www.dw.com/en/why-un-s-search-for-a-new-leader-has-proven-to-be-so-difficult/a-80260026?maca=en-rss-en-world-4025-xml-mrss",
-      "source": "DW",
+      "title": "German states back commission to assess possible ban on far-right AfD",
+      "url": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-18T08:29:00.000Z"
+      "published_at": "2026-12-18T15:51:58.000Z"
     },
     {
-      "title": "Key ‘Missing Link’ Now Connects Belgium-Sized Area of Jaguar Habitat, Containing Over 1,000 Cats",
-      "url": "https://www.goodnewsnetwork.org/key-missing-link-now-connects-belgium-sized-area-of-jaguar-habitat-containing-over-1000-cats/",
+      "title": "Christmas Lights Were This Pest Control Boss’ Chance to Keep His Team Employed in Winter",
+      "url": "https://www.goodnewsnetwork.org/christmas-lights-were-this-pest-control-boss-chance-to-keep-his-team-employed-in-winter/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-17T19:30:42.000Z"
+      "published_at": "2026-12-18T12:30:50.000Z"
     },
     {
-      "title": "Volunteers claim secrecy is slowing nurdle clean up",
-      "url": "https://www.bbc.co.uk/news/articles/cqdj18kpj8rmo?at_medium=RSS&at_campaign=rss",
+      "title": "Volunteer 'goat checkers' wanted in city park",
+      "url": "https://www.bbc.co.uk/news/articles/cje399959w01o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-18T06:10:03.000Z"
+      "published_at": "2026-12-18T11:27:07.000Z"
     }
   ]
 }
