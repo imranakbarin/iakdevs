@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19T13:20:20.946Z",
+  "generated_at": "2026-12-19T18:31:11.255Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -32,20 +32,20 @@
       "published_at": "2026-12-19T13:01:23.000Z"
     },
     {
-      "title": "Dune apologises for costume designer's comments after China premiere cancelled",
-      "url": "https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&at_campaign=rss",
+      "title": "West End star Kerry Ellis 'unnerved' after hotel staff entered room",
+      "url": "https://www.bbc.co.uk/news/articles/cmd616794yp6o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-19T12:37:58.000Z"
+      "published_at": "2026-12-19T13:45:40.000Z"
     },
     {
-      "title": "Door 'even more closed' on Endrick exit - Mourinho",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c9vg2g8ejk0no?at_medium=RSS&at_campaign=rss",
+      "title": "Brook defended after ugly dismissal in first Test",
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/cwe85846nl2ro?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-19T11:42:40.000Z"
+      "published_at": "2026-12-19T18:09:04.000Z"
     },
     {
       "title": "Chemists turn carbon dioxide from the air into recyclable plastic",
