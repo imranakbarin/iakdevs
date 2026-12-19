@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19T06:23:45.278Z",
+  "generated_at": "2026-12-19T13:20:20.946Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,36 +16,36 @@
   ],
   "stories": [
     {
-      "title": "‘Built by Galileo’–the Newly-Discovered Words Changing the History of the Telescope",
-      "url": "https://www.goodnewsnetwork.org/built-by-galileo-the-newly-discovered-words-changing-the-history-of-the-telescope/",
+      "title": "Good News in History, December 19",
+      "url": "https://www.goodnewsnetwork.org/events061219/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-18T16:30:28.000Z"
+      "published_at": "2026-12-19T08:00:00.000Z"
     },
     {
-      "title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
-      "source": "NASA",
+      "title": "Sydney to host William's environmental Earthshot Prize in 2027",
+      "url": "https://www.bbc.co.uk/news/articles/c9m2j2kre53po?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-19T05:05:00.000Z"
+      "published_at": "2026-12-19T13:01:23.000Z"
     },
     {
-      "title": "'Spirit just fell out of my body' - Rihanna details crawling on floor as gunfire hit LA home in new testimony",
-      "url": "https://www.bbc.co.uk/news/articles/cm8686wjj5z7o?at_medium=RSS&at_campaign=rss",
+      "title": "Dune apologises for costume designer's comments after China premiere cancelled",
+      "url": "https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-19T00:33:50.000Z"
+      "published_at": "2026-12-19T12:37:58.000Z"
     },
     {
-      "title": "The people in football with a mission to save lives",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmwy8qeqpyjdo?at_medium=RSS&at_campaign=rss",
+      "title": "Door 'even more closed' on Endrick exit - Mourinho",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9vg2g8ejk0no?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-19T06:18:18.000Z"
+      "published_at": "2026-12-19T11:42:40.000Z"
     },
     {
       "title": "Chemists turn carbon dioxide from the air into recyclable plastic",
@@ -61,31 +61,31 @@
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-18T23:01:42.000Z"
+      "published_at": "2026-12-19T09:01:46.000Z"
     },
     {
-      "title": "Release of new Epstein files face uncertain path even with new law, legal experts say",
-      "url": "https://www.bbc.co.uk/news/articles/cwx2e25pp62vo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
+      "title": "Niger: Expulsion of Mahamid Arabs leaves future uncertain for all",
+      "url": "https://www.dw.com/en/niger-expulsion-of-mahamid-arabs-leaves-future-uncertain-for-all/a-80265914?maca=en-rss-en-world-4025-xml-mrss",
+      "source": "DW",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-19T03:33:24.000Z"
+      "published_at": "2026-12-19T12:34:00.000Z"
     },
     {
-      "title": "Critically-Endangered Crocodile Reintroduction Celebrated as ‘Miracle on the Orinoco’",
-      "url": "https://www.goodnewsnetwork.org/critically-endangered-crocodile-reintroduction-celebrated-as-miracle-on-the-orinoco/",
+      "title": "‘Built by Galileo’–the Newly-Discovered Words Changing the History of the Telescope",
+      "url": "https://www.goodnewsnetwork.org/built-by-galileo-the-newly-discovered-words-changing-the-history-of-the-telescope/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-18T14:00:32.000Z"
+      "published_at": "2026-12-18T16:30:28.000Z"
     },
     {
-      "title": "How Tulum's 'barefoot-luxury' tourism boom went bust",
-      "url": "https://www.bbc.co.uk/news/articles/c6x28qqjdpdwo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
+      "title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
+      "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-19T01:58:10.000Z"
+      "published_at": "2026-12-19T05:05:00.000Z"
     }
   ]
 }
