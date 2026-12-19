@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19T18:31:11.255Z",
+  "generated_at": "2026-12-19T22:15:31.566Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,12 +16,12 @@
   ],
   "stories": [
     {
-      "title": "Good News in History, December 19",
-      "url": "https://www.goodnewsnetwork.org/events061219/",
+      "title": "Your Positive Weekly Horoscope: ‘Free Will Astrology’ by Rob Brezsny",
+      "url": "https://www.goodnewsnetwork.org/horoscope-from-rob-brezsnys-free-will-astrology-12-19-2026/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-19T08:00:00.000Z"
+      "published_at": "2026-12-19T20:54:38.000Z"
     },
     {
       "title": "Sydney to host William's environmental Earthshot Prize in 2027",
@@ -32,28 +32,28 @@
       "published_at": "2026-12-19T13:01:23.000Z"
     },
     {
-      "title": "West End star Kerry Ellis 'unnerved' after hotel staff entered room",
-      "url": "https://www.bbc.co.uk/news/articles/cmd616794yp6o?at_medium=RSS&at_campaign=rss",
+      "title": "Strictly Come Dancing crowns its latest winner",
+      "url": "https://www.bbc.co.uk/news/articles/c6x2999jqdnzo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-19T13:45:40.000Z"
+      "published_at": "2026-12-19T21:49:01.000Z"
     },
     {
-      "title": "Brook defended after ugly dismissal in first Test",
-      "url": "https://www.bbc.co.uk/sport/cricket/articles/cwe85846nl2ro?at_medium=RSS&at_campaign=rss",
+      "title": "Two-goal Gakpo offers Liverpool timely reminder of quality",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cr5y1yz7g0k3o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-19T18:09:04.000Z"
+      "published_at": "2026-12-19T21:58:13.000Z"
     },
     {
-      "title": "Chemists turn carbon dioxide from the air into recyclable plastic",
-      "url": "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic/",
+      "title": "Review: With Dune Part III, we have a sci-fi trilogy for the ages",
+      "url": "https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/",
       "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-18T23:23:02.000Z"
+      "published_at": "2026-12-19T21:46:30.000Z"
     },
     {
       "title": "Late Christmas shopping surge 'essential' says retail association",
@@ -64,20 +64,20 @@
       "published_at": "2026-12-19T09:01:46.000Z"
     },
     {
-      "title": "Niger: Expulsion of Mahamid Arabs leaves future uncertain for all",
-      "url": "https://www.dw.com/en/niger-expulsion-of-mahamid-arabs-leaves-future-uncertain-for-all/a-80265914?maca=en-rss-en-world-4025-xml-mrss",
-      "source": "DW",
+      "title": "Anglo American copper mine in Chile ordered to suspend operations after spill",
+      "url": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-19T12:34:00.000Z"
+      "published_at": "2026-12-19T19:07:20.000Z"
     },
     {
-      "title": "‘Built by Galileo’–the Newly-Discovered Words Changing the History of the Telescope",
-      "url": "https://www.goodnewsnetwork.org/built-by-galileo-the-newly-discovered-words-changing-the-history-of-the-telescope/",
+      "title": "Good News in History, December 19",
+      "url": "https://www.goodnewsnetwork.org/events061219/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-18T16:30:28.000Z"
+      "published_at": "2026-12-19T08:00:00.000Z"
     },
     {
       "title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
