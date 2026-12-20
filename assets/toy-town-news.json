@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-20T06:31:12.265Z",
+  "generated_at": "2026-12-20T13:28:59.518Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,6 +16,62 @@
   ],
   "stories": [
     {
+      "title": "Good News in History, December 20",
+      "url": "https://www.goodnewsnetwork.org/events061220/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "title": "Rare and deadly 'butcher bird' causes a stir on nature reserve",
+      "url": "https://www.bbc.co.uk/news/articles/cq7022xwgy63o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-12-20T09:23:15.000Z"
+    },
+    {
+      "title": "Joanna Page says festive film and TV roles means 'I am Christmas'",
+      "url": "https://www.bbc.co.uk/news/articles/cmd7112pv143o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-20T08:52:15.000Z"
+    },
+    {
+      "title": "Funeral home worker Sevada aiming to shock Littler",
+      "url": "https://www.bbc.co.uk/sport/darts/articles/c6e9k9ynypgpo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-20T13:04:26.000Z"
+    },
+    {
+      "title": "I asked an AI bot to make my phone calls. Here's what happened",
+      "url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
+      "category": "Technology",
+      "tone": "light",
+      "published_at": "2026-12-20T00:40:33.000Z"
+    },
+    {
+      "title": "BBQ was used to heat home, fire service says",
+      "url": "https://www.bbc.co.uk/news/articles/ckg5rjlgnj69o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-12-20T07:40:58.000Z"
+    },
+    {
+      "title": "Maldives says it has documents showing historic claim to Chagos Islands",
+      "url": "https://www.bbc.co.uk/news/articles/cjvggrk1g2vgo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-20T13:11:23.000Z"
+    },
+    {
       "title": "Your Positive Weekly Horoscope: ‘Free Will Astrology’ by Rob Brezsny",
       "url": "https://www.goodnewsnetwork.org/horoscope-from-rob-brezsnys-free-will-astrology-12-19-2026/",
       "source": "Good News Network",
@@ -30,62 +86,6 @@
       "category": "Science",
       "tone": "light",
       "published_at": "2026-12-20T05:05:00.000Z"
-    },
-    {
-      "title": "Chinese premiere of Dune: Part Three cancelled",
-      "url": "https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-20T03:56:01.000Z"
-    },
-    {
-      "title": "India's Kumar extends Asia record as Aspinall shines",
-      "url": "https://www.bbc.co.uk/sport/darts/articles/cm5y1yvveql2o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-20T00:22:01.000Z"
-    },
-    {
-      "title": "I asked an AI bot to make my phone calls. Here's what happened",
-      "url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-12-20T00:40:33.000Z"
-    },
-    {
-      "title": "Late Christmas shopping surge 'essential' says retail association",
-      "url": "https://www.bbc.co.uk/news/articles/cm879702nqwvo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-12-19T09:01:46.000Z"
-    },
-    {
-      "title": "Vance calls out hecklers as he's booed at conservative conference",
-      "url": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-12-20T04:15:07.000Z"
-    },
-    {
-      "title": "Good News in History, December 19",
-      "url": "https://www.goodnewsnetwork.org/events061219/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-19T08:00:00.000Z"
-    },
-    {
-      "title": "Discovering birdsong's secret language during my painful year",
-      "url": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-12-20T00:17:49.000Z"
     }
   ]
 }
