@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-20T13:28:59.518Z",
+  "generated_at": "2026-12-20T18:33:00.127Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,12 +16,12 @@
   ],
   "stories": [
     {
-      "title": "Good News in History, December 20",
-      "url": "https://www.goodnewsnetwork.org/events061220/",
+      "title": "Eating Walnuts Can Lower Cholesterol, Alzheimer’s Risk, Heart Stress – And Now Diabetes",
+      "url": "https://www.goodnewsnetwork.org/eating-walnuts-can-lower-cholesterol-and-now-diabetes/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-20T08:00:00.000Z"
+      "published_at": "2026-12-20T17:21:55.000Z"
     },
     {
       "title": "Rare and deadly 'butcher bird' causes a stir on nature reserve",
@@ -40,12 +40,12 @@
       "published_at": "2026-12-20T08:52:15.000Z"
     },
     {
-      "title": "Funeral home worker Sevada aiming to shock Littler",
-      "url": "https://www.bbc.co.uk/sport/darts/articles/c6e9k9ynypgpo?at_medium=RSS&at_campaign=rss",
+      "title": "Spurs make WSL strides as Man Utd seek forward power",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm7003e48ed6o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-20T13:04:26.000Z"
+      "published_at": "2026-12-20T18:12:52.000Z"
     },
     {
       "title": "I asked an AI bot to make my phone calls. Here's what happened",
@@ -64,20 +64,20 @@
       "published_at": "2026-12-20T07:40:58.000Z"
     },
     {
-      "title": "Maldives says it has documents showing historic claim to Chagos Islands",
-      "url": "https://www.bbc.co.uk/news/articles/cjvggrk1g2vgo?at_medium=RSS&at_campaign=rss",
+      "title": "Vance calls out hecklers as he's booed at conservative conference",
+      "url": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-20T13:11:23.000Z"
+      "published_at": "2026-12-20T15:29:13.000Z"
     },
     {
-      "title": "Your Positive Weekly Horoscope: ‘Free Will Astrology’ by Rob Brezsny",
-      "url": "https://www.goodnewsnetwork.org/horoscope-from-rob-brezsnys-free-will-astrology-12-19-2026/",
+      "title": "Good News in History, December 20",
+      "url": "https://www.goodnewsnetwork.org/events061220/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-19T20:54:38.000Z"
+      "published_at": "2026-12-20T08:00:00.000Z"
     },
     {
       "title": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
