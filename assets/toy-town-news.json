@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-20T01:08:03.204Z",
+  "generated_at": "2026-12-20T06:31:12.265Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -24,20 +24,20 @@
       "published_at": "2026-12-19T20:54:38.000Z"
     },
     {
-      "title": "Discovering birdsong's secret language during my painful year",
-      "url": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
+      "title": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+      "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-20T00:17:49.000Z"
+      "published_at": "2026-12-20T05:05:00.000Z"
     },
     {
-      "title": "Strictly Come Dancing crowns its latest winner",
-      "url": "https://www.bbc.co.uk/news/articles/c6x2999jqdnzo?at_medium=RSS&at_campaign=rss",
+      "title": "Chinese premiere of Dune: Part Three cancelled",
+      "url": "https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-19T21:49:01.000Z"
+      "published_at": "2026-12-20T03:56:01.000Z"
     },
     {
       "title": "India's Kumar extends Asia record as Aspinall shines",
@@ -64,12 +64,12 @@
       "published_at": "2026-12-19T09:01:46.000Z"
     },
     {
-      "title": "Anglo American copper mine in Chile ordered to suspend operations after spill",
-      "url": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&at_campaign=rss",
+      "title": "Vance calls out hecklers as he's booed at conservative conference",
+      "url": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-19T19:07:20.000Z"
+      "published_at": "2026-12-20T04:15:07.000Z"
     },
     {
       "title": "Good News in History, December 19",
@@ -80,12 +80,12 @@
       "published_at": "2026-12-19T08:00:00.000Z"
     },
     {
-      "title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
-      "source": "NASA",
+      "title": "Discovering birdsong's secret language during my painful year",
+      "url": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-19T05:05:00.000Z"
+      "published_at": "2026-12-20T00:17:49.000Z"
     }
   ]
 }
