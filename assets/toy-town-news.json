@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19T22:15:31.566Z",
+  "generated_at": "2026-12-20T01:08:03.204Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -24,12 +24,12 @@
       "published_at": "2026-12-19T20:54:38.000Z"
     },
     {
-      "title": "Sydney to host William's environmental Earthshot Prize in 2027",
-      "url": "https://www.bbc.co.uk/news/articles/c9m2j2kre53po?at_medium=RSS&at_campaign=rss",
+      "title": "Discovering birdsong's secret language during my painful year",
+      "url": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-19T13:01:23.000Z"
+      "published_at": "2026-12-20T00:17:49.000Z"
     },
     {
       "title": "Strictly Come Dancing crowns its latest winner",
@@ -40,20 +40,20 @@
       "published_at": "2026-12-19T21:49:01.000Z"
     },
     {
-      "title": "Two-goal Gakpo offers Liverpool timely reminder of quality",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cr5y1yz7g0k3o?at_medium=RSS&at_campaign=rss",
+      "title": "India's Kumar extends Asia record as Aspinall shines",
+      "url": "https://www.bbc.co.uk/sport/darts/articles/cm5y1yvveql2o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-19T21:58:13.000Z"
+      "published_at": "2026-12-20T00:22:01.000Z"
     },
     {
-      "title": "Review: With Dune Part III, we have a sci-fi trilogy for the ages",
-      "url": "https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/",
-      "source": "Ars Technica",
+      "title": "I asked an AI bot to make my phone calls. Here's what happened",
+      "url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-19T21:46:30.000Z"
+      "published_at": "2026-12-20T00:40:33.000Z"
     },
     {
       "title": "Late Christmas shopping surge 'essential' says retail association",
