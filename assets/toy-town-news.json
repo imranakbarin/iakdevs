@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-21T02:16:13.169Z",
+  "generated_at": "2026-12-21T09:12:41.672Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,6 +16,54 @@
   ],
   "stories": [
     {
+      "title": "Good News in History, December 21",
+      "url": "https://www.goodnewsnetwork.org/events061221/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-21T08:00:00.000Z"
+    },
+    {
+      "title": "Beavers return to Castle Howard estate",
+      "url": "https://www.bbc.co.uk/news/articles/c6ly7yg24ddwo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-12-21T06:20:50.000Z"
+    },
+    {
+      "title": "Sir Jonathan Pryce says dementia diagnosis support should be more than just a leaflet",
+      "url": "https://www.bbc.co.uk/news/articles/crz6q5zy4v1go?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-21T06:31:12.000Z"
+    },
+    {
+      "title": "New Zealand pull off last-gasp win over Australia",
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/cmpqqjwe7918o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-21T08:45:25.000Z"
+    },
+    {
+      "title": "Controversial park homes fee could be scrapped",
+      "url": "https://www.bbc.co.uk/news/articles/c6lymmylrm8mo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-12-21T05:59:06.000Z"
+    },
+    {
+      "title": "Equatorial Guinea president's son freed after repaying money for plane sale",
+      "url": "https://www.bbc.co.uk/news/articles/cw800exm3ldzo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-21T06:10:07.000Z"
+    },
+    {
       "title": "Human Jawbone Found on the Beach Believed to Belong to Viking",
       "url": "https://www.goodnewsnetwork.org/human-jawbone-found-on-the-beach-believed-to-belong-to-viking/",
       "source": "Good News Network",
@@ -24,68 +72,20 @@
       "published_at": "2026-12-20T22:08:26.000Z"
     },
     {
-      "title": "Rare and deadly 'butcher bird' causes a stir on nature reserve",
-      "url": "https://www.bbc.co.uk/news/articles/cq7022xwgy63o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-12-20T09:23:15.000Z"
-    },
-    {
-      "title": "Sir Jonathan Pryce says dementia diagnosis needs more than a leaflet",
-      "url": "https://www.bbc.co.uk/news/articles/crz6q5zy4v1go?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-20T22:03:12.000Z"
-    },
-    {
-      "title": "'What have we got VAR for?' - Shearer and Rooney criticise Maguire penalty decision",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cvgll2n49dwyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-21T00:00:44.000Z"
-    },
-    {
-      "title": "I asked an AI bot to make my phone calls. Here's what happened",
-      "url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-12-20T00:40:33.000Z"
-    },
-    {
-      "title": "BBQ was used to heat home, fire service says",
-      "url": "https://www.bbc.co.uk/news/articles/ckg5rjlgnj69o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-12-20T07:40:58.000Z"
-    },
-    {
-      "title": "Vance calls out hecklers as he's booed at conservative conference",
-      "url": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-12-20T15:29:13.000Z"
-    },
-    {
-      "title": "Seasons Greetings, Earthlings! NASA Unveils Reindeer, Angel, and Christmas Tree Made of Stars",
-      "url": "https://www.goodnewsnetwork.org/nasa-unveils-reindeer-angel-and-christmas-tree-made-of-stars/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-20T19:26:50.000Z"
-    },
-    {
-      "title": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+      "title": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-20T05:05:00.000Z"
+      "published_at": "2026-12-21T05:05:00.000Z"
+    },
+    {
+      "title": "Frankie Valli: The Four Seasons falsetto star who rose to the top",
+      "url": "https://www.bbc.co.uk/news/articles/c5yx1gxdvy1o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-21T04:50:40.000Z"
     }
   ]
 }
