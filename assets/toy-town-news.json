@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-21T09:12:41.672Z",
+  "generated_at": "2026-12-21T19:09:49.758Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,76 +16,76 @@
   ],
   "stories": [
     {
-      "title": "Good News in History, December 21",
-      "url": "https://www.goodnewsnetwork.org/events061221/",
+      "title": "Singing Amazon Driver Receives More than $5,000 After Viral Video",
+      "url": "https://www.goodnewsnetwork.org/singing-amazon-driver-amos-jackson-5170-christmas-surprise/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-21T08:00:00.000Z"
+      "published_at": "2026-12-21T16:40:35.000Z"
     },
     {
-      "title": "Beavers return to Castle Howard estate",
-      "url": "https://www.bbc.co.uk/news/articles/c6ly7yg24ddwo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-12-21T06:20:50.000Z"
-    },
-    {
-      "title": "Sir Jonathan Pryce says dementia diagnosis support should be more than just a leaflet",
-      "url": "https://www.bbc.co.uk/news/articles/crz6q5zy4v1go?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-21T06:31:12.000Z"
-    },
-    {
-      "title": "New Zealand pull off last-gasp win over Australia",
-      "url": "https://www.bbc.co.uk/sport/cricket/articles/cmpqqjwe7918o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-21T08:45:25.000Z"
-    },
-    {
-      "title": "Controversial park homes fee could be scrapped",
-      "url": "https://www.bbc.co.uk/news/articles/c6lymmylrm8mo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-12-21T05:59:06.000Z"
-    },
-    {
-      "title": "Equatorial Guinea president's son freed after repaying money for plane sale",
-      "url": "https://www.bbc.co.uk/news/articles/cw800exm3ldzo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-12-21T06:10:07.000Z"
-    },
-    {
-      "title": "Human Jawbone Found on the Beach Believed to Belong to Viking",
-      "url": "https://www.goodnewsnetwork.org/human-jawbone-found-on-the-beach-believed-to-belong-to-viking/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-20T22:08:26.000Z"
-    },
-    {
-      "title": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
+      "title": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+      "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-21T05:05:00.000Z"
+      "published_at": "2026-12-21T16:36:57.000Z"
     },
     {
-      "title": "Frankie Valli: The Four Seasons falsetto star who rose to the top",
-      "url": "https://www.bbc.co.uk/news/articles/c5yx1gxdvy1o?at_medium=RSS&at_campaign=rss",
+      "title": "One Piece, Naruto and Bleach creators reveal updates at Jump Festa 2027",
+      "url": "https://www.bbc.co.uk/news/articles/c6rrrlx4nxxko?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-21T04:50:40.000Z"
+      "published_at": "2026-12-21T12:15:31.000Z"
+    },
+    {
+      "title": "Burnley under transfer embargo for late accounts",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9m22n6kzz5do?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-21T19:03:41.000Z"
+    },
+    {
+      "title": "We may have spotted a cluster of the Universe's first stars",
+      "url": "https://arstechnica.com/science/2026/12/we-may-have-spotted-a-cluster-of-the-universes-first-stars/",
+      "source": "Ars Technica",
+      "category": "Technology",
+      "tone": "light",
+      "published_at": "2026-12-21T16:54:31.000Z"
+    },
+    {
+      "title": "South East Water shareholders exploring possible sale",
+      "url": "https://www.bbc.co.uk/news/articles/c5j99l1rz8zmo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-12-21T10:50:14.000Z"
+    },
+    {
+      "title": "Greenland's PM says plan made in case he was seized by US",
+      "url": "https://www.bbc.co.uk/news/articles/c6reed4zxn88o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-21T16:47:35.000Z"
+    },
+    {
+      "title": "Prague Reproduces Kindergarten Christmas Drawings as Festive Lights–12 in All",
+      "url": "https://www.goodnewsnetwork.org/prague-reproduces-kindergarten-christmas-drawings-as-festive-lights-12-in-all/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-21T14:00:49.000Z"
+    },
+    {
+      "title": "How to spot the peak of the Ursid meteor shower this week",
+      "url": "https://www.bbc.co.uk/weather/articles/c6742x7npkywo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-12-21T15:00:51.000Z"
     }
   ]
 }
