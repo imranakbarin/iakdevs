@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-22T01:33:06.866Z",
+  "generated_at": "2026-12-22T09:04:25.031Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,20 +16,20 @@
   ],
   "stories": [
     {
-      "title": "Solar Panels Power Ohio Water Treatment Plant While Floating on its Reservoir",
-      "url": "https://www.goodnewsnetwork.org/solar-panels-power-ohio-water-treatment-plant-while-floating-on-its-reservoir/",
+      "title": "Good News in History, December 22",
+      "url": "https://www.goodnewsnetwork.org/events061222/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-21T19:30:28.000Z"
+      "published_at": "2026-12-22T08:00:00.000Z"
     },
     {
-      "title": "Seven of the biggest scientific discoveries this year - and an exclusive reveal",
-      "url": "https://www.bbc.co.uk/news/articles/cwlym70y08n7o?at_medium=RSS&at_campaign=rss",
+      "title": "SpaceX successfully catches booster after Starship rocket launch",
+      "url": "https://www.bbc.co.uk/news/videos/cq988y3x8d04o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-22T01:03:42.000Z"
+      "published_at": "2026-12-22T08:53:39.000Z"
     },
     {
       "title": "Banksy artwork covered by wooden box with portable toilet next to it",
@@ -40,52 +40,52 @@
       "published_at": "2026-12-21T19:33:03.000Z"
     },
     {
-      "title": "Alysson outshines Estevao as Villa's £10m Brazilian find impresses again",
-      "url": "https://www.bbc.co.uk/sport/football/articles/ck0jjpj3d238o?at_medium=RSS&at_campaign=rss",
+      "title": "Patriots fight back for late win at Chiefs - NFL week 15",
+      "url": "https://www.bbc.co.uk/sport/american-football/articles/c5wyy7v14dyxo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-22T00:07:19.000Z"
+      "published_at": "2026-12-22T08:34:53.000Z"
     },
     {
-      "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
-      "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
+      "title": "Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats.",
+      "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/",
+      "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-21T22:46:57.000Z"
+      "published_at": "2026-12-22T03:49:39.000Z"
     },
     {
-      "title": "'They could end up being your boss': The risks and rewards of workplace romances",
-      "url": "https://www.bbc.co.uk/news/articles/cqlymmdy7djko?at_medium=RSS&at_campaign=rss",
+      "title": "UK government borrows less than expected in November",
+      "url": "https://www.bbc.co.uk/news/articles/ckg558lj0m70o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-22T00:01:13.000Z"
+      "published_at": "2026-12-22T08:59:14.000Z"
     },
     {
-      "title": "Why Canada is asking citizens to keep cash on hand",
-      "url": "https://www.bbc.co.uk/news/articles/cm3eejk80n51o?at_medium=RSS&at_campaign=rss",
+      "title": "'They want to traumatise a generation': Iranians tell of escalating torture and executions",
+      "url": "https://www.bbc.co.uk/news/articles/c9vg2rj3erdmo?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-21T23:02:47.000Z"
+      "published_at": "2026-12-22T06:00:17.000Z"
     },
     {
-      "title": "Singing Amazon Driver Receives More than $5,000 After Viral Video",
-      "url": "https://www.goodnewsnetwork.org/singing-amazon-driver-amos-jackson-5170-christmas-surprise/",
+      "title": "Solar Panels Power Ohio Water Treatment Plant While Floating on its Reservoir",
+      "url": "https://www.goodnewsnetwork.org/solar-panels-power-ohio-water-treatment-plant-while-floating-on-its-reservoir/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-21T16:40:35.000Z"
+      "published_at": "2026-12-21T19:30:28.000Z"
     },
     {
-      "title": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at ‘Valle Grande’",
-      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+      "title": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-21T23:43:48.000Z"
+      "published_at": "2026-12-22T05:05:00.000Z"
     }
   ]
 }
