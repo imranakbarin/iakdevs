@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-22T22:06:06.044Z",
+  "generated_at": "2026-12-23T02:31:16.110Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -24,12 +24,12 @@
       "published_at": "2026-12-22T19:30:06.000Z"
     },
     {
-      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
-      "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
-      "source": "NASA",
+      "title": "SpaceX completes first full recovery of Starship rocket",
+      "url": "https://www.bbc.co.uk/news/videos/cqe88v2gn5nmo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-22T21:57:06.000Z"
+      "published_at": "2026-12-23T01:19:18.000Z"
     },
     {
       "title": "Aled Jones 'never thought' childhood hit would still be part of Christmas",
@@ -40,20 +40,20 @@
       "published_at": "2026-12-22T19:18:49.000Z"
     },
     {
-      "title": "Anderson celebrates birthday with win over Smith",
-      "url": "https://www.bbc.co.uk/sport/darts/articles/cr1553wlkpgdo?at_medium=RSS&at_campaign=rss",
+      "title": "Ruiz leaves Brighton after only four months",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cw8ddj7810j0o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-22T21:55:19.000Z"
+      "published_at": "2026-12-23T00:14:21.000Z"
     },
     {
-      "title": "Unusual helpers: Helicopter tree trimmers and railway robots with chainsaws",
-      "url": "https://arstechnica.com/gadgets/2026/12/unusual-helpers-helicopter-tree-trimmers-and-railway-robots-with-chainsaws/",
-      "source": "Ars Technica",
+      "title": "Why TV prices are beating inflation",
+      "url": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-22T20:54:28.000Z"
+      "published_at": "2026-12-23T00:01:37.000Z"
     },
     {
       "title": "Share Energy set to increase electricity prices by 21%",
@@ -80,12 +80,12 @@
       "published_at": "2026-12-22T16:30:48.000Z"
     },
     {
-      "title": "SpaceX makes historic double catch of Starship rocket",
-      "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
+      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+      "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+      "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-22T20:13:34.000Z"
+      "published_at": "2026-12-22T22:28:49.000Z"
     }
   ]
 }
