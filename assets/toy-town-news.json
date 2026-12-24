@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-24T03:24:28.787Z",
+  "generated_at": "2026-12-24T11:38:49.024Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,36 +16,36 @@
   ],
   "stories": [
     {
-      "title": "Man Spent 7 Years Picking up Plastic on Portugal’s Coastline–1.6 Tons and a Million Cigarettes",
-      "url": "https://www.goodnewsnetwork.org/man-spent-7-years-picking-up-plastic-on-portugals-coastline-1-6-tons-and-a-million-cigarettes/",
+      "title": "Good News in History, December 24",
+      "url": "https://www.goodnewsnetwork.org/events061224/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-23T19:30:49.000Z"
+      "published_at": "2026-12-24T08:00:00.000Z"
     },
     {
-      "title": "Final and biggest supermoon of 2026 brightens night sky around the world",
-      "url": "https://www.bbc.co.uk/news/articles/c84gg2ew9rdgo?at_medium=RSS&at_campaign=rss",
+      "title": "Biggest supermoon of 2026 lights up night sky",
+      "url": "https://www.bbc.co.uk/news/articles/c57448wrem4po?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-24T02:24:17.000Z"
+      "published_at": "2026-12-24T11:17:16.000Z"
     },
     {
-      "title": "Clint Eastwood: The Man with No Name who became a giant of American cinema",
-      "url": "https://www.bbc.co.uk/news/articles/cle0xl2xxx7o?at_medium=RSS&at_campaign=rss",
+      "title": "How a small audio drama studio is landing big names",
+      "url": "https://www.bbc.co.uk/news/articles/cmlydqkk7gdko?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-24T03:00:39.000Z"
+      "published_at": "2026-12-24T06:46:25.000Z"
     },
     {
-      "title": "'Shark or seal?' - Sanderson on Sale's form turnaround",
-      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/c50mmzv7z930o?at_medium=RSS&at_campaign=rss",
+      "title": "Four big derbies in Irish Premiership on Boxing Day",
+      "url": "https://www.bbc.co.uk/sport/articles/cwkggn4emn4ko?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-23T23:43:57.000Z"
+      "published_at": "2026-12-24T11:20:10.000Z"
     },
     {
       "title": "In Memoriam: Clint Eastwood",
@@ -56,36 +56,36 @@
       "published_at": "2026-12-23T23:10:59.000Z"
     },
     {
-      "title": "US and China agree to extend trade truce by six months",
-      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+      "title": "Tobacco giant Imperial Brands set to leave London in £30bn takeover",
+      "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-24T00:39:29.000Z"
+      "published_at": "2026-12-24T11:22:53.000Z"
     },
     {
-      "title": "Fried chicken, strawberry cake and a date: Christmas, Japanese style",
-      "url": "https://www.bbc.co.uk/news/articles/c5zjrr4vj3gno?at_medium=RSS&at_campaign=rss",
+      "title": "Australian mainland set for first white Christmas in 20 years",
+      "url": "https://www.bbc.co.uk/news/articles/cq399ndx0wwzo?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-23T23:00:52.000Z"
+      "published_at": "2026-12-24T11:29:05.000Z"
     },
     {
-      "title": "Santa Still Reaches the Most Remote Places on Earth Thanks to the Longest-Running Humanitarian Mission",
-      "url": "https://www.goodnewsnetwork.org/operation-christmas-drop-record-300-bundles-remote-pacific-islands/",
+      "title": "Man Spent 7 Years Picking up Plastic on Portugal’s Coastline–1.6 Tons and a Million Cigarettes",
+      "url": "https://www.goodnewsnetwork.org/man-spent-7-years-picking-up-plastic-on-portugals-coastline-1-6-tons-and-a-million-cigarettes/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-23T16:00:04.000Z"
+      "published_at": "2026-12-23T19:30:49.000Z"
     },
     {
-      "title": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
-      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
+      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-23T22:42:08.000Z"
+      "published_at": "2026-12-24T10:00:00.000Z"
     }
   ]
 }
