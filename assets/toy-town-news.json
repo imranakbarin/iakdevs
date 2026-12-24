@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-23T23:09:23.771Z",
+  "generated_at": "2026-12-24T03:24:28.787Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -24,44 +24,44 @@
       "published_at": "2026-12-23T19:30:49.000Z"
     },
     {
-      "title": "Severe weather sweeps across US on busiest travel day before Christmas",
-      "url": "https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&at_campaign=rss",
+      "title": "Final and biggest supermoon of 2026 brightens night sky around the world",
+      "url": "https://www.bbc.co.uk/news/articles/c84gg2ew9rdgo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-23T22:16:20.000Z"
+      "published_at": "2026-12-24T02:24:17.000Z"
     },
     {
-      "title": "Five of Clint Eastwood's essential films and how to watch them",
-      "url": "https://www.bbc.co.uk/news/articles/c64ggdnn21peo?at_medium=RSS&at_campaign=rss",
+      "title": "Clint Eastwood: The Man with No Name who became a giant of American cinema",
+      "url": "https://www.bbc.co.uk/news/articles/cle0xl2xxx7o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-23T17:53:00.000Z"
+      "published_at": "2026-12-24T03:00:39.000Z"
     },
     {
-      "title": "Firefighter & guide-dog raiser Soutar battles through",
-      "url": "https://www.bbc.co.uk/sport/darts/articles/c6wyyevvn0weo?at_medium=RSS&at_campaign=rss",
+      "title": "'Shark or seal?' - Sanderson on Sale's form turnaround",
+      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/c50mmzv7z930o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-23T21:57:25.000Z"
+      "published_at": "2026-12-23T23:43:57.000Z"
     },
     {
-      "title": "One of the most intricate planetary missions ever stung by its own complexity",
-      "url": "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury/",
+      "title": "In Memoriam: Clint Eastwood",
+      "url": "https://arstechnica.com/culture/2026/12/in-memoriam-clint-eastwood/",
       "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-23T19:00:10.000Z"
+      "published_at": "2026-12-23T23:10:59.000Z"
     },
     {
-      "title": "Christmas hamper scheme marks 15th anniversary",
-      "url": "https://www.bbc.co.uk/news/articles/c94ggrnglrp7o?at_medium=RSS&at_campaign=rss",
+      "title": "US and China agree to extend trade truce by six months",
+      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-23T17:15:48.000Z"
+      "published_at": "2026-12-24T00:39:29.000Z"
     },
     {
       "title": "Fried chicken, strawberry cake and a date: Christmas, Japanese style",
@@ -80,12 +80,12 @@
       "published_at": "2026-12-23T16:00:04.000Z"
     },
     {
-      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-      "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+      "title": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
+      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-23T17:00:09.000Z"
+      "published_at": "2026-12-23T22:42:08.000Z"
     }
   ]
 }
