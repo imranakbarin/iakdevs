@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-24T11:38:49.024Z",
+  "generated_at": "2026-12-24T18:52:10.776Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,68 +16,68 @@
   ],
   "stories": [
     {
-      "title": "Good News in History, December 24",
-      "url": "https://www.goodnewsnetwork.org/events061224/",
+      "title": "Seoul Sees Return of Eurasian Otters After 30 Years of Absence in the Han River",
+      "url": "https://www.goodnewsnetwork.org/seoul-sees-return-of-eurasian-otters-after-30-years-of-absence-in-the-han-river/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-24T08:00:00.000Z"
+      "published_at": "2026-12-24T16:30:59.000Z"
     },
     {
-      "title": "Biggest supermoon of 2026 lights up night sky",
-      "url": "https://www.bbc.co.uk/news/articles/c57448wrem4po?at_medium=RSS&at_campaign=rss",
+      "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+      "url": "https://www.bbc.co.uk/news/articles/cr200g58l81yo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-24T11:17:16.000Z"
+      "published_at": "2026-12-24T14:22:48.000Z"
     },
     {
-      "title": "How a small audio drama studio is landing big names",
-      "url": "https://www.bbc.co.uk/news/articles/cmlydqkk7gdko?at_medium=RSS&at_campaign=rss",
+      "title": "Musicians' emotional tribute to Glen Hansard at Christmas Eve busk",
+      "url": "https://www.bbc.co.uk/news/articles/ckwyy4d2d10zo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-24T06:46:25.000Z"
+      "published_at": "2026-12-24T18:44:18.000Z"
     },
     {
-      "title": "Four big derbies in Irish Premiership on Boxing Day",
-      "url": "https://www.bbc.co.uk/sport/articles/cwkggn4emn4ko?at_medium=RSS&at_campaign=rss",
+      "title": "Ospreys and Scarlets aim to prove who is best in west",
+      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/c6lyylrz8112o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-24T11:20:10.000Z"
+      "published_at": "2026-12-24T17:22:42.000Z"
     },
     {
-      "title": "In Memoriam: Clint Eastwood",
-      "url": "https://arstechnica.com/culture/2026/12/in-memoriam-clint-eastwood/",
+      "title": "Celebrate nature's wild and wacky creatures with Animal Oddballs",
+      "url": "https://arstechnica.com/science/2026/12/celebrate-natures-wild-and-wacky-creatures-with-animal-oddballs/",
       "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-23T23:10:59.000Z"
+      "published_at": "2026-12-24T18:44:38.000Z"
     },
     {
-      "title": "Tobacco giant Imperial Brands set to leave London in £30bn takeover",
-      "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
+      "title": "Council seeks to reassure people over bank details request",
+      "url": "https://www.bbc.co.uk/news/articles/c90kk8n5yxm0o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-24T11:22:53.000Z"
+      "published_at": "2026-12-24T15:44:29.000Z"
     },
     {
-      "title": "Australian mainland set for first white Christmas in 20 years",
-      "url": "https://www.bbc.co.uk/news/articles/cq399ndx0wwzo?at_medium=RSS&at_campaign=rss",
+      "title": "'Absolutely dumping': Australians revel in rare Christmas snowfall",
+      "url": "https://www.bbc.co.uk/news/videos/cm799zrlxxx2o?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-24T11:29:05.000Z"
+      "published_at": "2026-12-24T17:33:06.000Z"
     },
     {
-      "title": "Man Spent 7 Years Picking up Plastic on Portugal’s Coastline–1.6 Tons and a Million Cigarettes",
-      "url": "https://www.goodnewsnetwork.org/man-spent-7-years-picking-up-plastic-on-portugals-coastline-1-6-tons-and-a-million-cigarettes/",
+      "title": "Three Inmates Rush Into Burning Home to Rescue 2 Children and Their Grandmother",
+      "url": "https://www.goodnewsnetwork.org/kentucky-inmates-rescue-children-grandmother-burning-home/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-23T19:30:49.000Z"
+      "published_at": "2026-12-24T15:00:26.000Z"
     },
     {
       "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
