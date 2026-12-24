@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-24T18:52:10.776Z",
+  "generated_at": "2026-12-24T23:32:36.328Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,20 +16,20 @@
   ],
   "stories": [
     {
-      "title": "Seoul Sees Return of Eurasian Otters After 30 Years of Absence in the Han River",
-      "url": "https://www.goodnewsnetwork.org/seoul-sees-return-of-eurasian-otters-after-30-years-of-absence-in-the-han-river/",
+      "title": "Green-Thumbed Coder Builds App for Locating Nearby Ancient Trees That Are ‘Worth a Detour’",
+      "url": "https://www.goodnewsnetwork.org/green-thumbed-coder-builds-app-for-locating-nearby-ancient-trees-that-are-worth-a-detour/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-24T16:30:59.000Z"
+      "published_at": "2026-12-24T20:00:59.000Z"
     },
     {
-      "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
-      "url": "https://www.bbc.co.uk/news/articles/cr200g58l81yo?at_medium=RSS&at_campaign=rss",
+      "title": "I'm spending Christmas Day on Christmas Island with 100 million crabs",
+      "url": "https://www.bbc.co.uk/news/articles/c96228krg7leo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-24T14:22:48.000Z"
+      "published_at": "2026-12-24T22:02:12.000Z"
     },
     {
       "title": "Musicians' emotional tribute to Glen Hansard at Christmas Eve busk",
@@ -37,15 +37,15 @@
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-24T18:44:18.000Z"
+      "published_at": "2026-12-24T21:31:04.000Z"
     },
     {
-      "title": "Ospreys and Scarlets aim to prove who is best in west",
-      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/c6lyylrz8112o?at_medium=RSS&at_campaign=rss",
+      "title": "Who will be football's winners and losers in 2027? BBC Sport predictions",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6pqr0xz1zzeo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-24T17:22:42.000Z"
+      "published_at": "2026-12-24T23:02:45.000Z"
     },
     {
       "title": "Celebrate nature's wild and wacky creatures with Animal Oddballs",
@@ -56,12 +56,12 @@
       "published_at": "2026-12-24T18:44:38.000Z"
     },
     {
-      "title": "Council seeks to reassure people over bank details request",
-      "url": "https://www.bbc.co.uk/news/articles/c90kk8n5yxm0o?at_medium=RSS&at_campaign=rss",
+      "title": "No turkey and a dip in the hot tub - living off-grid over the festive season",
+      "url": "https://www.bbc.co.uk/news/articles/cq2d96w5jrldo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-24T15:44:29.000Z"
+      "published_at": "2026-12-24T22:54:03.000Z"
     },
     {
       "title": "'Absolutely dumping': Australians revel in rare Christmas snowfall",
@@ -72,12 +72,12 @@
       "published_at": "2026-12-24T17:33:06.000Z"
     },
     {
-      "title": "Three Inmates Rush Into Burning Home to Rescue 2 Children and Their Grandmother",
-      "url": "https://www.goodnewsnetwork.org/kentucky-inmates-rescue-children-grandmother-burning-home/",
+      "title": "Seoul Sees Return of Eurasian Otters After 30 Years of Absence in the Han River",
+      "url": "https://www.goodnewsnetwork.org/seoul-sees-return-of-eurasian-otters-after-30-years-of-absence-in-the-han-river/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-24T15:00:26.000Z"
+      "published_at": "2026-12-24T16:30:59.000Z"
     },
     {
       "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
