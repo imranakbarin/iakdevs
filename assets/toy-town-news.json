@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-25T14:51:03.871Z",
+  "generated_at": "2026-12-25T20:36:30.814Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,12 +16,12 @@
   ],
   "stories": [
     {
-      "title": "17-Year-Old ‘Sock Kid’ Collects and Donates More than 20,000 Winter Items Over 10 Years",
-      "url": "https://www.goodnewsnetwork.org/sock-kid-aiden-silverton-20836-winter-items/",
+      "title": "Gearheads Roll into Community Toy Drive in a Sleigh Built from Converted Ford Ambulance (WATCH)",
+      "url": "https://www.goodnewsnetwork.org/gearheads-roll-into-community-toy-drive-in-a-sleigh-built-from-converted-ford-ambulance-watch/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-25T14:00:48.000Z"
+      "published_at": "2026-12-25T19:00:31.000Z"
     },
     {
       "title": "I'm spending Christmas Day on Christmas Island with 100 million crabs",
@@ -32,12 +32,12 @@
       "published_at": "2026-12-25T09:14:22.000Z"
     },
     {
-      "title": "Musicians' emotional tribute to Glen Hansard at Christmas Eve busk",
-      "url": "https://www.bbc.co.uk/news/articles/ckwyy4d2d10zo?at_medium=RSS&at_campaign=rss",
+      "title": "Strictly Come Dancing crowns its Christmas champions",
+      "url": "https://www.bbc.co.uk/news/articles/cqn4ekpk9kk1o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-24T21:31:04.000Z"
+      "published_at": "2026-12-25T18:38:38.000Z"
     },
     {
       "title": "When England's players held a Christmas panto",
@@ -64,20 +64,20 @@
       "published_at": "2026-12-25T08:19:46.000Z"
     },
     {
-      "title": "Bangladesh braces for possible return of ex-PM Sheikh Hasina",
-      "url": "https://www.dw.com/en/bangladesh-braces-for-possible-return-of-ex-pm-sheikh-hasina/a-80295739?maca=en-rss-en-world-4025-xml-mrss",
+      "title": "Saudi pop music is thriving — but for the right reasons?",
+      "url": "https://www.dw.com/en/saudi-pop-music-is-thriving-but-for-the-right-reasons/a-80036013?maca=en-rss-en-world-4025-xml-mrss",
       "source": "DW",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-25T13:34:00.000Z"
+      "published_at": "2026-12-25T18:30:00.000Z"
     },
     {
-      "title": "‘Christmas Miracle’ Arrives as Viral Video Helps 81-Year-Old Finally Retire",
-      "url": "https://www.goodnewsnetwork.org/christmas-miracle-81-year-old-retire/",
+      "title": "Buddhist Kingdom Becomes 48th Nation to Eradicate Malaria",
+      "url": "https://www.goodnewsnetwork.org/buddhist-kingdom-becomes-48th-nation-to-eradicate-malaria/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-25T13:00:43.000Z"
+      "published_at": "2026-12-25T16:30:16.000Z"
     },
     {
       "title": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
