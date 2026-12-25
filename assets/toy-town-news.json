@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-24T23:32:36.328Z",
+  "generated_at": "2026-12-25T06:19:27.682Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -24,12 +24,12 @@
       "published_at": "2026-12-24T20:00:59.000Z"
     },
     {
-      "title": "I'm spending Christmas Day on Christmas Island with 100 million crabs",
-      "url": "https://www.bbc.co.uk/news/articles/c96228krg7leo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
+      "title": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+      "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-24T22:02:12.000Z"
+      "published_at": "2026-12-25T05:05:00.000Z"
     },
     {
       "title": "Musicians' emotional tribute to Glen Hansard at Christmas Eve busk",
@@ -40,12 +40,12 @@
       "published_at": "2026-12-24T21:31:04.000Z"
     },
     {
-      "title": "Who will be football's winners and losers in 2027? BBC Sport predictions",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6pqr0xz1zzeo?at_medium=RSS&at_campaign=rss",
+      "title": "Paul knocked out before farcical KSI confrontation",
+      "url": "https://www.bbc.co.uk/sport/boxing/articles/cq4gg74kz9eyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-24T23:02:45.000Z"
+      "published_at": "2026-12-24T23:52:31.000Z"
     },
     {
       "title": "Celebrate nature's wild and wacky creatures with Animal Oddballs",
@@ -64,12 +64,12 @@
       "published_at": "2026-12-24T22:54:03.000Z"
     },
     {
-      "title": "'Absolutely dumping': Australians revel in rare Christmas snowfall",
-      "url": "https://www.bbc.co.uk/news/videos/cm799zrlxxx2o?at_medium=RSS&at_campaign=rss",
+      "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+      "url": "https://www.bbc.co.uk/news/articles/cqj33m7vg8exo?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-24T17:33:06.000Z"
+      "published_at": "2026-12-25T00:22:28.000Z"
     },
     {
       "title": "Seoul Sees Return of Eurasian Otters After 30 Years of Absence in the Han River",
@@ -80,12 +80,12 @@
       "published_at": "2026-12-24T16:30:59.000Z"
     },
     {
-      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
-      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
-      "source": "NASA",
+      "title": "I'm spending Christmas Day on Christmas Island with 100 million crabs",
+      "url": "https://www.bbc.co.uk/news/articles/c96228krg7leo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-24T10:00:00.000Z"
+      "published_at": "2026-12-24T22:02:12.000Z"
     }
   ]
 }
