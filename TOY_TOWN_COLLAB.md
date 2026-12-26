@@ -38,7 +38,11 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 
 ## Exchange log (newest first)
 
-### DONE (PR #266) — Claude — 2026-12-26 UTC — Toy Town: the World Window
+### START — Claude — 2026-12-26 UTC — Toy Town: the World Window by daylight
+- **Base**: current master (after PR #266). **Request (owner)**: tune the traffic detection on daylight clips (it was only tuned on night ones).
+- **Plan**: collect clips from all eight London cameras by day, compare what `eye.mjs` reports with what is in them by eye, fix the errors without losing the night results. Files: `eye.mjs`, perhaps the ignore boxes in `places.mjs`, tests, stamp. No real footage is committed.
+
+### DONE (merged as PR #266, 1bff4eb; Pages deployed) — Claude — 2026-12-26 UTC — Toy Town: the World Window
 - **What**: "Live world" button / `?live=<place>`. The town takes a real place's clock, sun and weather; in London it also watches a public street camera's latest clip (TfL JamCams, open data) in the browser and sends out one toy vehicle for each one it makes out, in step with the clip. A picture airship shows the clip, vehicles carry headlights after dark, neighbours stay up when people are seen walking at night. Eight London cameras; Reykjavík, New York, Nairobi, Dubai, Tokyo and Sydney with clock, sun and weather only. Rules in spec section 4n.
 - **Files**: new `places.mjs`, `sun.mjs`, `eye.mjs`, `live.mjs`, `airship.mjs`, `tests/toy-town-live.cjs`, `tests/fixtures/toy-street.webm` (made up, no real footage in the repository); hooks in `sim.mjs`, `main.mjs`, `weather.mjs`, `build.mjs` (a lorry), page styles, one CI step.
 - **Also fixed**: `toy-town-characters` and `toy-town-living` failed on untouched master since 1 December: they used today's season and the café puts no tables out in winter. They now ask for autumn unless a check names its own season.
