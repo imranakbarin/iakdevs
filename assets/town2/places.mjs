@@ -6,7 +6,7 @@ const JAM = 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/', cam = (id,
 const OVERLAY = [[0, 0, .5, .055], [.74, 0, 1, .135], [0, .94, 1, 1], [0, .06, .2, .19]];   // the time, the logo, the caption and the camera number burnt into every picture
 export const PLACES = [
   cam('piccadilly', 'Piccadilly Circus', '\u{1F3AD}', 51.5096, -.1348, '00001.07450', [[0, 0, 1, .38]]),   // (the big screens would look like traffic)
-  cam('westminster', 'Westminster Bridge', '\u{1F570}\uFE0F', 51.5009, -.1176, '00001.04502', [[0, 0, 1, .33]]),
+  {...LONDON, id: 'westminster', name: 'Westminster', icon: '\u{1F570}\uFE0F', lat: 51.5009, lon: -.1176, still: JAM + '00001.04502.jpg', real: 'real-city.html'},   // (has its own page: the real place in 3D)
   cam('tower', 'Tower Bridge approach', '\u{1F3F0}', 51.509, -.0737, '00001.03500'),
   cam('trafalgar', 'Trafalgar Square', '\u{1F981}', 51.5074, -.1277, '00001.06502'),
   cam('hydepark', 'Hyde Park Corner', '\u{1F333}', 51.5021, -.1524, '00001.06515', [[0, 0, 1, .22]]),
@@ -37,7 +37,7 @@ export function lookFor(place, month, weather) {
   if (weather && weather.lying) return 'winter'; if (Math.abs(place.lat) < 24) return 'summer';
   const m = place.lat < 0 ? (month + 6) % 12 : month; return m === 11 || m < 2 ? 'autumn' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'autumn';
 }
-export const clockText = h => String(Math.floor(h) % 24).padStart(2, '0') + ':' + String(Math.floor(h % 1 * 60)).padStart(2, '0');
+export const clockText = h => { const m = Math.floor(h * 60 + 1e-6); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };   // (12.45 hours is 12:27, not 12:26.99)
 export function agoText(ms) { const m = Math.round(ms / 6e4); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 120 ? 'an hour ago' : Math.floor(m / 60) < 48 ? Math.floor(m / 60) + ' hours ago' : Math.floor(m / 1440) + ' days ago'; }
 
 // The toy for each thing the eye saw: what kind of toy vehicle, its paint, and where on the island it sets out and heads for (left of the picture is west, the far side is north).

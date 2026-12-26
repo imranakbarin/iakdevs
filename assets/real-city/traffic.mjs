@@ -44,20 +44,24 @@ export function createTraffic(meta, {seed = 5, rnd = mulberry(seed)} = {}) {
       for (const o of e.on) if (o !== v && !(o.kind === 'cycle' && v.kind !== 'cycle' && e.n > 0 && Math.abs((lane(o.route[o.i], o.lane) + o.drift) - (lane(e, ln) + v.drift)) > 1.25) && !(v.kind === 'cycle' && o.kind !== 'cycle' && Math.abs((lane(e, o.lane) + o.drift) - (lane(e, ln) + v.drift)) > 1.25)) { if (Math.min(o.lane, e.n - 1) !== ln) continue; const d = base + o.s; if (d > .01 || (Math.abs(d) <= .01 && o.id < v.id)) { const g = d - (o.len + v.len) / 2; if (g < gap) { gap = g; dv = v.v - o.v; } } }
       for (const st of e.stops) { const d = base + st.s - v.len / 2; if (d > -1.2 && d < gap) { const c = signal(st); if (c === 'red' || (c === 'amber' && d > v.v * v.v / 6)) { gap = Math.max(.05, d - .4); dv = v.v; } } }
       for (const b of e.blocks) { const d = base + b.s - v.len / 2 - 2.2; if (b.n > 0 && d > -.5 && d < gap && d > v.v * v.v / 9 - 1) { gap = Math.max(.05, d); dv = v.v; } }
-      const end = base + e.len; if (e.meet && k < v.route.length - 1 && end > -1 && end < reach) { const node = claims.get(e.to); if (node && node.v !== v && node.e !== e && node.v.route[node.v.i + (node.v.route[node.v.i] === node.e ? 1 : 0)] !== undefined && !(node.v.stuck > 6)) { const d = end - v.len / 2 - 3.5; if (d > -1.5 && d < gap) { gap = Math.max(.05, d); dv = v.v; } } else if (!node && end < 11 + v.v) claims.set(e.to, {v, e, i: k}); }
+      const end = base + e.len; if (e.meet && k < v.route.length - 1 && end > -1 && end < reach) { const node = claims.get(e.to); if (node && node.v !== v && node.e !== e && node.v.route[node.v.i + (node.v.route[node.v.i] === node.e ? 1 : 0)] !== undefined && !(node.v.stood > 4)) { const d = end - v.len / 2 - 3.5; if (d > -1.5 && d < gap) { gap = Math.max(.05, d); dv = v.v; } } else if (!node && end < 11 + v.v) claims.set(e.to, {v, e, i: k}); }
       base += e.len;
     }
+    // where two streams join, the other vehicle is on another stretch: look at what is really in front
+    const cx = Math.cos(v.yaw), cz = -Math.sin(v.yaw), here = v.route[v.i]; for (const o of list) { if (o === v || o.gone || (o.route[o.i] === here && Math.min(o.lane, here.n - 1) === Math.min(v.lane, here.n - 1)) || o.kind === 'cycle' || v.kind === 'cycle' || (v.v < .3 && o.v < .3 && v.stood > 5 && !(o.stood > v.stood))) continue; const dx = o.x - v.x, dz = o.z - v.z; if (Math.abs(dx) > 16 || Math.abs(dz) > 16) continue; const f = dx * cx + dz * cz; if (f <= .1 || Math.abs(dx * cz - dz * cx) > 2.3 || Math.cos(o.yaw - v.yaw) < .4) continue; const back = -dx * Math.cos(o.yaw) + dz * Math.sin(o.yaw); if (back > f || (back === f && o.id > v.id)) continue;   // (each has the other in front: the one further back waits)
+      const g = f - (o.len + v.len) / 2; if (g < gap) { gap = g; dv = v.v - o.v; } }
     return [gap, dv];
   }
   const claims = new Map();
   function step(dt) {
-    clock += dt; for (const e of edges) { e.on = []; } for (const v of list) if (!v.gone) v.route[v.i].on.push(v);
-    for (const [n, c] of claims) { const v = c.v, k = v.route.indexOf(c.e); if (v.gone || !list.includes(v) || (k >= 0 && k < v.i && v.s > v.len / 2 + 2.5) || (k < 0) || v.stuck > 9 || (k >= v.i && dist(v, k) > 24)) claims.delete(n); }
+    clock += dt; for (const v of list) if (v.stood > 75 && !v.seen) v.gone = true;   // (a knot that will not come undone: longer than any red light)
+    for (const e of edges) { e.on = []; } for (const v of list) if (!v.gone) v.route[v.i].on.push(v);
+    for (const [n, c] of claims) { const v = c.v, k = v.route.indexOf(c.e); if (v.gone || !list.includes(v) || (k >= 0 && k < v.i && v.s > v.len / 2 + 2.5) || (k < 0) || v.stood > 6 || (k >= v.i && dist(v, k) > 24)) claims.delete(n); }
     for (const v of list) {
       if (v.gone) { v.fade -= dt * 1.4; continue; } v.fade = Math.min(1, v.fade + dt * 1.4);
       if (v.path) { follow(v, dt); continue; }
       if (v.hold > 0) { v.hold -= dt; v.v = 0; v.brake = 1; continue; }   // (filmed standing still)
-      const [gap, dv] = ahead(v), bend = Math.abs(wrapA(headAt(v, 7) - headAt(v, -1))), want = Math.min(v.want, bend > .35 ? 4.6 : bend > .15 ? 6.8 : 99), s0 = 1.9, need = s0 + Math.max(0, v.v * 1.15 + v.v * dv / (2 * Math.sqrt(1.5 * 2.4))); let a = 1.5 * (1 - Math.pow(v.v / want, 4) - Math.pow(need / Math.max(.15, gap), 2)); a = Math.max(-6.5, a); v.brake += ((a < -.5 || v.v < .2 ? 1 : 0) - v.brake) * Math.min(1, dt * 7); v.v = Math.max(0, v.v + a * dt); v.stuck = v.v < .15 && gap > 3 ? v.stuck + dt : v.v < .15 ? v.stuck + dt * .25 : 0;
+      const [gap, dv] = ahead(v), bend = Math.abs(wrapA(headAt(v, 7) - headAt(v, -1))), want = Math.min(v.want, bend > .35 ? 4.6 : bend > .15 ? 6.8 : 99), s0 = 1.9, need = s0 + Math.max(0, v.v * 1.15 + v.v * dv / (2 * Math.sqrt(1.5 * 2.4))); let a = 1.5 * (1 - Math.pow(v.v / want, 4) - Math.pow(need / Math.max(.15, gap), 2)); a = Math.max(-6.5, a); v.brake += ((a < -.5 || v.v < .2 ? 1 : 0) - v.brake) * Math.min(1, dt * 7); v.v = Math.max(0, v.v + a * dt); v.stood = v.v < .15 ? (v.stood || 0) + dt : 0; v.stuck = v.v < .15 && gap > 3 ? v.stuck + dt : v.v < .15 ? v.stuck + dt * .25 : 0;
       go(v, v.v * dt);
     }
     for (let i = list.length - 1; i >= 0; i--) if (list[i].gone && list[i].fade <= 0) list.splice(i, 1); for (const v of list) { const y = v.yaw; pose(v); const d = wrapA(v.yaw - y), m = dt * (.5 + v.v * .35); v.yaw = y + Math.max(-m, Math.min(m, d)); }   // (nothing turns on the spot)

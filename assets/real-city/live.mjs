@@ -8,6 +8,11 @@ import {lens} from './camera.mjs';
 const POLL = 75e3, STALE = 45 * 6e4, within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('it took too long')), ms))]), quiet = {credentials: 'omit', referrerPolicy: 'no-referrer'};
 const GUESS = ['grey', 'black', 'silver', 'white', 'black', 'blue', 'grey', 'white'], NAMES = [['bus', 'bus', 'buses'], ['car', 'car', 'cars'], ['van', 'van', 'vans'], ['lorry', 'large vehicle', 'large vehicles'], ['cycle', 'cyclist', 'cyclists']];
 export const count = seen => { const all = [...seen.movers, ...seen.still], parts = NAMES.map(([k, a, b]) => [all.filter(m => m.kind === k).length, a, b]).filter(x => x[0]).map(([n, a, b]) => n + ' ' + (n === 1 ? a : b)); return parts.length ? parts.slice(0, -1).join(', ') + (parts.length > 1 ? ' and ' : '') + parts[parts.length - 1] : ''; };
+// one vehicle followed twice (a van and a car in the same spot for most of the time they share) is one vehicle: the longer track stays
+export function tidy(seen) {
+  const at = (m, t) => m.path.reduce((b, p) => Math.abs(p.t - t) < Math.abs(b.t - t) ? p : b), movers = []; for (const m of [...seen.movers].sort((a, b) => (b.kind === 'bus') - (a.kind === 'bus') || b.path.length - a.path.length)) { if (!movers.some(o => { const both = m.path.filter(p => p.t >= o.path[0].t - .1 && p.t <= o.path[o.path.length - 1].t + .1); return both.length > m.path.length * .3 && both.filter(p => { const q = at(o, p.t); return Math.hypot(q.x - p.x, q.z - p.z) < 3; }).length > both.length * .4; })) movers.push(m); }
+  return {...seen, movers: movers.sort((a, b) => a.from - b.from)};
+}
 export const cast = seen => [...seen.still.map(o => ({kind: o.kind, colour: o.kind === 'bus' ? 'red' : 'black', still: true, hd: o.hd, path: [{t: 0, x: o.x, z: o.z}], seen: {t: 0, sure: o.kind === 'bus'}})), ...seen.movers.map((m, i) => ({kind: m.kind, colour: m.colour === 'unknown' ? GUESS[i % GUESS.length] : m.colour, path: m.path, seen: {t: m.from, sure: m.colour !== 'unknown', speed: m.speed}}))];
 
 export function startLive(place, {lite, q = new URLSearchParams(location.search)}) {
@@ -34,7 +39,7 @@ export function startLive(place, {lite, q = new URLSearchParams(location.search)
     if (off || busy || !traffic || document.hidden) return; busy = true;
     try {
       const r = await within(fetch(clip, {cache: 'no-cache', ...quiet}), 25000); if (!r.ok) throw new Error('the camera answered ' + r.status); const lm = r.headers.get('last-modified') || ''; if (lm && lm === stamp) return; const blob = await r.blob(); if (blob.size < 2000) throw new Error('the camera sent an empty clip');
-      if (!state.clips) { state.problem = 'look'; tell(); } const url = URL.createObjectURL(blob); state.filmed = lm ? new Date(lm) : null; let frames; try { frames = await read(url); } finally { URL.revokeObjectURL(url); } const seen = await look(frames);
+      if (!state.clips) { state.problem = 'look'; tell(); } const url = URL.createObjectURL(blob); state.filmed = lm ? new Date(lm) : null; let frames; try { frames = await read(url); } finally { URL.revokeObjectURL(url); } const seen = tidy(await look(frames));
       stamp = lm; state.seen = seen; state.clips++; state.problem = ''; fresh(); if (!state.stale) replay();
     } catch (e) { if (!state.clips) state.problem = e.message || 'unknown'; console.info('Real city: no clip (' + e.message + ')'); } finally { busy = false; tell(); }
   }

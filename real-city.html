@@ -18,31 +18,31 @@ button:hover,a.b:hover{background:rgba(255,255,255,.12)}button:focus-visible,a:f
 #load{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#11161b;transition:opacity .8s;text-align:center;padding:24px}#load.gone{opacity:0;pointer-events:none}#load p{margin:0;max-width:44ch}#load b{font-weight:300;font-size:30px;line-height:1.2}#track{width:min(240px,60vw);height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}#bar{width:0;height:100%;background:var(--ink);transition:width .3s}#load a{color:#ffd166}
 dialog{border:0;padding:0;max-width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 40px);border-radius:16px;background:#1a2127;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5)}dialog::backdrop{background:rgba(8,11,14,.6)}
 #about div{padding:20px 24px 22px}#about h2{margin:0 0 10px;font-weight:600;font-size:20px;line-height:1.3}#about h3{margin:18px 0 4px;font-weight:600;font-size:14px;line-height:1.3}#about p{margin:0 0 8px;color:#dde2e5}#about a{color:#ffd166}#about button{margin-top:10px;background:var(--on);color:#11161b}
-@media (max-width:640px){#now{top:calc(62px + var(--st));left:calc(10px + var(--sl));width:auto;max-width:calc(100vw - 20px);padding:9px 13px}#top{left:calc(10px + var(--sl));right:calc(10px + var(--sr));top:calc(10px + var(--st));justify-content:space-between}#time{display:inline;font-size:22px;font-weight:500;margin-right:8px}#wx{display:inline!important}#now h1,#sun{display:none}#cam{margin-top:4px!important;padding-top:0;border:0;font-size:13px;color:var(--soft)}#views{left:10px;right:10px;transform:none}#by{font-size:10px}}
+@media (max-width:640px){#now{top:calc(62px + var(--st));left:calc(10px + var(--sl));width:auto;max-width:calc(100vw - 20px);padding:9px 13px}#top{left:calc(10px + var(--sl));right:calc(10px + var(--sr));top:calc(10px + var(--st));justify-content:space-between}#now #time{display:inline-block;font-size:22px;font-weight:500;margin-right:9px}#wx{display:inline!important}#now h1,#sun{display:none}#cam{margin-top:4px!important;padding-top:0;border:0;font-size:13px;color:var(--soft)}#views{left:10px;right:10px;transform:none;bottom:calc(44px + var(--sb))}#by{font-size:10px}}
 @media (max-height:480px){#sun,#cam{display:none}#time{font-size:28px}}
 @media (prefers-reduced-motion:reduce){#load,#bar{transition:none}}@media (prefers-reduced-transparency:reduce){.glass{background:#1a2127;backdrop-filter:none}}
 </style>
-<script type="importmap" data-stamp="8647bb5470">
+<script type="importmap" data-stamp="7540b3d0ac">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
   "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
-  "./assets/real-city/camera.mjs":"./assets/real-city/camera.mjs?v=8647bb5470",
-  "./assets/real-city/cities.mjs":"./assets/real-city/cities.mjs?v=8647bb5470",
-  "./assets/real-city/city.mjs":"./assets/real-city/city.mjs?v=8647bb5470",
-  "./assets/real-city/crowd.mjs":"./assets/real-city/crowd.mjs?v=8647bb5470",
-  "./assets/real-city/kit.mjs":"./assets/real-city/kit.mjs?v=8647bb5470",
-  "./assets/real-city/live.mjs":"./assets/real-city/live.mjs?v=8647bb5470",
-  "./assets/real-city/sky.mjs":"./assets/real-city/sky.mjs?v=8647bb5470",
-  "./assets/real-city/solar.mjs":"./assets/real-city/solar.mjs?v=8647bb5470",
-  "./assets/real-city/street.mjs":"./assets/real-city/street.mjs?v=8647bb5470",
-  "./assets/real-city/traffic.mjs":"./assets/real-city/traffic.mjs?v=8647bb5470",
-  "./assets/real-city/trees.mjs":"./assets/real-city/trees.mjs?v=8647bb5470",
-  "./assets/real-city/vehicles.mjs":"./assets/real-city/vehicles.mjs?v=8647bb5470",
-  "./assets/real-city/walkers.mjs":"./assets/real-city/walkers.mjs?v=8647bb5470",
-  "./assets/real-city/world.mjs":"./assets/real-city/world.mjs?v=8647bb5470",
-  "./assets/town2/sun.mjs":"./assets/town2/sun.mjs?v=8647bb5470",
-  "./assets/town2/places.mjs":"./assets/town2/places.mjs?v=8647bb5470",
-  "./assets/town2/eye.mjs":"./assets/town2/eye.mjs?v=8647bb5470"
+  "./assets/real-city/camera.mjs":"./assets/real-city/camera.mjs?v=7540b3d0ac",
+  "./assets/real-city/cities.mjs":"./assets/real-city/cities.mjs?v=7540b3d0ac",
+  "./assets/real-city/city.mjs":"./assets/real-city/city.mjs?v=7540b3d0ac",
+  "./assets/real-city/crowd.mjs":"./assets/real-city/crowd.mjs?v=7540b3d0ac",
+  "./assets/real-city/kit.mjs":"./assets/real-city/kit.mjs?v=7540b3d0ac",
+  "./assets/real-city/live.mjs":"./assets/real-city/live.mjs?v=7540b3d0ac",
+  "./assets/real-city/sky.mjs":"./assets/real-city/sky.mjs?v=7540b3d0ac",
+  "./assets/real-city/solar.mjs":"./assets/real-city/solar.mjs?v=7540b3d0ac",
+  "./assets/real-city/street.mjs":"./assets/real-city/street.mjs?v=7540b3d0ac",
+  "./assets/real-city/traffic.mjs":"./assets/real-city/traffic.mjs?v=7540b3d0ac",
+  "./assets/real-city/trees.mjs":"./assets/real-city/trees.mjs?v=7540b3d0ac",
+  "./assets/real-city/vehicles.mjs":"./assets/real-city/vehicles.mjs?v=7540b3d0ac",
+  "./assets/real-city/walkers.mjs":"./assets/real-city/walkers.mjs?v=7540b3d0ac",
+  "./assets/real-city/world.mjs":"./assets/real-city/world.mjs?v=7540b3d0ac",
+  "./assets/town2/sun.mjs":"./assets/town2/sun.mjs?v=7540b3d0ac",
+  "./assets/town2/places.mjs":"./assets/town2/places.mjs?v=7540b3d0ac",
+  "./assets/town2/eye.mjs":"./assets/town2/eye.mjs?v=7540b3d0ac"
 }}
 </script></head>
 <body>
@@ -63,6 +63,6 @@ dialog{border:0;padding:0;max-width:min(560px,calc(100vw - 28px));max-height:cal
 <p>Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL) and Microsoft, through the <a href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a>. Contains Transport for London data. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0).</p>
 <button type="button" id="shut">Close</button></div></dialog>
 <div id="load" role="status"><b>Westminster</b><div id="track"><div id="bar"></div></div><p id="say">Building the city</p></div>
-<script type="module">import('./assets/real-city/main.mjs?v=8647bb5470').catch(e => { console.error(e); const p = document.getElementById('say'); if (p) p.textContent = 'The city could not be loaded. Check the connection and reload the page.'; });</script>
+<script type="module">import('./assets/real-city/main.mjs?v=7540b3d0ac').catch(e => { console.error(e); const p = document.getElementById('say'); if (p) p.textContent = 'The city could not be loaded. Check the connection and reload the page.'; });</script>
 <noscript><p style="position:fixed;inset:auto 0 50%;text-align:center;z-index:9">This page needs JavaScript and WebGL.</p></noscript>
 </body></html>

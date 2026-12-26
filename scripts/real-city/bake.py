@@ -241,7 +241,8 @@ for s in segs:
     if s[2] in('service','cycleway') and not s[3].intersection(AREA).is_empty: car.append(s[3].intersection(AREA).buffer(WID[s[2]]/2,cap_style=1,quad_segs=3))
 infra=L('infrastructure'); water=unary_union([m(shape(x['geometry'])).buffer(0) for x in L('water') if cls(x) in('river','sea') and 'Polygon' in x['geometry']['type']]).intersection(AREA); water=unary_union([Polygon(p.exterior) for p in polys(water)])   # (the piers of the bridge are holes in the river)
 br=[(name(x),m(shape(x['geometry'])).buffer(0)) for x in infra if cls(x)=='bridge' and x['geometry']['type']=='Polygon']; wb=max((g for k,g in br if k=='Westminster Bridge'),key=lambda g:g.area)
-isl=unary_union([m(shape(x['geometry'])).buffer(0) for x in infra if cls(x)=='kerb' and x['geometry']['type']=='Polygon']); foot=[s for s in segs if s[2] in('footway','pedestrian','path','steps')]; paths=unary_union([s[3].buffer(1.5) for s in foot])
+isl=unary_union([m(shape(x['geometry'])).buffer(0) for x in infra if cls(x)=='kerb' and x['geometry']['type']=='Polygon']); isl=unary_union([isl,Polygon([(u,-v) for u,v in ((-61.5,13.0),(-58,12.8),(-36.4,13.85),(-16,14.95),(-8,15.3),(-6.6,16.6),(-8,17.8),(-16,17.1),(-28,16.1),(-44.7,15.3),(-58,14.6),(-61.5,14.0))])])   # (the long island by the street camera: the gap between the halves is narrower than the smoothing of the kerbs)
+foot=[s for s in segs if s[2] in('footway','pedestrian','path','steps')]; paths=unary_union([s[3].buffer(1.5) for s in foot])
 solidp=unary_union([t[5] for t in todo if t[6]<1]); land=AREA.difference(water); dry=unary_union([land,wb]); roadp=unary_union(car).buffer(1.6).buffer(-1.6).simplify(.06).difference(isl).intersection(dry); roadp=roadp.difference(solidp.buffer(-.2)); pave=dry.difference(roadp)
 lu=L('land_use'); green=lambda src:unary_union([m(shape(x['geometry'])).buffer(0) for x in src if cls(x) in('grass','garden','park','flowerbed','pitch','recreation_ground','cemetery') and 'Polygon' in x['geometry']['type']])
 grass=green(lu).intersection(pave).difference(paths).difference(wb).difference(roadp.buffer(2)).buffer(-.3).buffer(.3); ROAD,PAVE,GRASS,KERB,PATH,FARG,FARR,FARP=range(8)
@@ -280,15 +281,17 @@ def nearest(pt): i=rt_.nearest(pt); return roads[i] if roads[i]['g'].distance(pt
 for x,pt in cross:
     e=nearest(pt); k=tags(x)
     if not e: continue
-    s=e['g'].project(pt); (px,py),(dx,dy)=at(e['g'],s); w=e['w']/2+1.5; z=k.get('crossing:markings')=='zebra' or k.get('crossing')=='zebra' or k.get('crossing_ref')=='zebra' and math.hypot(px+27,py+9)>16; walkx.append([round(px,2),round(-py,2),round(w,1),int(k.get('crossing')=='traffic_signals' or k.get('crossing:signals')=='yes')])
+    s=e['g'].project(pt); (px,py),(dx,dy)=at(e['g'],s); w=e['w']/2+1.5; z=(k.get('crossing:markings')=='zebra' or k.get('crossing')=='zebra' or k.get('crossing_ref')=='zebra') and math.hypot(px+27,py+9)>16; walkx.append([round(px,2),round(-py,2),round(w,1),int(k.get('crossing')=='traffic_signals' or k.get('crossing:signals')=='yes')])
     if z:
         zebra.append([round(px,2),round(-py,2),round(-dy,3),round(-dx,3),round(w,1)])
         for i in range(-int(w/.6),int(w/.6)+1):
             if i%2==0: o=i*.6; a=(px-dy*o-dx*1.4,py+dx*o-dy*1.4); paint(LineString([a,(a[0]+dx*2.8,a[1]+dy*2.8)]).buffer(.3,cap_style=2).intersection(roadp),WHITE)
-        for sg in(-1,1):   # zigzags
+    zz=e['one'] and e['c']=='p' and abs(px+62)<9 and -24<py<-4   # (the signals by the street camera have them on the side it sees)
+    if z or zz:
+        for sg in((-1,1) if z else ((1,) if dx>0 else (-1,))):   # zigzags
             for o in(-w+1.8,0,w-1.8):
-                for i in range(6): d0=2.2+i*2; a,b=[(px+sg*dx*d-dy*(o+t),py+sg*dy*d+dx*(o+t)) for d,t in((d0,.18 if i%2 else -.18),(d0+2,-.18 if i%2 else .18))]; strip(a,b,.1,WHITE)
-    elif k.get('crossing:markings')=='dots' or k.get('crossing')=='traffic_signals':
+                for i in range(6 if z else 9): d0=(2.2 if z else 5)+i*2; a,b=[(px+sg*dx*d-dy*(o+t),py+sg*dy*d+dx*(o+t)) for d,t in((d0,.18 if i%2 else -.18),(d0+2,-.18 if i%2 else .18))]; strip(a,b,.1,WHITE)
+    if not z and (k.get('crossing:markings')=='dots' or k.get('crossing')=='traffic_signals'):
         for sg in(-1.6,1.6):
             for i in range(-int(w/.5),int(w/.5)+1): a=(px-dy*i*.5+dx*sg,py+dx*i*.5+dy*sg); strip(a,(a[0]+dx*.1,a[1]+dy*.1),.1,STUD)
 signals=[]
