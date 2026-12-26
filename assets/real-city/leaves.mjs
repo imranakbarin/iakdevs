@@ -1,0 +1,67 @@
+// Real city: the moving parts of a bridge that opens. The leaves are cut out of the finished city when it is loaded, so that the drawn bridge and the moving one are the same; then the barriers, the lights, and the ship they open for.
+import * as THREE from 'three';
+import {M, part, box, rod, ball, merge, Many, kitMaterial} from './kit.mjs';
+import {slice} from './lift.mjs';
+// takes the leaves out of one mesh of the city; returns [first leaf, second leaf] as shapes of their own and leaves the rest where it was
+function takeOut(mesh, spec, F, deck, S) {
+  const g = mesh.geometry, P = g.attributes.position, ix = g.index.array, names = Object.keys(g.attributes), cols = names.map(n => g.attributes[n]), size = cols.map(a => a.itemSize), at = [spec.hinge, F.len / 2, F.len - spec.hinge], s = (x, z) => F.of(x / S, z / S)[0], keep = [], parts = [[], [], []], corner = i => cols.flatMap((a, k) => [...Array(size[k])].map((_, j) => a.getComponent(i, j)));
+  const f = [F.ux / S, F.uz / S, -F.uz / S, F.ux / S], o = F.of(0, 0);
+  for (let i = 0; i < ix.length; i += 3) {
+    let s0 = 1e9, s1 = -1e9, t0 = 1e9, t1 = -1e9, y0 = 1e9, y1 = -1e9; for (let k = 0; k < 3; k++) { const j = ix[i + k], x = P.getX(j), z = P.getZ(j), a = o[0] + x * f[0] + z * f[1], b = o[1] + x * f[2] + z * f[3], y = P.getY(j) / S; if (a < s0) s0 = a; if (a > s1) s1 = a; if (b < t0) t0 = b; if (b > t1) t1 = b; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (s1 < at[0] + .01 || s0 > at[2] - .01 || t0 > spec.wide + 1.4 || t1 < -spec.wide - 1.4 || y0 > deck + 2.4 || y1 < deck - 7) { keep.push(ix[i], ix[i + 1], ix[i + 2]); continue; }
+    for (const [k, ...c] of slice([corner(ix[i]), corner(ix[i + 1]), corner(ix[i + 2])], s, at)) parts[k === 1 ? 0 : k === 2 ? 1 : 2].push(...c);
+  }
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(keep), 1)); g.setDrawRange(0, Infinity);
+  return parts.map(list => { const G = new THREE.BufferGeometry(); let o = 0; names.forEach((n, k) => { const w = size[k], a = new Float32Array(list.length * w); list.forEach((c, i) => { for (let j = 0; j < w; j++) a[i * w + j] = c[o + j]; }); o += w; G.setAttribute(n, new THREE.BufferAttribute(a, w)); }); return G; });
+}
+export function buildLift(lift, built, air, mat, {ground, scale, lampColour, lampYaw, triple, lamps, lite}) {
+  const {spec, frame: F} = lift, S = scale, G = new THREE.Group(), deck = ground.h(...F.at(spec.hinge, 0)), hinges = [spec.hinge, F.len - spec.hinge].map(s => { const p = F.at(s, 0), h = new THREE.Group(); h.position.set(p[0], deck, p[1]); G.add(h); return h; }), axis = new THREE.Vector3(-F.uz, 0, F.ux);
+  const moving = built.moving(); for (const name of ['near', 'ground', 'marks']) { const m = built[name], [a, b, rest] = takeOut(m, spec, F, deck, S), put = (g, parent, own) => { if (!g.attributes.position.count) return; const o = new THREE.Mesh(g, own ? moving[name] : m.material); o.userData.part = name; o.scale.setScalar(1 / S); o.castShadow = m.castShadow; o.receiveShadow = true; o.renderOrder = m.renderOrder; if (parent !== G) o.position.copy(parent.position).negate(); parent.add(o); }; put(a, hinges[0], true); put(b, hinges[1], true); put(rest, G, false); }
+  // the lamps that stand on the leaves go up with them
+  for (const [k, h] of hinges.entries()) { const own = lamps.filter(l => { const s = F.of(l[0], l[1])[0]; return k ? s > F.len / 2 : s < F.len / 2; }); if (!own.length) continue; const m = new Many(triple(lampColour), mat, own.length); for (const l of own) m.put(l[0] - h.position.x, ground.top(l[0], l[1]) - deck, l[1] - h.position.z, lampYaw); m.end(); h.add(m.mesh); }
+  // barriers and lights at both ends
+  const face = Math.atan2(-F.uz, F.ux), ends = [[spec.bar + 1.5, face], [F.len - spec.bar - 1.5, face + Math.PI]], posts = new Many(merge([box(.5, 1.25, .5, '#23292d', M.METAL, {y: .62}), box(.54, .1, .54, '#c9cccd', 0, {y: 1.28})]), mat, 4), arms = new Many(merge([...Array(10)].map((_, i) => box(.07, .16, .5, i % 2 ? '#e9e9e4' : '#b3151b', 0, {y: .02, z: .25 + i * .5}))), mat, 4), lights = new Many(merge([rod(.06, .06, 3.4, '#1d1f20', M.METAL, {y: 1.7}), box(.24, .95, .3, '#17191b', 0, {y: 3.05}), ...[M.RED, M.AMBER, M.GREEN].map((m, i) => rod(.1, .1, .03, ['#3a0b08', '#3a2606', '#06301a'][i], m, {x: -.13, y: 3.35 - i * .29, rz: Math.PI / 2}, 12))]), mat, 4); G.add(posts.mesh, arms.mesh, lights.mesh);
+  const side = [-1, 1].flatMap(w => ends.map(([s, yaw]) => ({s, yaw, w}))), O = new THREE.Object3D(), Y = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0), turn = new THREE.Quaternion(); for (const {s, w} of side) { const [x, z] = F.at(s, w * 5.35); posts.put(x, ground.h(x, z) + .1, z, face); } posts.end();
+  const ship = buildShip(kitMaterial(air, {key: 'ship', color: 'if(mk<2)emit=diffuseColor.rgb*vec3(1.,.80,.52)*uNight*.16;'}), lite); G.add(ship.group); const wake = buildWake(air); G.add(wake.mesh); let shown = -1;
+  function step() {
+    const a = lift.angle; if (a !== shown) { shown = a; hinges[0].quaternion.setFromAxisAngle(axis, a); hinges[1].quaternion.setFromAxisAngle(axis, -a); }
+    arms.begin(); lights.begin(); for (const {s, yaw, w} of side) { const [x, z] = F.at(s, w * 5.3), y = ground.h(x, z) + 1.05, i = arms.n++; O.position.set(x, y, z); O.quaternion.setFromAxisAngle(Y, face + (w > 0 ? Math.PI : 0)).multiply(turn.setFromAxisAngle(X1, -(1 - lift.arm) * 1.45)); O.updateMatrix(); arms.mesh.setMatrixAt(i, O.matrix); arms.look.setXYZW(i, 1, 0, 0, 1); const [lx, lz] = F.at(s - Math.sign(F.len / 2 - s) * 1.2, w * 5.75); lights.put(lx, ground.h(lx, lz) + .1, lz, yaw, {state: lift.lamp}); } arms.end(); lights.end();
+    const q = lift.ship, [x, z] = F.at(F.len / 2, q.t), t = air.u.uTime.value, dirx = -F.uz * q.dir, dirz = F.ux * q.dir, yaw = Math.atan2(-dirz, dirx) + q.yaw; ship.group.position.set(x, ground.water + Math.sin(t * .7) * .07, z); ship.group.rotation.set(Math.sin(t * .53) * .012, yaw, Math.sin(t * .41) * .005, 'YXZ'); ship.group.updateMatrixWorld(); wake.put(x, ground.water + .06, z, yaw, q.v);
+  }
+  step(); return {group: G, step, ship: ship.group, ends};
+}
+// A three-masted ship, sails furled as she would have them under a bridge, a few staysails set. x is ahead.
+function buildShip(mat, lite) {
+  const P = [], L = 46, B = 4.3, at = (x, y, z) => new THREE.Vector3(x, y, z), spar = (a, b, r0, r1 = r0, c = '#9a6a35', n = 6) => { const d = b.clone().sub(a), g = new THREE.CylinderGeometry(r1, r0, d.length(), n, 1); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); const m = a.clone().add(b).multiplyScalar(.5); P.push(part(g, c, 0, {x: m.x, y: m.y, z: m.z})); }, rope = (a, b, r = .045) => spar(a, b, r, r, '#2a241d', 3);
+  // the hull, station by station: half breadth at the rail and at the water, height of the rail
+  const N = 18, half = k => B * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(k * 2 - 1.02) / 1.02, k > .5 ? 2.3 : 4.2)), .62), rail = k => 2.9 + 2.2 * Math.pow(Math.abs(k - .46) * 2, 2.2), X = k => -L / 2 + L * k, ROW = [[-1.6, .55], [0, .86], [.9, .96], [1.65, 1], [1.95, 1], [2.75, 1.0], [2.95, 1.0], [99, .97]], quad = (Q, c) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([Q[0], Q[1], Q[2], Q[0], Q[2], Q[3]].flat(), 3)); g.computeVertexNormals(); P.push(part(g, c, 0)); }, V = (k, r, w) => { const [y, b] = ROW[r], t = rail(k), yy = y === 99 ? t : y < 1 ? y : y + (t - 2.9) * .8; return [X(k) + (r / 7) * (k > .85 ? (k - .85) * 16 : k < .06 ? -(1 - k / .06) * 1.2 : 0), yy, w * half(k) * (y < 1.7 ? b * (k > .8 ? 1 - (k - .8) * (1.7 - Math.max(0, y)) : 1) : b)]; };
+  const COL = ['#5e2a22', '#5e2a22', '#14181b', '#14181b', '#e6dfcb', '#14181b', '#b98d3c'];
+  for (let i = 0; i < N; i++) for (let r = 0; r < 7; r++) for (const w of [-1, 1]) { const a = i / N, b = (i + 1) / N, q = [V(a, r, w), V(b, r, w), V(b, r + 1, w), V(a, r + 1, w)]; quad(w > 0 ? q : q.reverse(), COL[r]); const inn = [V(a, 7, w), V(b, 7, w), [X(b), rail(b) - 1, w * half(b) * .93], [X(a), rail(a) - 1, w * half(a) * .93]]; if (r === 0) quad(w > 0 ? inn : inn.reverse(), '#8a7c62'); }
+  for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N, d = k => [rail(k) - 1, half(k) * .93]; quad([[X(a), d(a)[0], d(a)[1]], [X(b), d(b)[0], d(b)[1]], [X(b), d(b)[0], -d(b)[1]], [X(a), d(a)[0], -d(a)[1]]], '#a07c50'); }
+  for (let k = .16; k < .84; k += .062) for (const w of [-1, 1]) P.push(box(.62, .5, .08, '#101214', 0, {x: X(k), y: 2.4 + (rail(k) - 2.9) * .8, z: w * (half(k) + .01)}));   // painted ports
+  P.push(box(6.4, 2.0, 4.0, '#d8cdb2', 0, {x: -14, y: 4.0}), box(6.8, .18, 4.4, '#6b4d2e', 0, {x: -14, y: 5.05}), box(4.2, 1.5, 2.8, '#d8cdb2', 0, {x: 3, y: 3.2}), box(4.5, .16, 3.1, '#6b4d2e', 0, {x: 3, y: 4.0}), box(5, .9, 1.5, '#e9e5d8', 0, {x: -4.2, y: 4.1, z: 2.1}), box(5, .9, 1.5, '#e9e5d8', 0, {x: -4.2, y: 4.1, z: -2.1})); for (const x of [-15.6, -14, -12.4]) for (const w of [-1, 1]) P.push(box(.8, .6, .06, '#f2dfae', M.CABIN, {x, y: 4.3, z: w * 2.02}));
+  spar(at(20, 5.2, 0), at(33, 9.4, 0), .3, .12);   // the bowsprit
+  const SAIL = '#e4d8bd', sheet = (a, b, c) => { const g = new THREE.BufferGeometry(), m = a.clone().add(b).add(c).multiplyScalar(1 / 3).add(at(0, 0, .8)), T = [a, b, m, b, c, m, c, a, m], F = [...T, ...T.map((_, i) => T[i - i % 3 + 2 - i % 3])].flatMap(v => [v.x, v.y, v.z]); g.setAttribute('position', new THREE.Float32BufferAttribute(F, 3)); g.computeVertexNormals(); P.push(part(g, SAIL, 0)); };
+  const masts = [[12.5, 33], [0, 36], [-13, 28]];
+  masts.forEach(([x, top], i) => {
+    const y0 = 2.4, r = i === 2 ? .27 : .33; spar(at(x, y0, 0), at(x - .35, top * .55, 0), r, r * .8, '#b98a4d', 8); spar(at(x - .2, top * .52, 0), at(x - .6, top, 0), r * .62, .07, '#9a6a35'); P.push(box(1.5, .14, 2.2, '#2f2a22', 0, {x: x - .2, y: top * .5}), ball(.16, '#c9a24a', 0, {x: x - .6, y: top}, 6));
+    const yards = i === 2 ? [[.60, 5.2], [.74, 4.0], [.87, 2.9]] : [[.36, 8.2], [.53, 7.2], [.66, 5.9], [.78, 4.6], [.89, 3.3]]; for (const [f, w] of yards) { const y = top * f, px = x - .35 * f + .38; spar(at(px, y, -w), at(px, y, w), .13, .1, '#6d4a28'); const roll = new THREE.CylinderGeometry(.27, .27, w * 1.8, 7); P.push(part(roll, SAIL, 0, {x: px + .03, y: y + .26, z: 0, rx: Math.PI / 2})); for (const e of [-1, 1]) rope(at(px, y, e * w), at(x - .5, Math.min(top - .4, y + w * .55), 0), .03); }
+    for (const w of [-1, 1]) for (let k = 0; k < (lite ? 3 : 5); k++) { const a = at(x - .4 - k * .85, rail((x + L / 2) / L), w * half((x + L / 2) / L)); rope(a, at(x - .3, top * .5, w * .8)); if (k < 2) rope(at(x - .3 - k * .5, top * .5, w * 1.05), at(x - .5, top * .86, 0), .035); }
+  });
+  { const w = 11; spar(at(-13.4, 6.8, 0), at(-13.4 - w, 7.6, 0), .16, .1); spar(at(-13.4, 15, 0), at(-13.4 - w * .75, 19, 0), .13, .08); P.push(part(new THREE.CylinderGeometry(.26, .3, 9, 7), SAIL, 0, {x: -18.4, y: 7.7, rz: Math.PI / 2 - .07})); }
+  const stay = [[at(12, 31, 0), at(32, 9.2, 0)], [at(12.2, 24, 0), at(28, 7.8, 0)], [at(12.3, 17, 0), at(23.5, 6.4, 0)], [at(-.4, 33, 0), at(12.2, 17.5, 0)], [at(-.3, 18, 0), at(11.5, 4, 0)], [at(-13.4, 25, 0), at(-.3, 17.5, 0)], [at(-13.6, 27, 0), at(-22.6, 4.8, 0)]]; stay.forEach(([a, b]) => rope(a, b)); sheet(at(14, 26, 0), at(30, 8.6, 0), at(17.5, 7.6, 0)); sheet(at(14, 18, 0), at(26, 7.4, 0), at(16.5, 6.2, 0));
+  for (const [x, y, z, c, m] of [[-.6, 36.4, 0, '#fff4df', M.LAMP], [12, 33.4, 0, '#fff4df', M.LAMP], [-23, 5.6, 0, '#fff4df', M.LAMP], [6, 5.2, 4.2, '#0f4', M.LAMP], [6, 5.2, -4.2, '#f22', M.TAIL]]) P.push(ball(.17, c, m, {x, y, z}, 6));
+  { const g = new THREE.PlaneGeometry(2.6, 1.7), b = g.clone().rotateY(Math.PI); P.push(part(g, '#b01219', 0, {x: -24.9, y: 7.4}), part(b, '#b01219', 0, {x: -24.9, y: 7.4})); spar(at(-23, 4.6, 0), at(-23.8, 8.7, 0), .05); }   // red ensign
+  const one = new Many(merge(P), mat, 1); one.put(0, 0, 0); one.end(); const group = new THREE.Group(); group.add(one.mesh); return {group};
+}
+// foam at the bow and the broken water behind her
+function buildWake(air) {
+  const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {...air.u, uV: {value: 0}}, vertexShader: 'varying vec3 vW;varying vec2 vP;void main(){vP=position.xz;vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}', fragmentShader: `#include <common>
+${air.HEAD}
+uniform float uV;varying vec2 vP;void main(){float back=25.-vP.x,w=abs(vP.y),n=fbm(vW.xz*.55+uTime*.12)*.6+fbm(vW.xz*2.3-uTime*.3)*.4;float arm=back*.30+1.2,a=exp(-pow((w-arm)/(.5+back*.03),2.))*exp(-back*.022);float hull=4.6*pow(clamp(1.-pow(abs(vP.x)/25.,3.),0.,1.),.6);a+=exp(-pow(max(0.,w-hull)/.7,2.))*step(-25.,vP.x)*step(hull-.4,w)*.8*step(.5,back);a+=step(vP.x,-22.)*exp(-pow(w/(3.4+max(0.,back-47.)*.05),2.))*exp(-max(0.,back-47.)*.016)*.9;a*=smoothstep(.38,.62,n)*uV;if(a<.01)discard;
+vec3 up=textureLod(uSky,vec3(0.,1.,0.),6.).rgb;gl_FragColor=vec4(hazed(up*.72+vec3(.0025)+lampAt(vW+vec3(0.,4.4,0.))*.2),min(.75,a));
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`}), mesh = new THREE.Mesh(new THREE.PlaneGeometry(170, 90).rotateX(-Math.PI / 2).translate(-55, 0, 0), m); mesh.renderOrder = 2; mesh.frustumCulled = false; let v = 0;
+  return {mesh, put(x, y, z, yaw, speed) { v += (Math.min(1, speed / 4) - v) * .05; mesh.visible = v > .02; m.uniforms.uV.value = v; mesh.position.set(x, y, z); mesh.rotation.y = yaw; mesh.updateMatrixWorld(); }};
+}

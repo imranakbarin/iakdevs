@@ -42,7 +42,7 @@ export function startLive(place, {lite, q = new URLSearchParams(location.search)
   function replay() { if (!traffic || !state.seen || state.stale) return; state.placed = traffic.replay(cast(state.seen), inView); }
   // how many vehicles the camera sees against how many it sees on an ordinary day
   const share = () => !state.seen || state.stale ? 1 : Math.max(.45, Math.min(1.25, .45 + (state.seen.movers.length + state.seen.still.length) * .09));
-  return {ready: set ? Promise.resolve() : within(weatherAgain(), 6500).catch(() => {}), state, now, month: () => clock().month, hour: () => clock().hour, weather: () => state.weather || {cloud: .5, rain: 0, fog: 0}, busy: share, replay, refresh: clipAgain, inView, watch(f) { watchers.push(f); f(state); },
+  return {ready: set ? Promise.resolve() : within(weatherAgain(), 6500).catch(() => {}), state, now, month: () => clock().month, hour: () => clock().hour, seconds: () => clockIn(place.tz, now()).hour * 3600, weather: () => state.weather || {cloud: .5, rain: 0, fog: 0}, busy: share, replay, refresh: clipAgain, inView, watch(f) { watchers.push(f); f(state); },
     bind(o) { traffic = o.traffic; roads = o.meta.roads.filter(r => r.p.some(p => Math.hypot(p[0] - place.eye.p[0], p[1] - place.eye.p[2]) < 260)); },
     show() { clipAgain(); setInterval(() => { fresh(); clipAgain(); tell(); }, POLL); setInterval(tell, 10e3); setInterval(weatherAgain, 15 * 6e4); document.addEventListener('visibilitychange', () => { if (!document.hidden) { clipAgain(); tell(); } }); },
     text() {

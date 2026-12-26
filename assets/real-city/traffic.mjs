@@ -50,11 +50,12 @@ export function createTraffic(meta, {seed = 5, rnd = mulberry(seed)} = {}) {
     // where two streams join, the other vehicle is on another stretch: look at what is really in front
     const cx = Math.cos(v.yaw), cz = -Math.sin(v.yaw), here = v.route[v.i]; for (const o of list) { if (o === v || o.gone || (o.route[o.i] === here && Math.min(o.lane, here.n - 1) === Math.min(v.lane, here.n - 1)) || o.kind === 'cycle' || v.kind === 'cycle' || (v.v < .3 && o.v < .3 && v.stood > 5 && !(o.stood > v.stood))) continue; const dx = o.x - v.x, dz = o.z - v.z; if (Math.abs(dx) > 16 || Math.abs(dz) > 16) continue; const f = dx * cx + dz * cz; if (f <= .1 || Math.abs(dx * cz - dz * cx) > 2.3 || Math.cos(o.yaw - v.yaw) < .4) continue; const back = -dx * Math.cos(o.yaw) + dz * Math.sin(o.yaw); if (back > f || (back === f && o.id > v.id)) continue;   // (each has the other in front: the one further back waits)
       const g = f - (o.len + v.len) / 2; if (g < gap) { gap = g; dv = v.v - o.v; } }
+    if (api.guest) { const dx = api.guest.x - v.x, dz = api.guest.z - v.z, f = dx * cx + dz * cz, g = f - v.len / 2 - 1.6; if (f > v.len / 2 && f < 26 && Math.abs(dx * cz - dz * cx) < 1.5 && g < gap) { gap = Math.max(.05, g); dv = v.v; } }   // (somebody on foot in the road)
     return [gap, dv];
   }
   const claims = new Map();
   function step(dt) {
-    clock += dt; for (const v of list) if (v.stood > 75 && !v.seen) v.gone = true;   // (a knot that will not come undone: longer than any red light)
+    clock += dt; for (const v of list) if (v.stood > (api.patient ? 400 : 75) && !v.seen) v.gone = true;   // (a knot that will not come undone: longer than any red light)
     for (const e of edges) { e.on = []; } for (const v of list) if (!v.gone) v.route[v.i].on.push(v);
     for (const [n, c] of claims) { const v = c.v, k = v.route.indexOf(c.e); if (v.gone || !list.includes(v) || (k >= 0 && k < v.i && v.s > v.len / 2 + 2.5) || (k < 0) || v.stood > 6 || (k >= v.i && dist(v, k) > 24)) claims.delete(n); }
     for (const v of list) {
@@ -88,7 +89,8 @@ export function createTraffic(meta, {seed = 5, rnd = mulberry(seed)} = {}) {
   // stretch: {has(x, z)}: the part of the road the camera sees; ordinary traffic leaves it for the filmed one
   function replay(filmed, stretch) { for (const v of list) if (v.seen || stretch(v.x, v.z)) v.gone = true; for (const f of filmed) if (f.still) { const a = locate(f.path[0].x, f.path[0].z, f.hd); if (!a || a.d > a.e.road.w / 2 + 3) continue; let l = 0; a.e.off.forEach((o, i) => { if (Math.abs(o - a.side) < Math.abs(a.e.off[l] - a.side)) l = i; }); const v = add(f.kind, f.colour, a.e, Math.min(a.s, a.e.len - .01), {lane: l, seen: f.seen}); v.v = 0; v.hold = 9; v.fade = .3; } const q = filmed.filter(f => !f.still).map(f => ({...f, tr: track(f.path), from: f.path[0], at: f.path[0].t})).filter(f => f.tr && f.tr.len > 3).sort((a, b) => a.at - b.at); script = {t: 0, q, len: q.length ? Math.max(...q.map(f => f.path[f.path.length - 1].t)) : 0}; const n = q.length + list.filter(v => v.hold > 0).length; while (script.q.length && script.q[0].at <= .15) play(script.q.shift()); return n; }
   for (const e of edges) { e.on = []; e.blocks = []; }
-  return {edges, list, groups, step, fill, replay, track, locate, signal, pose, add, get clock() { return clock; }, set target(n) { target = n; while (list.filter(v => !v.gone).length > n * 1.25) { const o = list.find(v => !v.gone && !v.seen); if (!o) break; o.gone = true; } }, get target() { return target; }};
+  const api = {guest: null, patient: false, edges, list, groups, step, fill, replay, track, locate, signal, pose, add, get clock() { return clock; }, set target(n) { target = n; while (list.filter(v => !v.gone).length > n * 1.25) { const o = list.find(v => !v.gone && !v.seen); if (!o) break; o.gone = true; } }, get target() { return target; }};
+  return api;
 }
 // Signals that stand close together work together: roads that run the same way have green at the same time.
 function signalGroups(edges) {
