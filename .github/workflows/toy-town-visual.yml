@@ -31,13 +31,13 @@ on:
       - 'tests/toy-town-characters.cjs'
       - 'tests/toy-town-living.cjs'
       - 'tests/toy-town-live.cjs'
-      - 'tests/fixtures/toy-street.webm'
+      - 'tests/fixtures/toy-street.*'
       - 'assets/real-city/**'
       - 'real-city.html'
       - 'scripts/stamp-real-city.cjs'
       - 'tests/real-city*.cjs'
       - 'tests/real-street.cjs'
-      - 'tests/fixtures/real-street.webm'
+      - 'tests/fixtures/real-street*'
       - '.github/workflows/toy-town-visual.yml'
 
 permissions:
