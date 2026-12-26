@@ -7,7 +7,7 @@ import {network, point, heading} from './traffic.mjs';
 const SIZE = {car: [4.4, 1.8, 1.5], van: [5.8, 2.05, 2.4], bus: [11, 2.55, 4.35], cycle: [1.8, .6, 1.65]}, KIND = Object.keys(SIZE);
 export function lens(eye, w, h) {
   const n = a => { const l = Math.hypot(...a); return a.map(v => v / l); }, X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], f = n(eye.t.map((v, i) => v - eye.p[i])), r0 = n(X(f, [0, 1, 0])), u0 = X(r0, f), c = Math.cos(eye.roll), s = Math.sin(eye.roll), r = r0.map((v, i) => v * c + u0[i] * s), u = u0.map((v, i) => v * c - r0[i] * s), ty = Math.tan(eye.fov * Math.PI / 360), tx = ty * eye.aspect;
-  const rise = x => eye.rise ? (eye.rise[0] - Math.max(eye.rise[1], Math.min(eye.rise[0], x))) * eye.rise[2] : 0; return {p: eye.p, rise, focal: h / 2 / ty,
+  const rise = x => eye.rise ? (eye.rise[0] - Math.max(Math.min(eye.rise[0], eye.rise[1]), Math.min(Math.max(eye.rise[0], eye.rise[1]), x))) * eye.rise[2] : 0; return {p: eye.p, rise, focal: h / 2 / ty,
     see(x, y, z) { const d = [x - eye.p[0], y - eye.p[1], z - eye.p[2]], k = d[0] * f[0] + d[1] * f[1] + d[2] * f[2]; if (k < 1) return null; return [((d[0] * r[0] + d[1] * r[1] + d[2] * r[2]) / k / tx + 1) / 2 * w, (1 - (d[0] * u[0] + d[1] * u[1] + d[2] * u[2]) / k / ty) / 2 * h, k]; },
     ground(px, py) { const a = (px / w * 2 - 1) * tx, b = (1 - py / h * 2) * ty, d = f.map((v, i) => v + r[i] * a + u[i] * b); if (d[1] > -1e-3) return null; let k = -eye.p[1] / d[1]; for (let i = 0; i < 6; i++) k = (rise(eye.p[0] + d[0] * k) - eye.p[1]) / d[1]; return {x: eye.p[0] + d[0] * k, z: eye.p[2] + d[2] * k}; }};
 }

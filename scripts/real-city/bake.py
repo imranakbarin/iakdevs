@@ -6,6 +6,7 @@ from shapely.geometry import shape, Polygon, LineString, Point, box
 from shapely.ops import unary_union, split, nearest_points, substring
 from shapely.strtree import STRtree
 from shapely import affinity, prepare, contains_xy
+from ground import Ground, Grid, Ramp, Level, Survey, grids
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'places')); P=importlib.import_module(sys.argv[1] if len(sys.argv)>1 else 'westminster'); GIVEN={}
 def give():   # (what the place has set itself is left alone)
     v=vars(P); new={k:x for k,x in globals().items() if not k.startswith('__') and (k not in v or (k in GIVEN and v[k] is GIVEN[k]))}; v.update(new); GIVEN.update(new); return P
@@ -20,11 +21,13 @@ name=lambda x:((x or {}).get('properties',{}).get('names') or {}).get('primary')
 AREA=m(box(*P.NEAR)); WIDE=m(box(*P.WIDE)).intersection(box(-1290,-1290,1290,1290))
 # tiles of the facade sheet (facades.py) with the size in metres of one bay and one storey
 ASH,SASH,BRICK,GOTH,GLASS,PORT,RUST,SHOP,BAND,PCH,ABBEY,RIBBON,SLATE,RIBS,FLAT,PANEL=range(16); PLAIN=16
-SIZE={ASH:(3.2,3.2),SASH:(3.2,3.6),BRICK:(3.,3.4),GOTH:(3.4,5.),GLASS:(1.5,3.6),PORT:(3.,3.5),RUST:(3.2,4.4),SHOP:(4.2,4.3),BAND:(3.2,3.5),PCH:(3.6,3.7),ABBEY:(6.,12.),RIBBON:(3.,3.5),SLATE:(3.,3.),RIBS:(2.4,3.),FLAT:(8.,8.),PANEL:(2.4,6.),PLAIN:(8.,8.)}
-class Mesh:
-    def __init__(s): s.v=[]
+SIZE={ASH:(3.2,3.2),SASH:(3.2,3.6),BRICK:(3.,3.4),GOTH:(3.4,5.),GLASS:(1.5,3.6),PORT:(3.,3.5),RUST:(3.2,4.4),SHOP:(4.2,4.3),BAND:(3.2,3.5),PCH:(3.6,3.7),ABBEY:(6.,12.),RIBBON:(3.,3.5),SLATE:(3.,3.),RIBS:(2.4,3.),FLAT:(8.,8.),PANEL:(2.4,6.),PLAIN:(8.,8.)}; SIZE.update(getattr(P,'SIZES',{}))
+LAND=None; WATER=getattr(P,'WATER',-4.4); lift=lambda x,y:LAND.h(x,y) if LAND else 0   # (the lie of the land, where there is one: ground.py)
+def sub(a,b,step=8): l=math.dist(a,b); n_=max(1,math.ceil(l/step)) if LAND else 1; q=[a]+[(a[0]+(b[0]-a[0])*i/n_,a[1]+(b[1]-a[1])*i/n_) for i in range(1,n_)]+[b]; return list(zip(q,q[1:]))
+class Mesh:   # lift: what everything put in it is raised by, a number or a height for each spot
+    def __init__(s): s.v=[]; s.lift=0
     def tri(s,*p,uv=None,c=(200,200,200),t=PLAIN,sd=0):
-        for i,q in enumerate(p): u=uv[i] if uv else (q[0]/SIZE[t][0]%64,q[1]/SIZE[t][1]%64); s.v.append((q[0],q[2],-q[1],*u,*c,t,sd))   # points are (east, north, up)
+        for i,q in enumerate(p): u=uv[i] if uv else (q[0]/SIZE[t][0]%64,q[1]/SIZE[t][1]%64); s.v.append((q[0],q[2]+(s.lift(q[0],q[1]) if callable(s.lift) else s.lift),-q[1],*u,*c,t,sd))   # points are (east, north, up)
     def quad(s,a,b,c_,d,uv=None,**k): s.tri(a,b,c_,uv=uv and(uv[0],uv[1],uv[2]),**k); s.tri(a,c_,d,uv=uv and(uv[0],uv[2],uv[3]),**k)
 C=Mesh(); FAR=Mesh(); G=[]; MK=[]
 def tri(p):
@@ -87,6 +90,18 @@ def mansard(M,p,z,rc,sd,rise=3.4,run=1.7):   # a slate slope behind the parapet,
     for i in range(len(a)-1): l=math.dist(a[i],a[i+1]); M.quad((*a[i],z),(*a[i+1],z),(*b[i+1],z+rise),(*b[i],z+rise),uv=[(0,0),(l/3,0),(l/3,1.2),(0,1.2)],c=rc,t=SLATE,sd=sd)
     top(M,q,z+rise,rc,FLAT,sd); return True
 def block(M,cx,cy,w,d,ang,z0,z1,c,t=PLAIN,sd=0,rc=None): p=affinity.rotate(box(cx-w/2,cy-d/2,cx+w/2,cy+d/2),ang,use_radians=True); walls(M,p,z0,z1,c,t,sd); top(M,p,z1,rc or c,PLAIN if t==PLAIN else ASH,sd); return p
+def footing(M,p,at=None,deep=True):   # sets M.lift for something that stands on p: the middle height of the ground round it, and stone below that down to the lowest
+    if not LAND: M.lift=0; return 0
+    r=p.exterior.segmentize(6).buffer(.6).exterior.coords; z=sorted(LAND.h(*q[:2]) for q in r); M.lift=z[len(z)//2] if at is None else at
+    if deep and M.lift-z[0]>.12: walls(M,p,z[0]-M.lift-.2,0,(150,144,130),ASH,9)
+    return M.lift
+def merlons(M,p,z,c,sd,w=1.1,gap=.9,hi=.95,th=.5):   # battlements round the edge of a flat roof
+    for r in [ring(p)]+holes(p):
+        for a,b in zip(r,r[1:]):
+            l=math.dist(a,b); k=int((l+gap)/(w+gap))
+            if k<1: continue
+            an=math.atan2(b[1]-a[1],b[0]-a[0]); dx,dy=math.cos(an),math.sin(an); o=(l-k*(w+gap)+gap)/2
+            for i in range(k): s_=o+i*(w+gap)+w/2; block(M,a[0]+dx*s_-dy*th/2,a[1]+dy*s_+dx*th/2,w,th,an,z-.05,z+hi,c,PLAIN,sd)
 def spike(M,x,y,z,w,ht,c,sd=0):   # a pinnacle: a square post with a little pyramid
     a=[(x-w,y-w),(x+w,y-w),(x+w,y+w),(x-w,y+w)]; zm=z+ht*.42
     for i in range(4): p,q=a[i],a[(i+1)%4]; M.quad((*p,z),(*q,z),(*q,zm),(*p,zm),c=c,t=PLAIN,sd=sd); M.tri((*p,zm),(*q,zm),(x,y,z+ht),c=c,t=PLAIN,sd=sd)
@@ -103,16 +118,22 @@ for x in list(B.values())+parts:
     g=m(shape(x['geometry'])).buffer(0); g=g if part else g.intersection(AREA)
     z0,z1=num(q); known=next((v for k,v in P.KNOWN.items() if nm.startswith(k)),None)
     for p in polys(g):
-        p=p.simplify(.08); a=p.area; H=z1 or (num(own['properties'])[1] if own and part else None) or known or (3.6 if a<40 else 6 if a<90 else 11+h(q['id'])%4*3.3+(3 if a>900 else 0))
+        p=p.simplify(.08); a=p.area; H=z1 or (P.tall(nm,p,q) if hasattr(P,'tall') else None) or (num(own['properties'])[1] if own and part else None) or known or (3.6 if a<40 else 6 if a<90 else 11+h(q['id'])%4*3.3+(3 if a>900 else 0))
         if not part and known and not z1: H=known
         if not part and known and z1 and z1<known*.6: H=known
         todo.append((x,q,part,own,nm,p,z0,max(H,z0+.2)))
 tree=STRtree([t[5] for t in todo]); tops=[t[7] for t in todo]
 def covered(x,y,z,me):   # something as tall stands right here
     pt=Point(x,y); return any(i!=me and tops[i]>=z and todo[i][5].contains(pt) for i in tree.query(pt))
-roadside=unary_union([m(shape(x['geometry'])).intersection(AREA) for x in L('segment') if cls(x) in('primary','secondary','tertiary')]); n=0
+roadside=unary_union([m(shape(x['geometry'])).intersection(AREA) for x in L('segment') if cls(x) in('primary','secondary','tertiary','trunk')]); n=0
+if hasattr(P,'ground'): LAND=give().ground()
+lifts={}
 for me,(x,q,part,own,nm,p,z0,H) in enumerate(todo):
     k=h((own or x)['properties']['id']); sd=k%250+5; mat=q.get('facade_material') or ''; fc=hexc(q['facade_color']) if q.get('facade_color') else None; rs=q.get('roof_shape'); rh=q.get('roof_height') or (0 if rs in(None,'flat') else min(4,H*.25)); a=p.area; base=None; rt=SLATE; rc=hexc(q['roof_color']) if q.get('roof_color') else None
+    if LAND:   # (all parts of one building stand at one height)
+        i=(own or x)['properties']['id']; low=give().level(nm,p,own)
+        if i not in lifts: g0=max(polys(m(shape((own or x)['geometry'])).buffer(0)),key=lambda g:g.area); lifts[i]=footing(Mesh(),g0,low,False)
+        footing(C,p,lifts[i],z0<1)
     w=min(math.dist(*e) for e in zip(ring(p),ring(p)[1:])); own_=give().style(nm,q,part,p,H,z0,a,k,fc,rs,rh,mat); look={}
     if own_: look=own_; c,t=own_['c'],own_['t']; rc=own_.get('rc',rc); rt=own_.get('rt',rt); rh=own_.get('rh',rh); rs=own_.get('rs',rs); base=own_.get('base'); sd=own_.get('sd',sd)
     elif mat=='brick' or q.get('class') in('house','apartments','residential','school') or k%3==0: c=RED[k%5]; t=BRICK; rc=SL[k%3]; base=SHOP if p.distance(roadside)<16 and a<1500 and H>9 else None
@@ -120,7 +141,7 @@ for me,(x,q,part,own,nm,p,z0,H) in enumerate(todo):
     else: c=fc if fc and rough(fc) and max(fc)<215 else STONE[k%5]; t=SASH; base=(SHOP if k%4==0 else RUST); rc=SL[k%3]
     if a<45 and H<6: t=PLAIN if t in(GLASS,) else ASH; base=None
     if z0>1: base=None
-    skip=None; old=t in(SASH,BRICK,BAND) and not part
+    skip=None; old=t in(SASH,BRICK,BAND) and not part and not look.get('plain')
     if rs=='mans' or (old and rs in(None,'flat','mansard') and H>9 and a>90):
         rise=rh if rs=='mans' else 3.4 if (k>>4)%3 else 0; zb=H-rise; pw=.9
         walls(C,p,z0,zb+pw*.6,c,t,sd,base); q2=p.buffer(.38,join_style=2,mitre_limit=2)
@@ -136,6 +157,7 @@ for me,(x,q,part,own,nm,p,z0,H) in enumerate(todo):
                 top(C,u,zb-.1,rc if rise else (128,124,116),FLAT,sd)
         ztop=zb-.1+(rise if rise else 0)
     else: roof(C,p,H,rh,rs,q.get('roof_direction'),c,rc or c,t,rt,sd,z0,base); ztop=H-rh
+    if look.get('merlon'): merlons(C,p,ztop,c,sd)
     # life on the roofs: lift housings and plant, chimney stacks
     if a>260 and z0<1 and not look.get('plain') and H>10 and rs in(None,'flat','mans','mansard'):
         inn=p.buffer(-look.get('inset',5)); r2=np.random.default_rng(k); bx=inn.bounds if not inn.is_empty else None; ed=ring(p); L2=max(zip(ed,ed[1:]),key=lambda e:math.dist(*e)); an=math.atan2(L2[1][1]-L2[0][1],L2[1][0]-L2[0][0])
@@ -156,17 +178,17 @@ for me,(x,q,part,own,nm,p,z0,H) in enumerate(todo):
                 for i in range(int(l/1.1)): s=(i+.5)/int(l/1.1); X,Y=e[0]+(f[0]-e[0])*s,e[1]+(f[1]-e[1])*s; panel(C,(X-(f[0]-e[0])/l*.3,Y-(f[1]-e[1])/l*.3),(X+(f[0]-e[0])/l*.3,Y+(f[1]-e[1])/l*.3),zb-.05,zb+.55,c,PLAIN,sd)
     n+=1
 
-give().landmarks()
+C.lift=0; give().landmarks()
 
 # ---- streets. The map has centre lines; two one-way halves of one road are kept apart so the island between them survives
 WID={'motorway':14,'trunk':12,'primary':10.4,'secondary':9,'tertiary':8,'residential':7,'unclassified':7,'service':4.2,'cycleway':2.6}; segs=[]
 for x in L('segment'):
     q=x['properties']; c=q.get('class'); fl=flags(q)
-    if q.get('subtype')!='road' or 'is_tunnel' in fl or any(r['value']<0 for r in q.get('level_rules') or []): continue
-    g=m(shape(x['geometry'])); one=any(a['access_type']=='denied' and (a.get('when') or {}).get('heading')=='backward' and not (a.get('when') or {}).get('mode') and not (a.get('when') or {}).get('using') for a in q.get('access_restrictions') or []); segs.append((x,q,c,g,one,fl))
+    if q.get('subtype')!='road' or ('is_tunnel' in fl and 'is_bridge' not in fl) or any(r['value']<0 for r in q.get('level_rules') or []): continue
+    g=m(shape(x['geometry'])); one=any(a['access_type']=='denied' and (a.get('when') or {}).get('heading')=='backward' and not (a.get('when') or {}).get('mode') and not (a.get('when') or {}).get('using') for a in q.get('access_restrictions') or []); segs.append((x,q,'primary' if c=='trunk' else c,g,one,fl))
 main=[s for s in segs if s[2] in WID and s[2] not in('service','cycleway')]; mt=STRtree([s[3] for s in main])
 def width(s):
-    w=WID[s[2]]
+    w=P.width(s) if hasattr(P,'width') and P.width(s) else WID[s[2]]
     if s[4] and s[2]=='primary':
         w=9.6; g=s[3]
         for f in(.25,.5,.75):
@@ -189,28 +211,30 @@ for s in main:
         e=substring(g,a['at'],b['at'],normalized=True)
         if e.geom_type=='LineString' and e.length>.4 and AREA.buffer(4).contains(e.interpolate(.5,normalized=True)): roads.append({'p':[[round(u,2),round(-v,2)] for u,v in e.coords],'w':round(w,1),'one':int(one),'c':c[0],'a':nid(a['connector_id']),'b':nid(b['connector_id']),'n':name(x),'g':e,'up':[],'dn':[]})
 for s in segs:
-    if s[2] in('service','cycleway') and not s[3].intersection(AREA).is_empty: car.append(s[3].intersection(AREA).buffer(WID[s[2]]/2,cap_style=1,quad_segs=3))
+    if s[2] in('service','cycleway') and not s[3].intersection(AREA).is_empty: car.append((s[3].difference(P.OVER) if LAND else s[3]).intersection(AREA).buffer(WID[s[2]]/2,cap_style=1,quad_segs=3))
 infra=L('infrastructure'); water=unary_union([m(shape(x['geometry'])).buffer(0) for x in L('water') if cls(x) in('river','sea') and 'Polygon' in x['geometry']['type']]).intersection(AREA); water=unary_union([Polygon(p.exterior) for p in polys(water)])   # (the piers of the bridge are holes in the river)
+if LAND: water=unary_union([water]+[p for p,_ in give().pools()])
 br=[(name(x),m(shape(x['geometry'])).buffer(0)) for x in infra if cls(x)=='bridge' and x['geometry']['type']=='Polygon']; wb=max((g for k,g in br if k==P.BRIDGE),key=lambda g:g.area)
+if LAND: wb=give().deck(wb)
 isl=unary_union([m(shape(x['geometry'])).buffer(0) for x in infra if cls(x)=='kerb' and x['geometry']['type']=='Polygon']); isl=unary_union([isl]+P.islands(Polygon))
 foot=[s for s in segs if s[2] in('footway','pedestrian','path','steps')]; paths=unary_union([s[3].buffer(1.5) for s in foot])
 solidp=unary_union([t[5] for t in todo if t[6]<1]); land=AREA.difference(water); dry=unary_union([land,wb]); roadp=unary_union(car).buffer(1.6).buffer(-1.6).simplify(.06).difference(isl).intersection(dry); roadp=roadp.difference(solidp.buffer(-.2)); pave=dry.difference(roadp)
 lu=L('land_use'); green=lambda src:unary_union([m(shape(x['geometry'])).buffer(0) for x in src if cls(x) in('grass','garden','park','flowerbed','pitch','recreation_ground','cemetery') and 'Polygon' in x['geometry']['type']])
 grass=green(lu).intersection(pave).difference(paths).difference(wb).difference(roadp.buffer(2)).buffer(-.3).buffer(.3); ROAD,PAVE,GRASS,KERB,PATH,FARG,FARR,FARP=range(8)
 def lay(g,z,k):
-    for p in polys(g):
-        for t in tris(p): G.extend((u[0],z,-u[1],k) for u in t)
+    for p,f in (LAND.cut(g) if LAND else ((p,None) for p in polys(g))):
+        for t in tris(p): G.extend((u[0],z+(f(u[0],u[1]) if f else 0),-u[1],k) for u in t)
 kerb=pave.intersection(roadp.buffer(.28)); lay(roadp,0,ROAD); lay(kerb,.13,KERB); rest=pave.difference(kerb).difference(grass); park=green([x for x in lu if cls(x)=='park']); lay(rest.difference(park),.13,PAVE); lay(rest.intersection(park),.13,PATH); lay(grass,.17,GRASS)
 for p in polys(roadp):
     for r in[list(p.exterior.coords) if not p.exterior.is_ccw else list(p.exterior.coords)[::-1]]+[list(i.coords) if i.is_ccw else list(i.coords)[::-1] for i in p.interiors]:   # kerb faces look at the road
-        for a,b in zip(r,r[1:]):
-            for q,z in((a,0),(b,0),(b,.13),(a,0),(b,.13),(a,.13)): G.append((q[0],z,-q[1],KERB))
+        for a,b in (e for e in zip(r,r[1:]) for e in sub(*e,9)):
+            for q,z in((a,0),(b,0),(b,.13),(a,0),(b,.13),(a,.13)): G.append((q[0],z+lift(q[0],q[1]),-q[1],KERB))
 # white and red paint
 WHITE,REDL,STUD,YEL=0,1,2,3
 def paint(g,k):
-    for p in polys(g):
-        for t in tris(p): MK.extend((u[0],.012,-u[1],k) for u in t)
-def strip(a,b,w,k): l=math.dist(a,b) or 1; nx,ny=-(b[1]-a[1])/l*w/2,(b[0]-a[0])/l*w/2; q=[(a[0]+nx,a[1]+ny),(a[0]-nx,a[1]-ny),(b[0]-nx,b[1]-ny),(b[0]+nx,b[1]+ny)]; MK.extend((q[i][0],.012,-q[i][1],k) for i in(0,1,2,0,2,3))
+    for p,f in (LAND.cut(g) if LAND else ((p,None) for p in polys(g))):
+        for t in tris(p): MK.extend((u[0],.012+(f(u[0],u[1]) if f else 0),-u[1],k) for u in t)
+def strip(a,b,w,k): l=math.dist(a,b) or 1; nx,ny=-(b[1]-a[1])/l*w/2,(b[0]-a[0])/l*w/2; q=[(a[0]+nx,a[1]+ny),(a[0]-nx,a[1]-ny),(b[0]-nx,b[1]-ny),(b[0]+nx,b[1]+ny)]; MK.extend((q[i][0],.012+lift(*q[i]),-q[i][1],k) for i in(0,1,2,0,2,3))
 def at(g,s): a=g.interpolate(max(0,s-.4)); b=g.interpolate(min(g.length,s+.4)); l=math.dist(a.coords[0],b.coords[0]) or 1; p=g.interpolate(s); return (p.x,p.y),((b.x-a.x)/l,(b.y-a.y)/l)
 jn=[Point(e['g'].coords[0 if k=='a' else -1]) for e in roads for k in('a','b')]; deg=defaultdict(int); pos={}
 for e in roads:
@@ -254,22 +278,26 @@ for x in infra:
     a=(px-dx*s0-dy*(hw-.3),py-dy*s0+dx*(hw-.3)); b=(px-dx*s0-dy*(-hw+.3 if e['one'] else .15),py-dy*s0+dx*(-hw+.3 if e['one'] else .15)); strip(a,b,.3,WHITE)
     e['dn' if back else 'up'].append(round((e['g'].length-s if back else s)-s0,1)); signals.append([round(px-dx*s0-dy*(hw+.7),2),round(-(py-dy*s0+dx*(hw+.7)),2),round(math.atan2(-dy,dx),3),round(px,1),round(-py,1)])
 # river, embankment walls and the bridge: seven spans of green iron, lattice parapets on top
-wbb=wb.buffer(.6); edge=water.boundary; GR=(150,144,130)
+wbb=wb.buffer(.6); edge=water.boundary; C.lift=lift if LAND else 0; GR=(150,144,130)
 for p in polys(land):
     for r in[ring(p)]+holes(p):
-        for a,b in zip(r,r[1:]):
+        for a,b in (e for e in zip(r,r[1:]) for e in sub(*e)):
             mid=Point((a[0]+b[0])/2,(a[1]+b[1])/2)
             if edge.distance(mid)<.3 and not wbb.contains(mid):
                 l=math.dist(a,b); panel(C,a,b,-7,1.15,GR,ASH,9,(0,l/3.2),(-7/3.2,1.15/3.2)); nx,ny=(b[1]-a[1])/l*.45,-(b[0]-a[0])/l*.45; a2,b2=(a[0]-nx,a[1]-ny),(b[0]-nx,b[1]-ny); panel(C,b2,a2,.1,1.15,GR,ASH,9,(0,l/3.2),(0,.33)); C.quad((*a,1.15),(*b,1.15),(*b2,1.15),(*a2,1.15),c=GR,t=PLAIN,sd=9)
-give().bridge()
+if LAND:   # the walls round what lies at a level of its own
+    C.lift=0
+    for a,b,l_,r_,z in LAND.edge(): give().border(a,b,l_,r_,z)
+C.lift=0; give().bridge()
 for k2,g in br:
-    if g is wb or g.area<200 or g.intersection(water).area<200: continue
-    for p in polys(g.intersection(AREA)): roof(C,p,3.6,0,'flat',None,(138,141,144),(111,112,114),PLAIN,FLAT,1,2.2)
+    if g is wb or g.area<200 or g.intersection(water).area<200 or (LAND and g.intersection(wb).area>.3*g.area): continue
+    for p in polys(g.intersection(AREA)): C.lift=lift(p.centroid.x,p.centroid.y); roof(C,p,3.6,0,'flat',None,(138,141,144),(111,112,114),PLAIN,FLAT,1,2.2)
 # the railway on its brick arches into Waterloo
 rail=unary_union([m(shape(x['geometry'])).buffer(2.1,cap_style=2) for x in L('segment') if x['properties'].get('subtype')=='rail' and cls(x)=='standard_gauge' and 'is_tunnel' not in flags(x['properties'])]).buffer(.6).buffer(-.3).intersection(AREA).difference(solidp)
-for p in polys(rail.difference(roadp.buffer(1.5))): roof(C,p.simplify(.3),6.6,0,'flat',None,(128,92,70),(92,84,76),ASH,FLAT,5,0)
-for p in polys(rail.intersection(roadp.buffer(1.5))): p=p.simplify(.3); roof(C,p,6.6,0,'flat',None,(84,92,90),(92,84,76),PLAIN,FLAT,5,5.2); top(C,p,5.2,(50,50,50),PLAIN)
+for p in polys(rail.difference(roadp.buffer(1.5))): footing(C,p); roof(C,p.simplify(.3),6.6,0,'flat',None,(128,92,70),(92,84,76),ASH,FLAT,5,0)
+for p in polys(rail.intersection(roadp.buffer(1.5))): p=p.simplify(.3); footing(C,p,None,False); roof(C,p,6.6,0,'flat',None,(84,92,90),(92,84,76),PLAIN,FLAT,5,5.2); top(C,p,5.2,(50,50,50),PLAIN)
 for sg,k in((1,0),): pass
+C.lift=lift if LAND else 0
 for g in lines_of(rail.boundary): 
     g=g.simplify(.3)
     for a,b in zip(g.coords,g.coords[1:]):
@@ -285,7 +313,7 @@ for x in infra:
         for p in polys(q): walls(C,p,.1,hg,cw,ASH if cls(x)=='wall' else PLAIN,7); top(C,p,hg,cw,PLAIN)
 # ---- things that stand in the street
 pt2=lambda p:[round(p.x,2),round(-p.y,2)]; near=lambda c,f=lambda x:True:[pt2(p) for x in infra if cls(x)==c and f(x) for p in[m(shape(x['geometry'])).centroid] if AREA.contains(p) and not solidp.contains(p)]
-trees=[pt2(p) for p in(m(shape(x['geometry'])) for x in L('land') if cls(x)=='tree') if AREA.contains(p)]; tl=STRtree([Point(a,-b) for a,b in trees])
+trees=[pt2(p) for p in(m(shape(x['geometry'])) for x in L('land') if cls(x)=='tree') if AREA.contains(p)]; trees=[t for t in trees if not(LAND and roadp.contains(Point(t[0],-t[1])))]; tl=STRtree([Point(a,-b) for a,b in trees])
 woods=unary_union([m(shape(x['geometry'])).buffer(0) for x in lu if cls(x) in('park','garden') and 'Polygon' in x['geometry']['type']]).intersection(AREA).difference(solidp.buffer(3)).difference(roadp.buffer(3)).difference(paths)
 lamps=[[a,b,0,0] for a,b in near('street_lamp')]; have=[Point(a,-b) for a,b,*_ in lamps]
 def lamp_line(g,off,step,kind,ok):
@@ -298,7 +326,7 @@ walkable=pave.difference(solidp.buffer(.4)).difference(grass).difference(wb)
 for e in sorted(roads,key=lambda e:-e['w']):
     for sg in(1,-1): lamp_line(e['g'],sg*(e['w']/2+.75),30 if e['c'] in'pst' else 34,0,walkable)
 lamps+=give().bridge_lamps()
-for l in lines_of(edge):   # the globes along the river wall
+for l in lines_of(edge if not LAND else edge.difference(unary_union([p for p,_ in give().pools()]).buffer(1))):   # the globes along the river wall
     s=10
     while s<l.length:
         p=l.interpolate(s); s+=20
@@ -326,28 +354,31 @@ for x,q,c,g,one,fl in okw:
 # ---- the ring around it, plainer the further out
 ww=unary_union([m(shape(x['geometry'])).buffer(0) for x in L('wide/water') if cls(x) in('river','sea') and 'Polygon' in x['geometry']['type']]).intersection(WIDE); ww=unary_union([Polygon(p.exterior) for p in polys(ww)]); ring_=WIDE.difference(AREA)
 wr=unary_union([m(shape(x['geometry'])).buffer(WID[cls(x)]/2+.6,quad_segs=2) for x in L('wide/segment') if cls(x) in('primary','secondary','tertiary','trunk','residential','unclassified') and 'is_tunnel' not in flags(x['properties']) and 'is_bridge' not in flags(x['properties'])]).intersection(ring_).simplify(.6); wg=green(L('wide/land_use')).intersection(ring_).simplify(1).difference(wr).difference(ww); wl=ring_.difference(ww).difference(wg).difference(wr)
-rg=np.random.default_rng(8); wp=green([x for x in L('wide/land_use') if cls(x) in('park','garden')]).intersection(wg).buffer(-3); prepare(wp); bx=wp.bounds; far_trees=[[round(float(a),1),round(-float(b),1)] for a,b in zip(rg.uniform(bx[0],bx[2],26000),rg.uniform(bx[1],bx[3],26000)) if contains_xy(wp,a,b)][:1500]
+C.lift=0; rg=np.random.default_rng(8); wp=green([x for x in L('wide/land_use') if cls(x) in('park','garden')]).intersection(wg).buffer(-3); prepare(wp); bx=wp.bounds; far_trees=[[round(float(a),1),round(-float(b),1)] for a,b in zip(rg.uniform(bx[0],bx[2],26000),rg.uniform(bx[1],bx[3],26000)) if contains_xy(wp,a,b)][:1500]
 lay(wr,-.02,FARR); lay(wg,.0,GRASS); lay(wl.simplify(.3),-.02,FARP); nf=0
 for p in polys(WIDE.difference(ww)):
     for r in[ring(p)]+holes(p):
         for a,b in zip(r,r[1:]):
-            q=Point((a[0]+b[0])/2,(a[1]+b[1])/2)
+            q=Point((a[0]+b[0])/2,(a[1]+b[1])/2); FAR.lift=lift if LAND else 0
             if not AREA.contains(q) and ww.distance(q)<.5: panel(FAR,a,b,-7,1.1,GR,ASH,9,(0,math.dist(a,b)/3.2),(0,2.5))
+FAR.lift=getattr(P,'SPAN',0)
 for x in L('wide/segment'):
-    if 'is_bridge' in flags(x['properties']) and cls(x) in('primary','secondary','standard_gauge'):
+    if 'is_bridge' in flags(x['properties']) and cls(x) in('primary','secondary','standard_gauge','trunk'):
         g=m(shape(x['geometry'])).intersection(ww).difference(AREA)
         for l in lines_of(g):
             if l.length>60:
                 for p in polys(l.buffer(9 if cls(x)!='standard_gauge' else 4,cap_style=2)): roof(FAR,p.simplify(.5),3.4,0,'flat',None,(126,124,118),(90,90,90),PLAIN,FLAT,1,1.2)
 hv=water.union(ww); inA=AREA
+tall=give().skyline() if LAND else set()   # (built there, in more detail)
 for x in L('wide/building'):
     q=x['properties']; g=m(shape(x['geometry']))
+    if q['id'] in tall: continue
     if inA.contains(g.centroid) or not WIDE.contains(g) or q.get('is_underground'): continue
     H=num(q)[1]; a=g.area; d=g.distance(AREA)
     if a<(60 if d<120 else 160 if d<350 else 320): continue
     k=h(q['id']); H=H or (8+k%4*2.6 if a<250 else 13+k%5*3.2); t,c=((BRICK,tuple(int(v*.6+60) for v in RED[k%5])) if k%3==0 else (SASH,STONE[k%5])) if H<38 else ((PORT,(186,180,168)) if k%2 else (GLASS,(140,148,154)))
     for p in polys(g.buffer(0).simplify(.6 if d<150 else 1.4)):
-        p=Polygon(p.exterior) if d>200 else p; rs=q.get('roof_shape'); rh=q.get('roof_height') or (min(4,H*.25) if rs in('gabled','hipped','pyramidal') else 0)
+        p=Polygon(p.exterior) if d>200 else p; footing(FAR,p); rs=q.get('roof_shape'); rh=q.get('roof_height') or (min(4,H*.25) if rs in('gabled','hipped','pyramidal') else 0)
         if d<260 and not rh and t in(BRICK,SASH) and H>8 and k%3: walls(FAR,p,0,H-3,c,t,k%250+5); z=mansard(FAR,p,H-3,SL[k%3],k%250+5,3,1.6); (top(FAR,p,H-3,(120,116,110),FLAT,k%250+5) if not z else None)
         else: roof(FAR,p,H,rh,rs,q.get('roof_direction'),c,SL[k%3],t,SLATE,k%250+5,0)
         nf+=1
@@ -379,5 +410,5 @@ for k,v,kd in(('city',C.v,'solid'),('far',FAR.v,'solid'),('ground',G,'flat'),('m
     meta['groups'][k]={'off':len(out),'n':len(r_),'stride':st,'ioff':len(out)+len(rb)*st,'ni':i_.size}; out.extend(rb.T.tobytes()); out.extend(np.frombuffer(zz.tobytes(),'u1').reshape(-1,4).T.tobytes()); print(k,len(r_),'corners',i_.size//3,'triangles')
 stand['more']=far_trees
 for e in roads: del e['g']
-meta.update(area=[round(v,1) for v in(x0,-y1,x1,-y0)],**give().meta(),roads=roads,nodes=len(nodes),walks=walks,cross=walkx,river=[[[round(a,1),round(-b,1)] for a,b in p.simplify(2).exterior.coords] for p in polys(water)],roadpoly=[[[ [round(a,1),round(-b,1)] for a,b in r_.coords] for r_ in[p.exterior,*p.interiors]] for p in polys(roadp.simplify(.4)) if p.area>300],**stand)
+meta.update(area=[round(v,1) for v in(x0,-y1,x1,-y0)],**({'water':WATER,'land':LAND.meta()} if LAND else {}),**give().meta(),roads=roads,nodes=len(nodes),walks=walks,cross=walkx,river=[[[round(a,1),round(-b,1)] for a,b in p.simplify(2).exterior.coords] for p in polys(water)],roadpoly=[[[ [round(a,1),round(-b,1)] for a,b in r_.coords] for r_ in[p.exterior,*p.interiors]] for p in polys(roadp.simplify(.4)) if p.area>300],**stand)
 gz=gzip.compress(bytes(out),9,mtime=0); open('out/city.bin.gz','wb').write(gz); json.dump(meta,open('out/city.json','w'),separators=(',',':')); print(n,'solids near',nf,'far; trees',len(trees),'lamps',len(lamps),'signals',len(signals),'roads',len(roads),'walks',len(walks),'crossings',len(walkx),'zebra',len(zebra),'| bin',round(len(out)/1e6,1),'MB, gz',round(len(gz)/1e6,2),'json',round(len(json.dumps(meta))/1e3),'kB')

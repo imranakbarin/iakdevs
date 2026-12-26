@@ -1,11 +1,12 @@
 // Real city: the ground everybody stands on. Loads the baked city, and gives every material the same air: how much sky each spot sees, the pools of light under the lamps, and haze the colour of the sky behind it.
 import * as THREE from 'three';
 import {NOISE} from './sky.mjs';
+import {createGround} from './ground.mjs';
 export async function loadCity(base, onPart = () => {}) {
   const v = document.querySelector('script[data-stamp]'), tail = v ? '?v=' + v.dataset.stamp : '';
   const get = async (f, as) => { const r = await fetch(base + f + tail); if (!r.ok) throw new Error(f + ' ' + r.status); onPart(); return as === 'json' ? r.json() : r; }, pic = async f => { const im = new Image(); im.src = base + f + tail; await im.decode(); onPart(); return im; };
   const [meta, bin, facades, relief, sky] = await Promise.all([get('city.json', 'json'), get('city.bin.gz').then(async r => { const b = await r.arrayBuffer(), h = new Uint8Array(b, 0, 2); return h[0] === 31 && h[1] === 139 ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b; }), pic('facades.webp'), pic('relief.webp'), pic('sky.webp')]);
-  return {meta, bin, facades, relief, sky};
+  return {meta, bin, facades, relief, sky, ground: createGround(meta)};
 }
 // the file keeps the bytes of all corners side by side (they compress better so); this puts them back in order
 function unpack(city, name) {
@@ -27,14 +28,17 @@ function lampMap(meta, lite) {
   for (const [x, z, kind, a] of meta.lamps) { const r = (kind === 0 ? 17 : 11) * k, px = (x + (kind === 0 ? Math.cos(a) * 1.6 : 0) - x0) * k, py = (z - (kind === 0 ? Math.sin(a) * 1.6 : 0) - z0) * k, q = g.createRadialGradient(px, py, 0, px, py, r); q.addColorStop(0, 'rgba(255,255,255,.62)'); q.addColorStop(.25, 'rgba(255,255,255,.36)'); q.addColorStop(.6, 'rgba(255,255,255,.09)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(px - r, py - r, r * 2, r * 2); }
   const t = new THREE.CanvasTexture(c); t.flipY = false; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t;
 }
+// the height of the ground as a picture, for the shaders (metres)
+function landMap(city, lite) { const [x0, z0, x1, z1] = city.meta.area, k = lite ? 4 : 2, w = Math.round((x1 - x0) / k), h = Math.round((z1 - z0) / k), d = new Uint16Array(w * h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) d[j * w + i] = THREE.DataUtils.toHalfFloat(city.ground.h(x0 + (i + .5) * (x1 - x0) / w, z0 + (j + .5) * (z1 - z0) / h)); const t = new THREE.DataTexture(d, w, h, THREE.RedFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
 export function createAir(city, skyCube, lite) {
   const seen = new THREE.Texture(city.sky); seen.flipY = false; seen.generateMipmaps = false; seen.minFilter = seen.magFilter = THREE.LinearFilter; seen.needsUpdate = true; const a = city.meta.area;
-  const u = {uSeen: {value: seen}, uLamps: {value: lampMap(city.meta, lite)}, uArea: {value: new THREE.Vector4(a[0], a[1], 1 / (a[2] - a[0]), 1 / (a[3] - a[1]))}, uSky: {value: skyCube}, uNight: {value: 0}, uFar: {value: 9000}, uWet: {value: 0}, uSnow: {value: 0}, uTime: {value: 0}, uGlow: {value: 1}};
+  const u = {uSeen: {value: seen}, uLamps: {value: lampMap(city.meta, lite)}, uArea: {value: new THREE.Vector4(a[0], a[1], 1 / (a[2] - a[0]), 1 / (a[3] - a[1]))}, uSky: {value: skyCube}, uNight: {value: 0}, uFar: {value: 9000}, uWet: {value: 0}, uSnow: {value: 0}, uTime: {value: 0}, uGlow: {value: 1}, ...(city.ground.flat ? {} : {uLand: {value: landMap(city, lite)}})};
   const HEAD = `uniform sampler2D uSeen,uLamps;uniform vec4 uArea;uniform samplerCube uSky;uniform float uNight,uFar,uWet,uSnow,uTime,uGlow;varying vec3 vW;${NOISE}
 float fbm(vec2 p){return vn(p)*.5+vn(p*2.1)*.3+vn(p*4.7)*.2;}
 vec2 mapAt(vec2 p){return (p-uArea.xy)*uArea.zw;}
-float openTo(vec3 w,vec3 n){vec2 q=mapAt(w.xz+n.xz*1.6);if(q.x<.0||q.y<.0||q.x>1.||q.y>1.)return .86;vec4 s=texture2D(uSeen,q);float h=max(s.g*100.,.5);return mix(s.r,1.,smoothstep(0.,1.,clamp(w.y/h,0.,1.)));}
-vec3 lampAt(vec3 w){vec2 q=mapAt(w.xz);if(uNight<.01||q.x<.0||q.y<.0||q.x>1.||q.y>1.)return vec3(0.);float l=texture2D(uLamps,q).r;return vec3(1.,.74,.44)*l*l*uNight*1.5*uGlow*(w.y>7.5?exp(-(w.y-7.5)*.35):1.);}
+${city.ground.flat ? 'float landAt(vec2 q){return 0.;}' : 'uniform sampler2D uLand;float landAt(vec2 q){return texture2D(uLand,q).r;}'}
+float openTo(vec3 w,vec3 n){vec2 q=mapAt(w.xz+n.xz*1.6);if(q.x<.0||q.y<.0||q.x>1.||q.y>1.)return .86;vec4 s=texture2D(uSeen,q);float h=max(s.g*100.,.5);return mix(s.r,1.,smoothstep(0.,1.,clamp((w.y-landAt(q))/h,0.,1.)));}
+vec3 lampAt(vec3 w){vec2 q=mapAt(w.xz);if(uNight<.01||q.x<.0||q.y<.0||q.x>1.||q.y>1.)return vec3(0.);float l=texture2D(uLamps,q).r;w.y-=landAt(q);return vec3(1.,.74,.44)*l*l*uNight*1.5*uGlow*(w.y>7.5?exp(-(w.y-7.5)*.35):1.);}
 vec3 hazed(vec3 c){vec3 e=vW-cameraPosition;float d=length(e),f=1.-exp(-pow(d/uFar,1.15));e.y=max(e.y,0.)+d*.02;return mix(c,textureLod(uSky,normalize(e),4.5).rgb,f);}`;
   // o: color (after the albedo is known), rough, emit, normal: GLSL; attr/vary/vert: extra vertex data
   function dress(mat, o = {}) {

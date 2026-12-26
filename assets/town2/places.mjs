@@ -6,8 +6,8 @@ const JAM = 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/', cam = (id,
 const OVERLAY = [[0, 0, .5, .055], [.74, 0, 1, .135], [0, .94, 1, 1], [0, .06, .2, .19]];   // the time, the logo, the caption and the camera number burnt into every picture
 export const PLACES = [
   cam('piccadilly', 'Piccadilly Circus', '\u{1F3AD}', 51.5096, -.1348, '00001.07450', [[0, 0, 1, .38]]),   // (the big screens would look like traffic)
-  {...LONDON, id: 'westminster', name: 'Westminster', icon: '\u{1F570}\uFE0F', lat: 51.5009, lon: -.1176, still: JAM + '00001.04502.jpg', real: 'real-city.html'},   // (has its own page: the real place in 3D)
-  cam('tower', 'Tower Bridge approach', '\u{1F3F0}', 51.509, -.0737, '00001.03500'),
+  {...LONDON, id: 'westminster', name: 'Westminster', icon: '\u{1F570}\uFE0F', lat: 51.5009, lon: -.1176, still: JAM + '00001.04502.jpg', real: 'real-city.html', see: 'Big Ben, the bridge and the river as they are now'},   // (has its own page: the real place in 3D)
+  {...LONDON, id: 'tower', name: 'Tower Bridge', icon: '\u{1F3F0}', lat: 51.509, lon: -.0737, still: JAM + '00001.03500.jpg', real: 'real-city.html?place=tower', see: 'The bridge, the Tower of London and the river as they are now'},
   cam('trafalgar', 'Trafalgar Square', '\u{1F981}', 51.5074, -.1277, '00001.06502'),
   cam('hydepark', 'Hyde Park Corner', '\u{1F333}', 51.5021, -.1524, '00001.06515', [[0, 0, 1, .22]]),
   cam('stgeorge', 'St George\u2019s Circus', '\u{1F5FC}', 51.499, -.1049, '00001.04245', [[.38, 0, .72, .62]]),   // (the obelisk and its lights)
