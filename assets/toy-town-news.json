@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-26T07:24:47.325Z",
+  "generated_at": "2026-12-26T14:56:49.966Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,12 +16,12 @@
   ],
   "stories": [
     {
-      "title": "Gearheads Roll into Community Toy Drive in a Sleigh Built from Converted Ford Ambulance (WATCH)",
-      "url": "https://www.goodnewsnetwork.org/gearheads-roll-into-community-toy-drive-in-a-sleigh-built-from-converted-ford-ambulance-watch/",
+      "title": "Eating Hard Cheeses Can be Good for Your heart, New Study Says",
+      "url": "https://www.goodnewsnetwork.org/eating-hard-cheeses-can-be-good-for-your-heart-new-study-says/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-25T19:00:31.000Z"
+      "published_at": "2026-12-26T14:51:38.000Z"
     },
     {
       "title": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
@@ -40,12 +40,12 @@
       "published_at": "2026-12-25T21:01:04.000Z"
     },
     {
-      "title": "Who am I? Plus today's other quizzes",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm7448219y40o?at_medium=RSS&at_campaign=rss",
+      "title": "Chohan taken to hospital after collision with team-mate",
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/cvwyy4k056plo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-26T06:27:25.000Z"
+      "published_at": "2026-12-26T13:12:51.000Z"
     },
     {
       "title": "German voice actors who fear being dubbed out of existence by AI",
@@ -56,28 +56,28 @@
       "published_at": "2026-12-26T00:15:05.000Z"
     },
     {
-      "title": "Are influencers changing the way we see car boot sales?",
-      "url": "https://www.bbc.co.uk/news/articles/c6n9rnnzx3eeo?at_medium=RSS&at_campaign=rss",
+      "title": "Boxing Day sales off to steady start, early data suggests",
+      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-26T07:11:56.000Z"
+      "published_at": "2026-12-26T13:45:48.000Z"
     },
     {
-      "title": "Al Jazeera network banned from operating in Pakistan",
-      "url": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
+      "title": "North Korea's Kim opens ski resort in tourism drive",
+      "url": "https://www.dw.com/en/north-korea-s-kim-opens-ski-resort-in-tourism-drive/a-80297900?maca=en-rss-en-world-4025-xml-mrss",
+      "source": "DW",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-26T07:05:51.000Z"
+      "published_at": "2026-12-26T13:47:00.000Z"
     },
     {
-      "title": "Buddhist Kingdom Becomes 48th Nation to Eradicate Malaria",
-      "url": "https://www.goodnewsnetwork.org/buddhist-kingdom-becomes-48th-nation-to-eradicate-malaria/",
+      "title": "Your 2027 Weekly Horoscope: ‘Free Will Astrology’ by Rob Brezsny",
+      "url": "https://www.goodnewsnetwork.org/horoscope-from-rob-brezsnys-free-will-astrology-12-26-2026/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-25T16:30:16.000Z"
+      "published_at": "2026-12-26T11:00:00.000Z"
     },
     {
       "title": "I'm spending Christmas Day on Christmas Island with 100 million crabs",
