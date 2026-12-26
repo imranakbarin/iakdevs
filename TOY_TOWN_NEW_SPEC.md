@@ -286,6 +286,19 @@ At the default zoom the whole island is on screen, so anything small and bright 
 - **Fewer shore marks** (`wild3d.mjs`): 90 beach spots instead of 150.
 - No simulation, route, building id or gameplay changes; the extra detail layers keep their own distance rules.
 
+## 4n. The World Window (December 2026)
+
+`?live=<place>` (or the "Live world" button) lets the town follow a real place. Opt-in: without it no other server is asked for anything and the simulation, its random stream and the saved town are unchanged.
+
+- **Places** (`places.mjs`): eight London street cameras (Transport for London JamCams: a ~10 s clip renewed every few minutes, open data, CORS open) and six cities with clock, sun and weather only. A camera entry needs `clip`, `still`, `by`/`byUrl` (credit is mandatory, tested) and `ignore` boxes for burnt-in captions, logos and advertising screens. Only add cameras whose owner publishes them as open data and lets a web page read the pixels.
+- **Clock and sun** (`sun.mjs`): the town runs on the place's local time at real speed. `lightHour` bends the real day (sunrise and sunset from latitude, longitude and date) onto the one day `sky.mjs` knows. The lamplighter follows the light, not the clock. News, emergencies and day speed are off.
+- **Weather**: Open-Meteo, every 15 minutes. White ground only if snow is falling or lying. If it cannot be had the card says "weather unknown".
+- **The eye** (`eye.mjs`, pure, runs in a worker): background subtraction on local detail (so pools of headlight do not count), tracking, then size, shape and main colour. It says "about this many of roughly this kind" and nothing else: no faces, plates or identities, no model, nothing uploaded or kept. Standing traffic is not counted. In the dark the colour is reported as unknown and the paint is a guess, and the vehicle's card says so.
+- **Traffic**: each vehicle in the clip becomes one guest on the lanes (at most 12) as the clip reaches it: car, bus (big and red) or lorry (big). The town's own motor traffic stays in the garage meanwhile. People seen walking at night keep twice as many neighbours up (at most 14).
+- **Honesty rules**: the clip's age is always shown; a clip older than 45 minutes is not passed off as now (own traffic returns); a camera that does not answer is said not to answer.
+- **On screen**: the picture airship (`airship.mjs`) shows the clip and keeps to the far side of the island; headlights are one instanced mesh; the card shows the clip with what the eye followed. Budget as in the ordinary town (110 calls, 850k triangles).
+- **A visit is a visit**: a live town neither reads nor writes the lasting one.
+
 ## 5. Art rules
 
 - Fat, rounded, slightly wonky. No sharp corners: `bag.box` is a rounded box; roofs overhang.
