@@ -1587,7 +1587,13 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Tests**: `real-city.test.cjs` (the lift both ways with a full road, nobody on the leaves, waits for a visitor; cutting; walking; the chimes), `real-city-visual.cjs` jobs `bridge` and `foot`. The desktop drawing budget at Tower Bridge went from 80 to 100 calls: 16 more things to draw.
 - **Not verified**: frame rate and the thumb controls on a real phone, how it sounds on real speakers (levels were measured, not heard), Safari.
 
-### 2026-12-26 · Claude · START (the real city: live London, buses and the tide)
+### 2026-12-26 · Claude · PARTIAL (the real city: live London, buses and the tide; built and tested, not merged)
 - **Base**: master 6992eb9 (#270). **Request (owner)**: "Go and start others", the ideas offered after #270: live London, then a time slider, then more places. (This entry was written after the first lines of code, not before them.)
 - **Plan**: `buses.mjs`: TfL's own predictions for the stops in each place put the real buses on their real roads, in time for each stop, with number and destination on the blinds; where a bus is between two stops is worked out, not reported, and the page says so. No made-up buses while the feed answers. `tide.mjs`: the river stands at the level the Environment Agency's gauges read (Westminster and Tower Pier). Tests with made-up answers, spec 4o.
 - **Also touched**: `walkers.mjs`, `traffic.mjs`: people on a long path held up every road it crosses; now only the one they are about to cross.
+- **Done**: as planned, both cities. TfL's times for 22 stops; blinds with number and destination; *Ride a bus* names the line; a line with the next bus. The river at the gauge's height, with a green line on the quays at low water, HMS Belfast afloat and lock gates at St Katharine Docks. Without TfL the buses are simulated and the page says so.
+- **Found on the way, fixed**: people on a long path held up every road it crosses, which froze a junction at Mansell Street for minutes (before this change too).
+- **Tests**: `real-city.test.cjs` (buses on time at their stops, cancelled ones gone, the tide carried on, quays deep enough), `real-city-visual.cjs` job `live`. With a saved evening timetable, half an hour at Tower Bridge: on time at the median, at most 83 s off.
+- **Known limits**: a bus the street camera filmed can also be on the road as the live one, further on. Low water shows walls, not the mud and beaches. Westminster is drawn flat, so its river moves 12% less than the real one.
+- **Not verified**: a weekday rush hour, a real phone, TfL's limit for many visitors behind one address. River boats: the feed was empty on the evening of 26 December; to be looked at by day.
+- **Next**: the time slider (24 hours, snow, fog, New Year's Eve), then more places.

@@ -2,6 +2,20 @@
 export const CITIES = {
   westminster: {
     id: 'westminster', name: 'Westminster', title: 'Westminster, now', ignore: [[0, 0, .5, .055], [.74, 0, 1, .135], [.18, .94, .82, 1], [.9, .5, 1, .76]],
+    stops: [
+      {id: '490005646D', name: 'County Hall', x: -121, z: 20},
+      {id: '490005646E', name: 'County Hall', x: -28, z: 8},
+      {id: '490014498S', name: 'Westminster Station', x: -529, z: -14},
+      {id: '490000266G', name: 'Parliament Square', x: -583, z: -79},
+      {id: '490015048A', name: 'Parliament Square', x: -606, z: -108},
+      {id: '490015048W', name: 'Westminster Abbey', x: -643, z: 82},
+      {id: '490015048T', name: 'Parliament Street', x: -581, z: -176},
+      {id: '490012954C', name: 'St Thomas\u2019 Hospital', x: 39, z: 161},
+      {id: '490005646G', name: 'York Road', x: 72, z: -128},
+      {id: '490003059E', name: 'Abingdon Street', x: -554, z: 368}
+    ],
+    // the river gauge, where its zero lies here (y = zero + k * level; this city is drawn flat, so the river moves a little less than it does), the lowest and highest it is drawn, the green line it leaves, and how far down the quays have to go
+    tide: {gauge: '0006', name: 'Westminster', zero: -6.1, k: .88, low: -8.5, top: -2.2, green: -3.4, under: [-6.9, -8.9]},
     lat: 51.5009, lon: -.11762, tz: 'Europe/London', data: 'assets/real-city/westminster/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04502.mp4',
     light: {sun: 1, clear: 1.9, low: 2.3, grey: [1.95, .2], night: 6},
     // where that camera stands and how it looks, worked out from landmarks in its picture (the towers and turrets of the palace, the crossing, the length and height of a bus); rise: between these two x the road falls a little, seen from it; w and h are the clip's own size
@@ -16,10 +30,27 @@ export const CITIES = {
   },
   tower: {
     id: 'tower', name: 'Tower Bridge', title: 'Tower Bridge, now', view: 'Tower Bridge in 3D: the bridge, the Tower of London, the river and the City behind them, in the light and weather of this moment',
+    // the bus stops asked about (TfL's own numbers and places)
+    stops: [
+      {id: '490015074Z', name: 'Tower Gateway', x: 42, z: -90},
+      {id: '490002076Y', name: 'Tower Gateway', x: -99, z: -159},
+      {id: '490002076RV', name: 'Tower Gateway', x: -103, z: -191},
+      {id: '490013744L', name: 'Tower Bridge', x: -212, z: 593},
+      {id: '490013744P', name: 'Tower Bridge', x: -216, z: 637},
+      {id: '490016580H', name: 'Unicorn Theatre', x: -436, z: 605},
+      {id: '490016580M', name: 'Unicorn Theatre', x: -460, z: 606},
+      {id: '490013745T', name: 'Boss Street', x: -252, z: 765},
+      {id: '490014944W', name: 'St Katharine Docks', x: 131, z: 74},
+      {id: '490014944E', name: 'St Katharine Docks', x: 139, z: 62},
+      {id: '490013573X', name: 'Tower of London', x: -134, z: -64},
+      {id: '490013573W', name: 'Tower of London', x: -155, z: -77}
+    ],
     lifts: 'The bridge opens here when you ask for it and at a quarter past and a quarter to each hour, for a made-up ship; that is not its real timetable.',
     stands: 'A public traffic camera stands at the north end of the approach to the bridge and looks along East Smithfield.', lie: 'Heights of the ground: contains public sector information from the Environment Agency (\u00a9 Environment Agency copyright and/or database right 2015), Open Government Licence. ', 
     // the bridge opens: the middle of its first and second tower, where the leaves hinge, where the road is stopped (all in metres along the bridge from the first tower), its half width, where the ship waits in the river, and half her length
     lift: {a: [-100.85, 349.25], b: [-132.8, 425.4], hinge: 11.5, bar: -13, wide: 9.2, wait: 300, half: 30}, ignore: [[0, 0, .5, .07], [.74, 0, 1, .135], [.03, .07, .18, .18], [.18, .94, .82, 1], [.71, 0, .775, 1]],
+    // (land: streets behind the walls lie lower than a high tide; far off the river is not drawn higher than that)
+    tide: {gauge: '0007', name: 'Tower Pier', zero: -11.2, k: 1, low: -14.3, top: -6.9, land: -8.25, green: -8.65, under: [-10.85, -14.8]}, floats: {a: [-617.5, 243.7], b: [-440.1, 297.1], half: 12.3},
     lat: 51.5090, lon: -.07368, tz: 'Europe/London', data: 'assets/real-city/tower/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.03500.mp4',
     light: {sun: 1, clear: 1.9, low: 2.3, grey: [1.95, .2], night: 6},
     // the camera at the north end of the approach looks along East Smithfield; worked out from the Mint's gatehouse and wall, the crossing island, the stop line and the width of the cars
