@@ -14,7 +14,7 @@ const ready = async () => { for (let n = 0; n < 60; n++) { try { await new Promi
     browser = await chromium.launch({headless: true, args: ['--enable-webgl', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--disable-dev-shm-usage']});
     const errors = [], open = async (viewport, query) => { const pg = await browser.newPage({viewport}); pg.on('pageerror', e => errors.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
       if (process.env.THREE_LOCAL) await pg.route('https://cdn.jsdelivr.net/npm/three@0.187.0/**', r => r.fulfill({path: path.join(process.env.THREE_LOCAL, r.request().url().split('three@0.187.0/')[1]), contentType: 'text/javascript'}));
-      await pg.goto(`http://127.0.0.1:${port}/toy-town-new.html?news=0&tune=0&quality=high` + (query || '')); await pg.waitForFunction(() => !!window.ToyTownNew, null, {timeout: 90000}); return pg; };
+      await pg.goto(`http://127.0.0.1:${port}/toy-town-new.html?news=0&tune=0&quality=high` + (/season=/.test(query || '') ? '' : '&season=autumn') + (query || '')); await pg.waitForFunction(() => !!window.ToyTownNew, null, {timeout: 90000}); return pg; };
     const shot = (pg, name) => pg.screenshot({path: path.join(out, `characters-${name}.png`)});
     const page = await open({width: 1100, height: 700}, '&clean=1');
     // 1. every resident, in every wear, staged in the square: built, costumed, individual, within the triangle budget

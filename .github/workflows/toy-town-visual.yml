@@ -30,6 +30,8 @@ on:
       - 'tests/toy-town-new-visual.cjs'
       - 'tests/toy-town-characters.cjs'
       - 'tests/toy-town-living.cjs'
+      - 'tests/toy-town-live.cjs'
+      - 'tests/fixtures/toy-street.webm'
       - '.github/workflows/toy-town-visual.yml'
 
 permissions:
@@ -100,6 +102,9 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check the living town (activities, doors, trains, animals)
         run: node tests/toy-town-living.cjs
+      - name: Check the World Window (a real place's clock, weather and street camera, stood in for by a made-up clip)
+        if: always()
+        run: node tests/toy-town-live.cjs
       - name: Keep living-town screenshots
         if: always()
         uses: actions/upload-artifact@v4

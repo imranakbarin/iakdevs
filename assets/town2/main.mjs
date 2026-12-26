@@ -37,6 +37,8 @@ import {buildRain as buildRain2, buildPuddles as buildPuddles2, buildSplashes, b
 import {UPGRADES, canBuy, balance as chestBal} from './chest.mjs';
 import {newBite, markerAt, reel as angleReel, message as angleMessage} from './angling.mjs';
 const PLOT_COUNT = PLOTS.length;
+import {openWindow, startWindow, openPicker} from './live.mjs';
+import {createAirship, buildHeadlights} from './airship.mjs';
 import {describeResident, describeBuilding, describeVehicle, describeAnimal, describeTrain} from './inspect.mjs';
 
 const canvas = document.getElementById('town'), q = new URLSearchParams(location.search);
@@ -59,7 +61,9 @@ scene.add(sun, sun.target);
 
 // the day of the week: today's, unless ?day=mon..sun (or 0..6) says otherwise
 function dayFromQuery() { const d = (q.get('day') || '').toLowerCase().slice(0, 3), i = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].indexOf(d); return i >= 0 ? i : /^[0-6]$/.test(q.get('day') || '') ? +q.get('day') : (new Date().getDay() + 6) % 7; }
-const season = SEASONS.includes(q.get('season')) ? q.get('season') : seasonOf(), sagaStore = (() => { try { return localStorage; } catch (e) { return null; } })(), savedSaga = q.get('fresh') === '1' || !sagaStore ? null : loadSaga(sagaStore), sim = createSim(7, {season, weekday: dayFromQuery(), saga: savedSaga, wishSeed: Math.floor(Date.now() / 864e5)}), built = buildTown(sim.graph, season);
+// The World Window (live.mjs): with ?live=<place> the town takes a real place's clock, sun and weather. A live town is a visit: it neither reads nor writes the lasting one.
+const win = await openWindow(q);
+const season = SEASONS.includes(q.get('season')) ? q.get('season') : win ? win.look : seasonOf(), sagaStore = win ? null : (() => { try { return localStorage; } catch (e) { return null; } })(), savedSaga = q.get('fresh') === '1' || !sagaStore ? null : loadSaga(sagaStore), sim = createSim(7, {season, live: win && win.clock, weekday: win ? win.weekday : dayFromQuery(), saga: savedSaga, wishSeed: Math.floor(Date.now() / 864e5)}), built = buildTown(sim.graph, season);
 const sound = createSound();
 scene.add(built.ground, built.sea, built.shallows, built.town, built.glow, built.lampGlow);
 // The magic pass is additive; all original buildings, paths, residents and interactions remain intact.
@@ -90,6 +94,8 @@ const puddles = buildPuddles2(sim.graph); if (season !== 'winter') scene.add(pud
 const splashes = buildSplashes(puddles.userData.spots); if (season !== 'winter') scene.add(splashes);
 const lampDrawn = sim.lamps.map(() => -1);
 const beasts = new Map();
+const toys = new Map();   // (guest vehicles come and go: one geometry per kind and colour)
+function guestCar(v) { const k = v.def.kind + v.def.colour; if (!toys.has(k)) toys.set(k, buildVehicle(v.def, built.material)); const g = toys.get(k).clone(); scene.add(g); cars.set(v.id, g); g.traverse(o => { if (o.isMesh) o.castShadow = shadowsNear && !lite; }); return g; }
 sim.vehicles.forEach(v => { const g = v.def.kind === 'horsecart' ? buildHorse({cart: true, z: .3, scale: 1}) : buildVehicle(v.def, built.material); if (v.def.kind === 'horsecart') beasts.set(v.id, createBeast(g, 3)); scene.add(g); cars.set(v.id, g); });
 
 // Things that live on their own: the train, the boat at the jetty, the farm animals and the ducks on the pond.
@@ -180,11 +186,11 @@ if (roomBar) {
 }
 addEventListener('keydown',e=>{if(e.key==='Escape'&&gallery.id){leaveRoom();e.preventDefault();}});
 
-function fit() { const a = innerWidth / innerHeight; view.tdist = view.dist = clamp(34, a > 1.5 ? 43 : 43 * 1.5 / a, 92); }
+function fit() { const a = innerWidth / innerHeight; view.tdist = view.dist = clamp(34, a > 1.5 ? 43 : 43 * 1.5 / a, 92); if (win && win.place.clip) { view.tz = view.z = -3.6; view.tdist = view.dist = Math.min(96, view.dist * 1.12); } }   // (room for the picture airship over the far shore)
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 function placeCamera() {
   const c = Math.cos(TILT), s = Math.sin(TILT);
-  { const rr = sim.weather.rain || 0; scene.fog.near = view.dist + 40 - rr * 26; scene.fog.far = view.dist + 190 - rr * 100; }   // (haze starts beyond the island however far the camera is: a fixed distance washed the whole town out on a tall phone screen)
+  { const rr = Math.max(sim.weather.rain || 0, win && live && live.state.weather ? live.state.weather.fog * 1.3 : 0); scene.fog.near = view.dist + 40 - rr * 26; scene.fog.far = view.dist + 190 - rr * 100; }   // (haze starts beyond the island however far the camera is: a fixed distance washed the whole town out on a tall phone screen)
   camera.position.set(view.x + Math.sin(view.yaw) * c * view.dist, s * view.dist, view.z + Math.cos(view.yaw) * c * view.dist); camera.lookAt(view.x, .6, view.z);
 }
 const pointers = new Map(); let gesture = null, follow = null;
@@ -231,7 +237,7 @@ function posOf(o) {
 }
 function describe(o) {
   if (o.kind === 'resident') { const d = describeResident(sim, sim.residents.find(r => r.id === o.id)), act = actors.activityOf(o.id); return act ? {...d, lines: [act, ...d.lines.slice(1)]} : d; }
-  if (o.kind === 'vehicle') return describeVehicle(sim, sim.vehicles.find(v => v.id === o.id));
+  if (o.kind === 'vehicle') { const v = sim.vehicles.find(x => x.id === o.id); if (!v) return {title: 'Gone', lines: ['It has left the picture']}; const d = describeVehicle(sim, v), g = live && live.guestText(v); return g ? {title: d.title, lines: [...g, ...d.lines.slice(0, 1)]} : d; }
   if (o.kind === 'animal') { const c = critters[o.id]; return c.describe ? c.describe() : describeAnimal(critterKind(c)); }
   if (o.kind === 'train') return describeTrain(sim);
   return describeBuilding(sim, BUILDINGS.find(b => b.id === o.id));
@@ -432,7 +438,7 @@ function trackSelection(dt) {
 let store = null; try { store = localStorage; } catch (e) {}
 const settings = store ? loadSettings(store) : loadSettings({getItem: () => null}), setBtn = document.getElementById('set'), panelEl = document.getElementById('panel');
 function applySettings(save = true) {
-  sim.setBusy(BUSY_FACTOR[settings.busy]); sim.setEvents(settings.events);
+  sim.setBusy(BUSY_FACTOR[settings.busy]); sim.setEvents(settings.events && !win);
   if (panelEl) for (const seg of panelEl.querySelectorAll('.seg')) for (const b of seg.children) b.classList.toggle('on', String(settings[seg.dataset.key]) === b.dataset.v);
   if (save && store) saveSettings(store, settings);
 }
@@ -449,9 +455,9 @@ if (storyEl) storyEl.addEventListener('click', () => {
   const first = def.go.flatMap(([, trips]) => trips.map(t => t[0])).find(id => BUILDINGS.some(b => b.id === id)), b = first && BUILDINGS.find(x => x.id === first);
   if (b) { closePaper(); Object.assign(view, {tx: b.x, tz: b.z, tdist: Math.min(view.tdist, 12)}); select({kind: 'building', id: b.id}); toast('Everyone is on their way to ' + b.name, 3); }
 });
-if (q.get('news') !== '0') fetch(new URL('../toy-town-news.json', import.meta.url)).then(r => r.ok ? r.json() : null).then(d => { headlines = ((d && d.stories) || []).filter(s => s.tone === 'light' && s.title).slice(0, 12); }).catch(() => {});
+if (!win && q.get('news') !== '0') fetch(new URL('../toy-town-news.json', import.meta.url)).then(r => r.ok ? r.json() : null).then(d => { headlines = ((d && d.stories) || []).filter(s => s.tone === 'light' && s.title).slice(0, 12); }).catch(() => {});
 function news() {
-  if (!settings.news) return;
+  if (win || !settings.news) return;
   if (sim.story.current || sim.story.pending || sim.clock < newsAt || !headlines.length) return;
   const h = headlines[newsIdx++ % headlines.length], m = newsStory(h.title, h.category || '');
   if (m.weather) sim.weather.force(m.weather, 70);
@@ -467,10 +473,10 @@ function caption() {
 }
 
 /* ---- the loop ---- */
-let nightNow = 0, sagaSaved = 0, sagaSavedAt = 0, flood = 0, shadowsNear = true, last = 0, frozen = false, time = 0, windNow = wind(0);
+let live = null, nightNow = 0, sagaSaved = 0, sagaSavedAt = 0, flood = 0, shadowsNear = true, last = 0, frozen = false, time = 0, windNow = wind(0);
 // The light follows the hour: sky, fog, sea, sun or moon, lit windows and lanterns, stars.
 function weatherLight() {
-  const L = skyAt(sim.hour, sim.weather.rain, season);
+  const L = skyAt(win ? win.clock.light() : sim.hour, sim.weather.rain, season);
   scene.background.set(L.sky); scene.fog.color.set(L.sky); nightNow = L.night;
   if (dome.visible) { const u = dome.userData.u, r = clamp(0, sim.weather.rain, 1); u.uBottom.value.set(L.sky); u.uTop.value.set(mix(mix(L.sky, '#4f9fe2', (1 - L.night) * (1 - r) * .55), '#060c22', L.night * .55)); u.uSun.value.set(L.sunPos[0], Math.max(.02, L.sunPos[1]), L.sunPos[2]); u.uGlow.value = Math.max(0, Math.min(1, (1.8 - L.sunI) / 1.0)) * (1 - L.night) * (1 - r); u.uGlowColor.value.set(L.sunColor); } scene.fog.color.set(L.fog); seaMat.color.set(L.sea); if (gradeEl) { const warm = Math.max(0, Math.min(1, (1.6 - L.sunI) / .9)) * (1 - L.night), cool = L.night; gradeEl.style.setProperty('--tint', cool > .3 ? 'rgba(40,60,140,' + (cool * .12).toFixed(3) + ')' : 'rgba(255,150,70,' + (warm * .1).toFixed(3) + ')'); }
   { const k = (.05 + clamp(0, (1.55 - L.hemiI) / .55, 1) * .28) * (1 - .4 * L.night);   // water holds its colour when the light is low
@@ -500,8 +506,9 @@ function sync(dt) {
     const U_ = rod.userData, ca = (r.caught || 0) !== (rodSeen.get(r.id) ?? (r.caught || 0)); if (ca) rodTug.set(r.id, time); rodSeen.set(r.id, r.caught || 0); const k = time - (rodTug.get(r.id) ?? -9), tug = k < 1.2 ? Math.sin(k * 14) * (1 - k / 1.2) : 0;
     U_.bob.position.y = U_.bobAt[1] + Math.sin(time * 2.3 + r.speed * 9) * .012 - Math.max(0, tug) * .08; U_.ring.scale.setScalar(1 + (k < 1.2 ? k * 2.2 : 0) + .15 * Math.sin(time * 2.3)); U_.ring.material.opacity = k < 1.2 ? .9 * (1 - k / 1.2) + .15 : .3; }
   { const near = view.dist < 27; if (near !== shadowsNear) { shadowsNear = near; actors.setShadows(near); for (const g of cars.values()) g.traverse(o => { if (o.isMesh) o.castShadow = near; }); } }   // (far away the little shadows are not worth a draw each)
+  if (win) for (const [id, g] of cars) if (id.startsWith('guest') && !sim.vehicles.some(v => v.id === id)) { scene.remove(g); cars.delete(id); if (sel && sel.id === id) select(null); }
   for (const v of sim.vehicles) {
-    const g = cars.get(v.id); g.visible = v.state !== 'parked'; if (!g.visible) continue;
+    const g = cars.get(v.id) || guestCar(v); if (v.def.guest) g.scale.setScalar(Math.max(.01, v.grow * (2 - v.grow) * (1 + .18 * Math.sin(Math.min(1, v.grow) * Math.PI)))); g.visible = v.state !== 'parked'; if (!g.visible) continue;
     const y = heightAt(v.x, v.z), ahead = heightAt(v.x + v.tx * .3, v.z + v.tz * .3);
     const bt = beasts.get(v.id);
     if (bt) {   // the cart horse: its gait follows the real speed (a walk, a trot on the way home), its head and tail move, the wheels turn with the ground
@@ -536,6 +543,7 @@ function sync(dt) {
   districtLife.update({flowers: sim.eco.flowers, delivered: sim.freightStats.delivered, marketOpen: sim.market.open, dist: view.dist});
   if (gallery.id) gallery.update(dt,roomContext());
   if (gallery.id && time-roomMessageAt > 2) {roomMessageAt=time;refreshRoomLabel();}
+  if (live) { live.step(dt); if (ship) ship.update(dt, time, view, reduceMotion); lights.userData.update(sim.vehicles, nightNow, cars); }
   news(); caption();
 }
 // A phone pass: if frames run slow (under ~24 fps for two seconds) the render resolution steps down, and creeps back up when there is room.
@@ -570,9 +578,13 @@ function frame(t) {
   if (lite && last && t - last < 30) return;   // (about 30 frames a second)
   const dt = Math.min(.05, last ? (t - last) / 1000 : 0); last = t;
   if (frozen || document.hidden) return;
-  const n = stepsFor(dt, settings.speed); for (let i = 0; i < n; i++) sim.update(dt * settings.speed / n);
+  const pace = win ? 1 : settings.speed, n = stepsFor(dt, pace); for (let i = 0; i < n; i++) sim.update(dt * pace / n);   // (a real place's time goes at its own pace)
   sync(dt); renderer.render(sceneForRender(), camera); tune(dt); if (window.__dbg) window.__dbg(dt);
 }
+const lights = win ? buildHeadlights() : null; if (lights) scene.add(lights);
+const ship = win && win.place.clip ? createAirship(built.material, lite) : null; if (ship) { scene.add(ship.group); ship.update(0, 0, view, reduceMotion); critters.push({g: ship.group, wild: true, describe: () => ({title: 'The picture airship', lines: ['Showing ' + win.place.name + ', ' + win.place.city, live.state.seen ? live.state.cast + ' of its vehicles are driving round the town' : 'Waiting for the camera']})}); }
+if (win) { document.documentElement.classList.add('is-live'); live = startWindow({win, sim, ship, q, lite, reduceMotion}); }
+{ const b = document.getElementById('worldBtn'); if (b) b.addEventListener('click', () => openPicker(win && win.place.id)); }
 resize(); fit(); placeCamera(); requestAnimationFrame(frame);
 const hint = document.getElementById('hint'); if (hint) setTimeout(() => { hint.style.opacity = '0'; }, 6000);
 
@@ -587,11 +599,11 @@ sim.note('season', season); if (visitInfo.gift) sim.quest.coins += visitInfo.gif
 const goalEl = document.createElement('button'), guideEl = document.createElement('div'); goalEl.id = 'goal'; guideEl.id = 'guideTip'; document.body.append(goalEl, guideEl);
 goalEl.addEventListener('click', () => openPaper('wishes'));
 function guideStep(id) { if (!guideDone.includes(id)) { guideDone.push(id); renderGuide(); } }
-function renderGuide() { const g = guideNext(guideDone); guideEl.textContent = g ? '\u2728 ' + g.text : ''; guideEl.classList.toggle('on', !!g); }
+function renderGuide() { const g = win ? null : guideNext(guideDone); guideEl.textContent = g ? '\u2728 ' + g.text : ''; guideEl.classList.toggle('on', !!g); }
 let goalAt = -9; function renderGoal() { const w = sim.wishes(), n = w.filter(x => x.done).length, st = sim.chestState ? sim.chestState() : null, up = st && UPGRADES.find(u => !st.bought.includes(u.id));
   goalEl.textContent = '\u{1F31F} ' + n + '/' + w.length + (up ? ' \u00b7 \u{1F381} ' + Math.min(chestBal(st), up.cost) + '/' + up.cost : ''); goalEl.title = 'Wishes ' + n + ' of ' + w.length + (up ? '. Next gift for the town: ' + up.name : ''); }
 renderGuide(); renderGoal(); setTimeout(() => guideStep('look'), 9000);
-if (visitInfo.away >= 6 * 3600e3 && !visitInfo.first) setTimeout(() => { if (!paperMode) openPaper('welcome'); }, 1500);
+if (!win && visitInfo.away >= 6 * 3600e3 && !visitInfo.first) setTimeout(() => { if (!paperMode) openPaper('welcome'); }, 1500);
 const seasonsEl = document.getElementById('seasons');
 if (seasonsEl) for (const [name, icon] of [['spring', '\u{1F338}'], ['summer', '\u2600\uFE0F'], ['autumn', '\u{1F342}'], ['winter', '\u2744\uFE0F']]) {
   const a = document.createElement('a'), u = new URL(location.href); u.searchParams.set('season', name); a.href = u.search; a.textContent = icon; a.title = name + (name === season ? ' (now)' : ''); if (name === season) a.className = 'on'; seasonsEl.append(a);
@@ -600,7 +612,7 @@ document.addEventListener('visibilitychange', () => sound.pause(document.hidden)
 
 // Hooks for tests and screenshots.
 window.ToyTownNew = {
-  lite,
+  lite, live: () => live, win, ship: () => ship, openPicker,
   sim, scene, camera, renderer, view, season, sound,
   hour: () => sim.hour, setHour(h) { sim.setHour(h); sync(0); renderer.render(sceneForRender(), camera); },
   explore: enterRoom, exitInterior: leaveRoom, interior: () => gallery.stats(), interiorRooms: roomIds, districts: () => districtLife.stats(),

@@ -21,9 +21,10 @@ const HELPERS = async () => {
   try {
     await ready();
     browser = await chromium.launch({headless: true, args: ['--enable-webgl', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--disable-dev-shm-usage']});
+    // (the season is fixed unless a check asks for its own: the café puts no tables out in winter, so the suite must not depend on today's date)
     const errors = [], open = async (ctxOpts, query) => { const ctx = await browser.newContext(ctxOpts), pg = await ctx.newPage(); pg.on('pageerror', e => errors.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
       if (process.env.THREE_LOCAL) await pg.route('https://cdn.jsdelivr.net/npm/three@0.187.0/**', r => r.fulfill({path: path.join(process.env.THREE_LOCAL, r.request().url().split('three@0.187.0/')[1]), contentType: 'text/javascript'}));
-      await pg.goto(`http://127.0.0.1:${port}/toy-town-new.html?news=0&tune=0&quality=high&day=wed&clean=1` + (query || '')); await pg.waitForFunction(() => !!window.ToyTownNew, null, {timeout: 90000}); await pg.evaluate(HELPERS); return pg; };
+      await pg.goto(`http://127.0.0.1:${port}/toy-town-new.html?news=0&tune=0&quality=high&day=wed&clean=1` + (/season=/.test(query || '') ? '' : '&season=autumn') + (query || '')); await pg.waitForFunction(() => !!window.ToyTownNew, null, {timeout: 90000}); await pg.evaluate(HELPERS); return pg; };
     // ---- 1. a whole simulated day, watching for each thing and filming it when it happens ----
     const WANT = {
       'cafe-sit': a => a.plan && a.plan.kind === 'cafe' && a.seatT > 3 && Math.hypot(a.x - a.plan.x, a.z - a.plan.z) < .03,

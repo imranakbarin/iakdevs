@@ -14,5 +14,7 @@ export function createWeather(seed = 7) {
   };
   // make it rain (or a given kind) for a while, then carry on with the sequence
   w.force = (kind, seconds = 60) => { const s = SPELLS.find(x => x[0] === kind) || SPELLS[0]; forced = kind; w.kind = kind; w.target = s[3]; w.cloudTarget = s[4]; left = seconds; };
+  // hold what a real place is having (live.mjs) until told otherwise; the first time there is nothing to ease from
+  w.hold = ({kind, rain, cloud}, now = false) => { forced = kind; w.kind = kind; w.target = rain; w.cloudTarget = cloud; left = Infinity; if (now) { w.rain = rain; w.cloud = cloud; w.wet = rain > .15 ? .8 * rain : 0; } };
   return w;
 }

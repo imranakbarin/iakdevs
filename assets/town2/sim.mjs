@@ -29,6 +29,7 @@ import {createWeather} from './weather.mjs';
 import {STORIES} from './stories.mjs';
 
 export function createSim(seed = 7, opts = {}) {
+  const live = opts.live || null;   // a real place's clock instead of the town's own: {hour(), light(), day()} (see live.mjs); without it nothing below changes
   const season = opts.season || null;   // stories can be seasonal; null means all of them
   const graph = buildGraph();
   let clock = 0, n = 0;
@@ -46,7 +47,7 @@ export function createSim(seed = 7, opts = {}) {
   const homeXY = v => { const p = along(graph.lane(v.home.lane).line, v.home.s); return {x: p.x, z: p.z}; };
   // a saved saga from an earlier visit: ages, marriages and babies carry over
   if (opts.saga) { const sv = opts.saga; for (const r of residents) { if (sv.ages && sv.ages[r.id] > r.age) r.age = sv.ages[r.id]; } for (const [a, b] of sv.marriages || []) { const ra = residents.find(r => r.id === a), rb = residents.find(r => r.id === b); if (ra && rb && !ra.spouse && !rb.spouse) { ra.spouse = b; rb.spouse = a; ra.marriedDay = rb.marriedDay = -5; } } for (const b of sv.babies || []) { babies.push(b); for (const id of b.parents || []) { const r = residents.find(x => x.id === id); if (r) r.kids++; } } }
-  const hourOf = t => (6 + t / DAY * 24) % 24;
+  const hourOf = t => live ? live.hour() : (6 + t / DAY * 24) % 24;
   const inWindow = (h, a, b) => a <= b ? h >= a && h < b : h >= a || h < b;
   // The train: round the railway loop (clockwise), slowing into each station and standing there; the cars follow the head at a fixed spacing.
   const loop = graph.loop, stationStops = STATIONS.map(st => { const p = loopPt(st.t); return {...st, s: graph.loopS(p[0], p[1])}; }).sort((a, b) => a.s - b.s);
@@ -69,7 +70,7 @@ export function createSim(seed = 7, opts = {}) {
   // when the train will be at each station, in seconds from now (a guess from its speed and how long it stands at each stop)
   function timetable() {
     const stops = stationStops.map((st, i) => ({id: st.id, ahead: train.at === st.id ? 0 : toStop(i)})), e = etas(train, stops);
-    return stationStops.map(st => ({id: st.id, name: st.name, eta: e[st.id], hour: (hour + e[st.id] / 20) % 24}));
+    return stationStops.map(st => ({id: st.id, name: st.name, eta: e[st.id], hour: (hour + e[st.id] / (live ? 3600 : 20)) % 24}));
   }
   // keep the riders where the train is
   function carryRiders() { riders.forEach((r, i) => { const q = along(loop, train.s - train.gap * (1 + (i % 2))); r.x = q.x; r.z = q.z; }); }
@@ -79,16 +80,17 @@ export function createSim(seed = 7, opts = {}) {
   const weather = createWeather(seed);
 
   // The street lamps. Outside the lamplighter's hours they follow the clock (on by night, off by day); in them, only his rounds change them.
-  const E0 = 17.2, E1 = 20.6, M0 = 4.0, M1 = 7.5, evening = h => h >= E0 && h < E1, morning = h => h >= M0 && h < M1;   // his hours: lamps up from late afternoon, out again after dawn
-  const lamps = LAMPS.map(l => ({...l, on: hour < M1 || hour >= E1, lit: 0})); lamps.forEach(l => { l.lit = l.on ? 1 : 0; });
-  const lampJobNow = () => evening(hour) ? 'light' : morning(hour) ? 'snuff' : null;
+  const E0 = 17.2, E1 = 20.6, M0 = 4.0, M1 = 7.5, lampHour = () => live ? live.light() : hour, evening = h => h >= E0 && h < E1, morning = h => h >= M0 && h < M1;   // his hours: lamps up from late afternoon, out again after dawn
+  const lamps = LAMPS.map(l => ({...l, on: lampHour() < M1 || lampHour() >= E1, lit: 0})); lamps.forEach(l => { l.lit = l.on ? 1 : 0; });
+  const lampJobNow = () => evening(lampHour()) ? 'light' : morning(lampHour()) ? 'snuff' : null;
   const lampsToDo = (job, zone) => lamps.filter(l => l.zone === zone && (job === 'light' ? !l.on : l.on));
   function snapLamps() {   // after a jump in time: a lamplighter part-way through his round
-    const N = lamps.length;
+    const N = lamps.length, hour = lampHour();
     lamps.forEach((l, i) => { l.on = evening(hour) ? (hour - E0) / (E1 - E0) > i / N : morning(hour) ? (hour - M0) / (M1 - M0) < i / N : !(hour >= M1 && hour < E0); l.lit = l.on ? 1 : 0; });
     for (const r of residents) if (r.def.lamplighter) { r.lampJob = null; r.lampQueue = []; r.lampWait = 0; r.state = 'inside'; r.at = r.def.home; r.route = null; r.target = null; r.pause = 0; r.look = null; r.stay = null; r.until = clock; }   // (he was somewhere on his round: he goes back indoors and starts afresh, so nobody is left walking on no route)
   }
   function stepLamps(dt) {
+    const hour = lampHour();
     if (hour >= E1 || hour < M0) lamps.forEach(l => { l.on = true; }); else if (hour >= M1 && hour < E0) lamps.forEach(l => { l.on = false; });
     for (const l of lamps) l.lit += ((l.on ? 1 : 0) - l.lit) * Math.min(1, dt * 3);
   }
@@ -208,17 +210,34 @@ export function createSim(seed = 7, opts = {}) {
   const laneAt = v => { const b = v.route.bounds; let i = b.length - 1; while (i > 0 && v.s < b[i].s0) i--; return {lane: b[i].lane, s: Math.max(0, v.s - b[i].s0)}; };
   const exitClear = (v, i) => { const b = v.route.bounds[i], p = along(v.route.line, Math.min(v.route.line.length, b.s0 + 1.0)); return vehicles.every(o => o === v || o.state === 'parked' || Math.hypot(o.x - p.x, o.z - p.z) > .55); };
   const clearHome = v => { const h = homeXY(v); return vehicles.every(o => o === v || o.state === 'parked' || Math.hypot(o.x - h.x, o.z - h.z) > 1.5); };
+  // Guests: toy versions of what a real street camera has just seen (live.mjs). They pop up on the lanes, drive about like the taxi, and pop away again. While they are in town the town's own motor traffic stays in the garage.
+  let fleet = true, guestN = 0;
+  const onDuty = def => def.guest ? true : (fleet || def.kind === 'horsecart') && inWindow(hour, def.from, def.to);
+  function addGuest({kind = 'car', colour = 'blue', from, to, speed = 1, name = 'a visitor'}) {
+    const near = (p, clear) => { let best = null, bd = Infinity; for (const l of graph.lanes) for (let s = .9; s < l.line.length - .9; s += .9) { const q = along(l.line, s), d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd && (!clear || active().every(o => Math.hypot(o.x - q.x, o.z - q.z) > 1.5))) { bd = d; best = {lane: l.id, s}; } } return best; };
+    const a = near(from, true), b = near(to || {x: -from.x, z: -from.z}); if (!a || !b) return null;
+    const def = {id: 'guest' + (++guestN), kind, colour, name, speed, plan: 'taxi', home: 'garage', guest: true}, v = {id: def.id, def, home: a, state: 'driving', route: null, s: a.s, stopAt: 0, target: null, v: 0, wait: 0, x: 0, z: 0, tx: 1, tz: 0, planIdx: 0, lastId: null, stopsMade: 0, trips: 0, call: 0, travelled: 0, held: null, stuck: 0, ghost: 0, grow: 0, leaving: false};
+    if (!planLeg(v, a.lane, a.s, {...b, dwell: 2})) return null; place(v); vehicles.push(v); return v;
+  }
+  function stepGuests(dt) {
+    for (let i = vehicles.length - 1; i >= 0; i--) { const v = vehicles[i]; if (!v.def.guest) continue; v.grow = Math.max(0, Math.min(1, v.grow + (v.leaving ? -dt : dt) / .5)); if (v.leaving && !v.grow) { if (v.held && holders.get(v.held.node) === v) holders.delete(v.held.node); vehicles.splice(i, 1); } }
+  }
+  // Night owls: as many neighbours as the camera sees people walking stay up (and out) while the town sleeps.
+  function setOwls(n) {
+    const h = hourOf(clock), night = h >= 20 || h < 6.6; let k = 0;
+    for (const r of residents) { r.ownDef = r.ownDef || r.def; const owl = night && !r.def.small && !r.def.lamplighter && k++ < n; if (owl !== !!r.owl) { r.owl = owl; r.def = owl ? {...r.ownDef, wake: 18, sleep: 10} : r.ownDef; if (owl) r.until = Math.min(r.until, clock + 2 + k * 1.5); } }
+  }
   function stepVehicle(v, dt) {
     const def = v.def;
     if (v.state === 'parked') {
-      const due = def.onCall ? v.call > 0 : inWindow(hour, def.from, def.to);
+      const due = def.onCall ? v.call > 0 : onDuty(def);
       if (!due || !clearHome(v)) return;
       const t = nextTarget(v);   // the first leg is planned from the garage
       if (!planLeg(v, v.home.lane, v.home.s, t)) return;
       v.state = 'driving'; v.v = 0; v.wait = 0; v.travelled = 0; v.lastId = t.id || null; v.held = null; v.stuck = 0; v.ghost = 0; place(v); return;
     }
     if (def.onCall && v.state === 'driving' && v.travelled > 30) v.call = 0;   // the call-out is over after a good run round the town
-    if (v.state === 'driving' && (def.onCall ? v.call <= 0 && v.travelled > 8 : !inWindow(hour, def.from, def.to))) {   // off duty: back to the garage (even from a stop)
+    if (v.state === 'driving' && (def.onCall ? v.call <= 0 && v.travelled > 8 : !onDuty(def))) {   // off duty: back to the garage (even from a stop)
       const here = laneAt(v); if (planLeg(v, here.lane, here.s, nextTarget({...v, state: 'returning'}))) { v.state = 'returning'; v.s = here.s; v.wait = 0; }
     }
     if (v.wait > 0) { v.wait -= dt; v.v = 0; return; }
@@ -398,7 +417,7 @@ export function createSim(seed = 7, opts = {}) {
   const market = {open: false, visits: 0, opens: 0, next: 0};
   const shoppersNow = () => residents.filter(r => !VENDORS.includes(r.id) && (r.at === 'market' || r.target === 'market')).length;
   function stepMarket() {
-    const d = Math.floor(clock / DAY); if (d !== dayIdx) { if (d > dayIdx) { closeDay(dayIdx); days[d] = snap(); } dayIdx = d; stepSaga(d); weekday = (startDay + d) % 7; for (const r of residents) r.step = 0; }
+    const d = live ? live.day() : Math.floor(clock / DAY); if (d !== dayIdx) { if (d > dayIdx) { closeDay(dayIdx); days[d] = snap(); } dayIdx = d; stepSaga(d); weekday = (startDay + d) % 7; for (const r of residents) r.step = 0; }
     const base = MARKET.days[weekday], cfg = base && {...base, to: base.to + (effects.market === 'longer' ? 2 : 0)}, want = !!cfg && hour >= cfg.from && hour < cfg.to; market.cfg = cfg || null;
     if (want && !market.open) { market.open = true; market.opens++; market.next = clock + 4; for (const id of VENDORS) { const v = resident(id); if (v && v.state !== 'riding' && !v.onPlatform && !v.carrying) { v.errands.unshift(['market', Math.max(10, (cfg.to - hour) * 20), 'vend']); v.until = Math.min(v.until, clock + .5 + VENDORS.indexOf(id)); } }
       if (!story.current) story.current = {id: 'marketday', title: cfg.name + ': the stalls are open until ' + cfg.to + ':00', headline: null, start: clock, end: clock + 30}; }
@@ -545,7 +564,7 @@ export function createSim(seed = 7, opts = {}) {
       if (asleep && r.at === r.def.home && r.state === 'inside') r.needs.lonely = Math.min(r.needs.lonely, .5);
     }
     for (const r of residents) stepResident(r, dt);
-    for (const v of vehicles) stepVehicle(v, dt);
+    for (const v of vehicles) stepVehicle(v, dt); if (live) stepGuests(dt);
     releaseLocks(); stepTrain(dt); if (train.wait > .8 && train.at) boardAt(train.at); carryRiders(); stepFreight(); stepEcology(dt); stepQuests(); stepAlbum(); stepFishers(); stepFishing(dt); stepMarket(); stepIncidents(); stepWild(); stepWedding(); stepVote(); stepMystery(); weather.update(dt); stepStories(); stepLamps(dt);
   }
   // The day's ledger: a snapshot of the counters at the start of every day, so the paper can say what happened between two of them.
@@ -561,5 +580,6 @@ export function createSim(seed = 7, opts = {}) {
     const titles = [...new Set(story.log.slice(start.stories, end.stories).map(id => (STORIES.find(x => x.id === id) || {}).title).filter(Boolean))], mk = MARKET.days[which === 'today' ? weekday : (weekday + 6) % 7];
     const tm = MARKET.days[nextDay], e = edition({dayName: name, start, end, titles, marketName: mk && mk.name, tomorrow: {dayName: DAYS[nextDay], market: tm && tm.name, weekend: nextDay >= 5, festival: nextDay === FEST.weekday}, festival: (which === 'today' ? weekday : (weekday + 6) % 7) === FEST.weekday}); e.which = which; const rec = which === 'today' ? liveRecord() : chronicle.find(r => r.day === dayIdx - 1); if (rec) { e.chain = chronicleChain(rec); e.chainHeadline = chronicleHeadline(rec, chronicle.find(r => r.day === rec.day - 1)); } if (which === 'today' && followUp) e.chainNext = FOLLOW[followUp]; else if (which === 'yesterday') { const fu = rec && chronicleFollow(rec); if (fu) e.chainNext = FOLLOW[fu]; } return e;
   }
-  return {care, note: qnote, wishes: wishState, quest, album, stickers: () => STICKERS.map(st => ({...st, found: album.includes(st.id)})), chronicle, get followUp() { return followUp; }, chronicleNow: liveRecord, eco, ecoLog, ecoSummary: () => ecoSummary(eco), get peace() { return ecoPeace(eco, moodNow()); }, get festival() { return festivalAt(weekday, hour); }, hunt, huntBegin, huntTap, huntClue: () => clueNow(hunt), angle, sea, sailEvent, buy, chest, chestState, get chestCoins() { return chestBalance(chestState()); }, wild, get day() { return dayIdx; }, paper, days, graph, residents, vehicles, stops, train, weather, season, lamps, market, fishing, effects, election, mystery, accuse, castVote(id) { if (!election.open || election.you || !election.q.options.some(o => o.id === id)) return false; election.you = id; return true; }, sagaLog, babies, sagaState() { return {chest: chestState(), chronicle: chronicle.slice(), album: album.slice(), seasons: [...seasonsSeen], wishesTotal: quest.total, quest: {day: quest.day, done: quest.done.slice(), counters: quest.counters}, effects, ages: Object.fromEntries(residents.map(r => [r.id, r.age])), marriages: residents.filter(r => r.spouse && r.id < r.spouse).map(r => [r.id, r.spouse]), babies}; }, cargo, get incident() { return incident; }, incidentLog, trigger(type) { if (!incident) startIncident(type); return incident; }, setEvents(on) { eventsOn = !!on; }, riders, freightLog, freightStats: stats, sendParcel, stationOf, signalFor, timetable, get weekday() { return weekday; }, get dayName() { return DAYS[weekday]; }, needsStats, get townMood() { return residents.reduce((a, r) => a + r.mood.score, 0) / residents.length; }, setBusy(k) { busy = Math.max(.2, Math.min(3, +k || 1)); }, get busy() { return busy; }, get lampsTended() { return tended; }, story, stage, update, get clock() { return clock; }, get hour() { return hour; }, setHour(h) { clock = ((h - 6 + 24) % 24) / 24 * DAY; hour = hourOf(clock); snapLamps(); }, dispatchFire() { const f = vehicles.find(v => v.id === 'fire'); if (f) f.call = 1; }, doorIds: BUILDINGS.filter(b => b.door).map(b => b.id)};
+  if (live) snapLamps();
+  return {live: !!live, addGuest, guests: () => vehicles.filter(v => v.def.guest), setFleet(on) { fleet = !!on; }, setOwls, care, note: qnote, wishes: wishState, quest, album, stickers: () => STICKERS.map(st => ({...st, found: album.includes(st.id)})), chronicle, get followUp() { return followUp; }, chronicleNow: liveRecord, eco, ecoLog, ecoSummary: () => ecoSummary(eco), get peace() { return ecoPeace(eco, moodNow()); }, get festival() { return festivalAt(weekday, hour); }, hunt, huntBegin, huntTap, huntClue: () => clueNow(hunt), angle, sea, sailEvent, buy, chest, chestState, get chestCoins() { return chestBalance(chestState()); }, wild, get day() { return dayIdx; }, paper, days, graph, residents, vehicles, stops, train, weather, season, lamps, market, fishing, effects, election, mystery, accuse, castVote(id) { if (!election.open || election.you || !election.q.options.some(o => o.id === id)) return false; election.you = id; return true; }, sagaLog, babies, sagaState() { return {chest: chestState(), chronicle: chronicle.slice(), album: album.slice(), seasons: [...seasonsSeen], wishesTotal: quest.total, quest: {day: quest.day, done: quest.done.slice(), counters: quest.counters}, effects, ages: Object.fromEntries(residents.map(r => [r.id, r.age])), marriages: residents.filter(r => r.spouse && r.id < r.spouse).map(r => [r.id, r.spouse]), babies}; }, cargo, get incident() { return incident; }, incidentLog, trigger(type) { if (!incident) startIncident(type); return incident; }, setEvents(on) { eventsOn = !!on; }, riders, freightLog, freightStats: stats, sendParcel, stationOf, signalFor, timetable, get weekday() { return weekday; }, get dayName() { return DAYS[weekday]; }, needsStats, get townMood() { return residents.reduce((a, r) => a + r.mood.score, 0) / residents.length; }, setBusy(k) { busy = Math.max(.2, Math.min(3, +k || 1)); }, get busy() { return busy; }, get lampsTended() { return tended; }, story, stage, update, get clock() { return clock; }, get hour() { return hour; }, setHour(h) { clock = ((h - 6 + 24) % 24) / 24 * DAY; hour = hourOf(clock); snapLamps(); }, dispatchFire() { const f = vehicles.find(v => v.id === 'fire'); if (f) f.call = 1; }, doorIds: BUILDINGS.filter(b => b.door).map(b => b.id)};
 }
