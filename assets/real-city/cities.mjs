@@ -10,7 +10,7 @@ export const CITIES = {
       {id: 'river', name: 'From the river', p: [-170, 7, 128], t: [-420, 36, 74], tall: {p: [-150, 9, 170], t: [-430, 38, 60]}},
       {id: 'bridge', name: 'On the bridge', p: [-150, 4.4, 18], t: [-300, 9, 34]},
       {id: 'above', name: 'From above', p: [40, 190, 330], t: [-330, 0, 40]},
-      {id: 'square', name: 'Parliament Square', p: [-560, 7, 18], t: [-430, 26, 60]},
+      {id: 'square', name: 'Parliament Square', p: [-592, 6.5, 44], t: [-495, 42, 34], fov: 56, tall: {p: [-592, 6.5, 44], t: [-486, 46, 25], fov: 64}},
       {id: 'camera', name: 'Street camera', p: [-11.03, 9.13, 7.05], t: [-108.86, -0.36, 25.47], exact: {p: [-11.03, 9.13, 7.05], t: [-108.86, -0.36, 25.47], roll: .0283, fov: 37.44}, fov: 37.44}
     ]
   }
