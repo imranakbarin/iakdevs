@@ -1,4 +1,4 @@
-// A made-up clip of the street by the real city's camera, drawn with that camera's own geometry: for the tests, instead of real footage. `node tests/real-street.cjs <place> [out.webm]` writes it as a video (needs ffmpeg).
+// A made-up clip of the street by the real city's camera, drawn with that camera's own geometry: for the tests, instead of real footage. `node tests/real-street.cjs <place> [out.mp4|out.webm]` writes it as a video (needs ffmpeg).
 'use strict';
 const W = 352, H = 288, FPS = 12, SECS = 9;
 // the point s metres along a line of [x, z]; on: still on it
@@ -30,6 +30,6 @@ function clip(C, place, w = W, h = H) {
 }
 module.exports = {clip, FPS};
 if (require.main === module) (async () => {
-  const path = require('node:path'), fs = require('node:fs'), {spawnSync} = require('node:child_process'), C = await import('../assets/real-city/camera.mjs'), {CITIES} = await import('../assets/real-city/cities.mjs'), id = process.argv[2] || 'westminster', c = clip(C, CITIES[id]), out = process.argv[3] || path.join(__dirname, 'fixtures', id === 'westminster' ? 'real-street.webm' : `real-street-${id}.webm`);
-  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', c.w + 'x' + c.h, '-r', String(FPS), '-i', '-', '-c:v', 'libvpx', '-b:v', '700k', '-g', '12', '-pix_fmt', 'yuv420p', out], {input: Buffer.concat(c.frames.map(f => Buffer.from(f.data.buffer))), maxBuffer: 1e9}); if (r.status) throw new Error(String(r.stderr)); console.log(out, fs.statSync(out).size, 'bytes');
+  const path = require('node:path'), fs = require('node:fs'), {spawnSync} = require('node:child_process'), C = await import('../assets/real-city/camera.mjs'), {CITIES} = await import('../assets/real-city/cities.mjs'), id = process.argv[2] || 'westminster', c = clip(C, CITIES[id]), out = process.argv[3] || path.join(__dirname, 'fixtures', id === 'westminster' ? 'real-street.mp4' : `real-street-${id}.mp4`), kind = /mp4$/.test(out) ? ['-c:v', 'libx264', '-profile:v', 'high', '-crf', '20', '-bf', '0', '-g', '9999', '-sc_threshold', '0', '-movflags', '+faststart'] : ['-c:v', 'libvpx', '-b:v', '700k', '-g', '12'];   // (mp4: H.264 with one key frame, as the cameras send it)
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', c.w + 'x' + c.h, '-r', String(FPS), '-i', '-', ...kind, '-pix_fmt', 'yuv420p', out], {input: Buffer.concat(c.frames.map(f => Buffer.from(f.data.buffer))), maxBuffer: 1e9}); if (r.status) throw new Error(String(r.stderr)); console.log(out, fs.statSync(out).size, 'bytes');
 })();
