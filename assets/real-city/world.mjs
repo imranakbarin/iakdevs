@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import {NOISE} from './sky.mjs';
 export async function loadCity(base, onPart = () => {}) {
-  const get = async (f, as) => { const r = await fetch(base + f); if (!r.ok) throw new Error(f + ' ' + r.status); onPart(); return as === 'json' ? r.json() : r; }, pic = async f => { const im = new Image(); im.src = base + f; await im.decode(); onPart(); return im; };
+  const v = document.querySelector('script[data-stamp]'), tail = v ? '?v=' + v.dataset.stamp : '';
+  const get = async (f, as) => { const r = await fetch(base + f + tail); if (!r.ok) throw new Error(f + ' ' + r.status); onPart(); return as === 'json' ? r.json() : r; }, pic = async f => { const im = new Image(); im.src = base + f + tail; await im.decode(); onPart(); return im; };
   const [meta, bin, facades, relief, sky] = await Promise.all([get('city.json', 'json'), get('city.bin.gz').then(async r => { const b = await r.arrayBuffer(), h = new Uint8Array(b, 0, 2); return h[0] === 31 && h[1] === 139 ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b; }), pic('facades.webp'), pic('relief.webp'), pic('sky.webp')]);
   return {meta, bin, facades, relief, sky};
 }

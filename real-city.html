@@ -1,5 +1,68 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Westminster, now</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#20262b;font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none}#load{position:fixed;inset:0;background:#8d969d}#views{position:fixed;bottom:10px;left:10px}</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head>
-<body><canvas id="c"></canvas><div id="views"></div><div id="load"><div id="bar"></div></div><script type="module" src="assets/real-city/main.mjs"></script></body></html>
+<meta name="description" content="A walk-round 3D Westminster built from open map data, under the sun and weather it has at this moment, with the traffic a public street camera has just filmed.">
+<meta name="theme-color" content="#11161b"><meta name="color-scheme" content="dark"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+:root{--ink:#f3f5f6;--soft:#c5ccd1;--glass:rgba(17,22,27,.72);--line:rgba(255,255,255,.14);--on:#f3f5f6;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;overflow:hidden;background:#11161b;color:var(--ink);font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;outline:none;cursor:grab}canvas:active{cursor:grabbing}canvas:focus-visible{box-shadow:inset 0 0 0 3px #ffd166}
+button,a.b{font-family:inherit;font-weight:600;font-size:13px;line-height:1.2;color:var(--ink);background:none;border:0;border-radius:9px;min-height:40px;padding:0 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;box-sizing:border-box}
+button:hover,a.b:hover{background:rgba(255,255,255,.12)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffd166;outline-offset:1px}
+.glass{background:var(--glass);border-radius:13px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line)}
+#now{position:fixed;left:calc(14px + var(--sl));top:calc(14px + var(--st));width:min(300px,calc(100vw - 28px));box-sizing:border-box;padding:13px 16px 13px}
+#now h1{margin:0;font-weight:600;font-size:15px;line-height:1.3}#time{font:300 44px/1.05 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin:3px 0 2px;letter-spacing:-.02em}
+#now p{margin:0}#sun{color:var(--soft)}#cam{margin-top:9px!important;padding-top:9px;border-top:1px solid var(--line)}
+#top{position:fixed;right:calc(14px + var(--sr));top:calc(14px + var(--st));display:flex;padding:3px}
+#views{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(34px + var(--sb));display:flex;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;padding:3px;box-sizing:border-box}#views::-webkit-scrollbar{display:none}#views button{flex:none}#views .on{background:var(--on);color:#11161b}
+#by{position:fixed;left:0;right:0;bottom:calc(7px + var(--sb));margin:0;padding:0 10px;text-align:center;font-size:11px;line-height:1.4;color:#fff;text-shadow:0 0 3px #000,0 1px 3px #000}#by a{color:inherit;text-decoration-color:rgba(255,255,255,.5)}
+#load{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#11161b;transition:opacity .8s;text-align:center;padding:24px}#load.gone{opacity:0;pointer-events:none}#load p{margin:0;max-width:44ch}#load b{font-weight:300;font-size:30px;line-height:1.2}#track{width:min(240px,60vw);height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}#bar{width:0;height:100%;background:var(--ink);transition:width .3s}#load a{color:#ffd166}
+dialog{border:0;padding:0;max-width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 40px);border-radius:16px;background:#1a2127;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5)}dialog::backdrop{background:rgba(8,11,14,.6)}
+#about div{padding:20px 24px 22px}#about h2{margin:0 0 10px;font-weight:600;font-size:20px;line-height:1.3}#about h3{margin:18px 0 4px;font-weight:600;font-size:14px;line-height:1.3}#about p{margin:0 0 8px;color:#dde2e5}#about a{color:#ffd166}#about button{margin-top:10px;background:var(--on);color:#11161b}
+@media (max-width:640px){#now{top:calc(62px + var(--st));left:calc(10px + var(--sl));width:auto;max-width:calc(100vw - 20px);padding:9px 13px}#top{left:calc(10px + var(--sl));right:calc(10px + var(--sr));top:calc(10px + var(--st));justify-content:space-between}#time{display:inline;font-size:22px;font-weight:500;margin-right:8px}#wx{display:inline!important}#now h1,#sun{display:none}#cam{margin-top:4px!important;padding-top:0;border:0;font-size:13px;color:var(--soft)}#views{left:10px;right:10px;transform:none}#by{font-size:10px}}
+@media (max-height:480px){#sun,#cam{display:none}#time{font-size:28px}}
+@media (prefers-reduced-motion:reduce){#load,#bar{transition:none}}@media (prefers-reduced-transparency:reduce){.glass{background:#1a2127;backdrop-filter:none}}
+</style>
+<script type="importmap" data-stamp="8647bb5470">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "./assets/real-city/camera.mjs":"./assets/real-city/camera.mjs?v=8647bb5470",
+  "./assets/real-city/cities.mjs":"./assets/real-city/cities.mjs?v=8647bb5470",
+  "./assets/real-city/city.mjs":"./assets/real-city/city.mjs?v=8647bb5470",
+  "./assets/real-city/crowd.mjs":"./assets/real-city/crowd.mjs?v=8647bb5470",
+  "./assets/real-city/kit.mjs":"./assets/real-city/kit.mjs?v=8647bb5470",
+  "./assets/real-city/live.mjs":"./assets/real-city/live.mjs?v=8647bb5470",
+  "./assets/real-city/sky.mjs":"./assets/real-city/sky.mjs?v=8647bb5470",
+  "./assets/real-city/solar.mjs":"./assets/real-city/solar.mjs?v=8647bb5470",
+  "./assets/real-city/street.mjs":"./assets/real-city/street.mjs?v=8647bb5470",
+  "./assets/real-city/traffic.mjs":"./assets/real-city/traffic.mjs?v=8647bb5470",
+  "./assets/real-city/trees.mjs":"./assets/real-city/trees.mjs?v=8647bb5470",
+  "./assets/real-city/vehicles.mjs":"./assets/real-city/vehicles.mjs?v=8647bb5470",
+  "./assets/real-city/walkers.mjs":"./assets/real-city/walkers.mjs?v=8647bb5470",
+  "./assets/real-city/world.mjs":"./assets/real-city/world.mjs?v=8647bb5470",
+  "./assets/town2/sun.mjs":"./assets/town2/sun.mjs?v=8647bb5470",
+  "./assets/town2/places.mjs":"./assets/town2/places.mjs?v=8647bb5470",
+  "./assets/town2/eye.mjs":"./assets/town2/eye.mjs?v=8647bb5470"
+}}
+</script></head>
+<body>
+<canvas id="c" tabindex="0" role="img" aria-label="Westminster in 3D: the Houses of Parliament, Big Ben, the river and Westminster Bridge, in the light and weather of this moment"></canvas>
+<nav id="top" class="glass" aria-label="Page"><a class="b" href="toy-town-new.html">Back to the toy town</a><button id="info" type="button">About this view</button></nav>
+<section id="now" class="glass" aria-label="Westminster now"><h1>Westminster, London</h1><p id="time"></p><p id="wx"></p><p id="sun"></p><p id="cam" aria-live="polite"></p></section>
+<nav id="views" class="glass" aria-label="Viewpoints"></nav>
+<p id="by">Map &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, <a href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture</a> &middot; <a href="https://tfl.gov.uk/info-for/open-data-users/" target="_blank" rel="noopener noreferrer">Powered by TfL Open Data</a> &middot; Weather <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+<dialog id="about" aria-labelledby="aboutT"><div>
+<h2 id="aboutT">What is real here</h2>
+<p>The streets, buildings, trees, lamps, signals and crossings stand where the open map has them. The sun, the light and the weather are those of Westminster at this moment.</p>
+<p>A public traffic camera stands at the east end of the bridge. Your browser fetches its latest ten-second clip, looks for vehicles on the road, and puts them on this road at the place, speed and colour it saw. The clip is not shown, not kept and not sent anywhere. Nobody can be recognised in it at that size.</p>
+<h3>What is made up</h3>
+<p>The rest of the traffic and all the people are simulated. Facades are drawn in the style of each building, not photographed, and some heights are estimates.</p>
+<h3>Looking round</h3>
+<p>Drag to move, scroll or pinch to come closer, and turn with the right mouse button or two fingers. The arrow keys work too.</p>
+<h3>Sources</h3>
+<p>Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL) and Microsoft, through the <a href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a>. Contains Transport for London data. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0).</p>
+<button type="button" id="shut">Close</button></div></dialog>
+<div id="load" role="status"><b>Westminster</b><div id="track"><div id="bar"></div></div><p id="say">Building the city</p></div>
+<script type="module">import('./assets/real-city/main.mjs?v=8647bb5470').catch(e => { console.error(e); const p = document.getElementById('say'); if (p) p.textContent = 'The city could not be loaded. Check the connection and reload the page.'; });</script>
+<noscript><p style="position:fixed;inset:auto 0 50%;text-align:center;z-index:9">This page needs JavaScript and WebGL.</p></noscript>
+</body></html>

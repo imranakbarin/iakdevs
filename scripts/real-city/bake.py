@@ -280,7 +280,7 @@ def nearest(pt): i=rt_.nearest(pt); return roads[i] if roads[i]['g'].distance(pt
 for x,pt in cross:
     e=nearest(pt); k=tags(x)
     if not e: continue
-    s=e['g'].project(pt); (px,py),(dx,dy)=at(e['g'],s); w=e['w']/2+1.5; z=k.get('crossing:markings')=='zebra' or k.get('crossing')=='zebra' or k.get('crossing_ref')=='zebra'; walkx.append([round(px,2),round(-py,2),round(w,1),int(k.get('crossing')=='traffic_signals' or k.get('crossing:signals')=='yes')])
+    s=e['g'].project(pt); (px,py),(dx,dy)=at(e['g'],s); w=e['w']/2+1.5; z=k.get('crossing:markings')=='zebra' or k.get('crossing')=='zebra' or k.get('crossing_ref')=='zebra' and math.hypot(px+27,py+9)>16; walkx.append([round(px,2),round(-py,2),round(w,1),int(k.get('crossing')=='traffic_signals' or k.get('crossing:signals')=='yes')])
     if z:
         zebra.append([round(px,2),round(-py,2),round(-dy,3),round(-dx,3),round(w,1)])
         for i in range(-int(w/.6),int(w/.6)+1):

@@ -20,7 +20,7 @@ const lite = q.get('quality') ? q.get('quality') === 'low' : coarse || (navigato
 // a film-like curve with some contrast to it: AgX, then a little more slope and colour
 const FILM = 'vec3 CustomToneMapping( vec3 color ) { vec3 c = AgXToneMapping( color ); c = pow( max( c, vec3( 0. ) ), vec3( 1.32 ) ) * 1.16; float l = dot( c, vec3( .2126, .7152, .0722 ) ); return clamp( mix( vec3( l ), c, 1.10 ), 0., 1. ); }';
 async function start() {
-  let done = 0; const step = () => { $('bar').style.width = Math.min(96, ++done * 11) + '%'; }, live = startLive(place, {lite});
+  let done = 0; const step = () => { $('bar').style.width = Math.min(96, ++done * 11) + '%'; }, live = startLive(place, {lite, q});
   const canvas = $('c'), renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'}); THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', FILM); renderer.toneMapping = THREE.CustomToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; renderer.info.autoReset = false;
   const maxDpr = lite ? 1.5 : 2; let dpr = Math.min(devicePixelRatio || 1, maxDpr);
   const [city] = await Promise.all([loadCity(place.data, step), live.ready]); step(); const meta = city.meta;
@@ -30,11 +30,11 @@ async function start() {
   const sun = new THREE.DirectionalLight('#fff', 0), SH = lite ? 1536 : 3072; sun.castShadow = true; sun.shadow.mapSize.set(SH, SH); sun.shadow.bias = -.0004; sun.shadow.normalBias = .25; scene.add(sun, sun.target); const wet = rainOf(air, lite); scene.add(wet.mesh);
 
   // ---- looking round
-  const ctl = new MapControls(cam, canvas); Object.assign(ctl, {enableDamping: !still, dampingFactor: .07, minDistance: 6, maxDistance: 900, maxPolarAngle: 1.545, zoomToCursor: !coarse, rotateSpeed: .55, panSpeed: .9, zoomSpeed: .9}); let flight = null, exact = null;
+  const ctl = new MapControls(cam, canvas); Object.assign(ctl, {enableDamping: !still, dampingFactor: .07, minDistance: 6, maxDistance: 900, maxPolarAngle: 1.545, zoomToCursor: !coarse, rotateSpeed: .55, panSpeed: .9, zoomSpeed: .9}); ctl.listenToKeyEvents(canvas); ctl.keyPanSpeed = 26; let flight = null, exact = null;
   const fit = v => { const p = innerHeight > innerWidth && v.tall ? v.tall : v; return {p: new THREE.Vector3(...p.p), t: new THREE.Vector3(...p.t), fov: p.fov || (innerHeight > innerWidth ? 55 : 42)}; };
-  function view(name, now = false) { const v = place.views.find(x => x.id === name) || place.views[0], f = fit(v); exact = v.exact || null; for (const b of $('views').children) b.classList.toggle('on', b.dataset.v === v.id); if (now || still) { cam.position.copy(f.p); ctl.target.copy(f.t); cam.fov = f.fov; cam.updateProjectionMatrix(); ctl.update(); flight = null; } else flight = {t: 0, a: cam.position.clone(), b: f.p, c: ctl.target.clone(), d: f.t, f0: cam.fov, f1: f.fov, lift: Math.min(90, cam.position.distanceTo(f.p) * .16)}; if (v.exact) live.replay(); resize(); }
+  function view(name, now = false) { const v = place.views.find(x => x.id === name) || place.views[0], f = fit(v); exact = v.exact || null; for (const b of $('views').children) { b.classList.toggle('on', b.dataset.v === v.id); b.setAttribute('aria-pressed', String(b.dataset.v === v.id)); } if (now || still) { cam.position.copy(f.p); ctl.target.copy(f.t); cam.fov = f.fov; cam.updateProjectionMatrix(); ctl.update(); flight = null; } else flight = {t: 0, a: cam.position.clone(), b: f.p, c: ctl.target.clone(), d: f.t, f0: cam.fov, f1: f.fov, lift: Math.min(90, cam.position.distanceTo(f.p) * .16)}; if (v.exact) live.replay(); resize(); }
   for (const v of place.views) { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = v.id; b.textContent = v.name; b.addEventListener('click', () => view(v.id)); $('views').append(b); }
-  const letGo = () => { if (!flight && !exact) return; flight = null; exact = null; for (const b of $('views').children) b.classList.remove('on'); cam.roll = 0; resize(); }; canvas.addEventListener('pointerdown', letGo); canvas.addEventListener('wheel', letGo, {passive: true});
+  const letGo = () => { if (!flight && !exact) return; flight = null; exact = null; for (const b of $('views').children) b.classList.remove('on'); cam.roll = 0; resize(); }; canvas.addEventListener('pointerdown', letGo); canvas.addEventListener('wheel', letGo, {passive: true}); canvas.addEventListener('keydown', e => { if (e.key.startsWith('Arrow')) letGo(); });
   function resize() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } addEventListener('resize', resize);
   const bounds = meta.area; function keepIn() { const t = ctl.target; t.x = Math.max(bounds[0] - 150, Math.min(bounds[2] + 150, t.x)); t.z = Math.max(bounds[1] - 150, Math.min(bounds[3] + 150, t.z)); t.y = Math.max(0, Math.min(110, t.y)); if (cam.position.y < 1.6) cam.position.y = 1.6; }
 
@@ -54,7 +54,7 @@ async function start() {
 
   // ---- how busy it is: by the hour and the weather, and scaled by what the camera sees
   function crowdNow() { const h = live.hour(), w = live.weather(), wd = h < 5 ? .10 : h < 7 ? .10 + (h - 5) * .2 : h < 20 ? .8 + .2 * Math.sin((h - 7) / 13 * Math.PI) : Math.max(.12, .85 - (h - 20) * .17), rain = w && w.rain > .3 ? .6 : 1; traffic.target = Math.round((lite ? 40 : 105) * Math.min(1, wd * live.busy())); people.setCount(Math.round((lite ? 130 : 480) * wd * rain)); }
-  live.bind({traffic, place}); crowdNow(); traffic.fill(traffic.target); for (let i = 0; i < 90; i++) { traffic.step(1 / 15); people.step(1 / 15); }
+  live.bind({traffic, meta}); crowdNow(); traffic.fill(traffic.target); for (let i = 0; i < 90; i++) { traffic.step(1 / 15); people.step(1 / 15); }
 
   // ---- running
   let last = performance.now(), frame = 0, slow = 0, frozen = false, calls = 0, tris = 0; const eyeM = new THREE.Matrix4();
@@ -67,8 +67,13 @@ async function start() {
   function draw() { renderer.info.reset(); if (!shadows(false) && sun.visible && frame % 2 === 0 && extent < 260) renderer.shadowMap.needsUpdate = true; frame++; renderer.render(scene, cam); calls = renderer.info.render.calls; tris = renderer.info.render.triangles; }
   function loop(t) { if (frozen) return; requestAnimationFrame(loop); if (document.hidden) { last = t; return; } const dt = Math.min(.1, (t - last) / 1000); last = t; if (t - litAt > 5000) { litAt = t; relight(); crowdNow(); } tick(dt); draw();
     if (dt > .030) slow++; else slow = Math.max(0, slow - .5); if (slow > 50 && dpr > .75) { dpr = Math.max(.75, dpr * .82); slow = 0; resize(); } }   // (a device that cannot keep up gets fewer pixels, not fewer things)
-  resize(); view(q.get('view'), true); relight(); step(); tick(1 / 60); draw(); $('bar').style.width = '100%'; $('load').classList.add('gone'); setTimeout(() => $('load').remove(), 900); live.show(); requestAnimationFrame(t => { last = t; loop(t); });
+  resize(); view(q.get('view'), true); relight(); step(); tick(1 / 60); draw(); $('bar').style.width = '100%'; $('load').classList.add('gone'); setTimeout(() => $('load').remove(), 900); live.show(); panel(live); requestAnimationFrame(t => { last = t; loop(t); });
   window.RealCity = {renderer, scene, cam, ctl, traffic, people, live, air, meta, lite, view, relight, place, THREE, freeze() { frozen = true; }, play(secs, d = 1 / 30) { for (let i = 0; i < secs / d; i++) tick(d); draw(); }, draw, light: () => lit, info: () => ({calls, tris, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, dpr}), look(p, t, fov = 42) { flight = exact = null; cam.position.set(...p); ctl.target.set(...t); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(...t); cam.updateMatrixWorld(); trees.update(cam.position); shadows(true); draw(); }};
+}
+// The words on the page: what time it is there, the weather, and what the camera saw
+function panel(live) {
+  const put = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; e.hidden = !t; }; live.watch(() => { const t = live.text(); put('time', t.time); put('wx', t.weather); put('sun', t.sun); put('cam', t.camera); });
+  const d = $('about'); $('info').addEventListener('click', () => d.showModal()); $('shut').addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d) d.close(); });
 }
 // Rain and snow: streaks in a box that travels with the eye
 function rainOf(air, lite) {
@@ -76,4 +81,4 @@ function rainOf(air, lite) {
   const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {uT: {value: 0}, uEye: {value: new THREE.Vector3()}, uA: {value: 0}, uSnow: {value: 0}, uCol: {value: new THREE.Color('#aab4bd')}}, vertexShader: 'attribute float end;uniform float uT,uSnow;uniform vec3 uEye;varying float vA;void main(){vec3 b=vec3(46.,26.,46.),v=mix(vec3(1.4,-19.,.6),vec3(1.2,-1.5,.5),uSnow),p=position*b+v*uT*(.85+.3*position.x);p=mod(p-uEye,b)-b*.5;p+=v*end*mix(.028,.03,uSnow);vA=1.-smoothstep(12.,23.,length(p.xz));gl_Position=projectionMatrix*viewMatrix*vec4(uEye+p,1.);}', fragmentShader: 'varying float vA;uniform float uA;uniform vec3 uCol;void main(){gl_FragColor=vec4(uCol,uA*vA);}'}), mesh = new THREE.LineSegments(g, m); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 5;
   return {mesh, step(dt, cam, l) { mesh.visible = !!l && (l.rain > .1 || l.snow) && cam.position.y < 120; if (!mesh.visible) return; m.uniforms.uT.value += dt; m.uniforms.uEye.value.copy(cam.position); m.uniforms.uSnow.value = l.snow ? 1 : 0; m.uniforms.uA.value = (l.snow ? .7 : .10 + .16 * l.rain) * (.35 + .65 * l.day); }};
 }
-start().catch(e => { console.error(e); $('load').innerHTML = ''; const p = document.createElement('p'); p.textContent = 'The city could not be opened here (' + e.message + ').'; const a = document.createElement('a'); a.href = 'toy-town-new.html'; a.textContent = 'Go to the toy town'; $('load').append(p, a); });
+start().catch(e => { console.error(e); $('load').innerHTML = ''; const p = document.createElement('p'); p.textContent = 'The city could not be opened here (' + e.message + ').' + (/WebGL/i.test(e.message) ? ' It needs WebGL 2.' : ''); const a = document.createElement('a'); a.href = 'toy-town-new.html'; a.textContent = 'Go to the toy town'; $('load').append(p, a); });
