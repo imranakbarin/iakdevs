@@ -115,6 +115,30 @@ def panel(t):   # the narrow upright tracery on the towers and turrets
         for y0,ys in((.2,2.3),(3.1,5.1)): t.up(t.arch(a+.05,a+.61,y0,ys,1.3),-.09);
         t.up(abs(t.x-(a+.33))<.03,-.03)
     t.glass(t.arch(1.0,1.42,3.5,4.9,1.4),-.25)
+# a place can have some of its own in the place of tiles it does not use: python facades.py <folder> tower
+OWN={}
+def own(place,i,w,h,**k):
+    def g(fn): OWN.setdefault(place,{})[i]=(fn,w,h,k); return fn
+    return g
+@own('tower',8,5.,6.,grime=.16)
+def rag(t):   # rubble walls with a loop to shoot from
+    t.ashlar(.24,.42,dep=.03,var=.09,wid=.025); m=t.box(2.38,2.62,2.0,3.7)|t.box(2.2,2.8,2.72,2.96); t.up(t.box(2.05,2.95,1.8,3.95),.03); t.up(m,-.3); t.paint(m,(.03,.03,.03))
+@own('tower',9,6.4,7.4,grime=.10)
+def keep(t):   # the White Tower: flat buttresses, round arches, dressed stone round the windows
+    t.ashlar(.26,.45,dep=.02,var=.07,wid=.02); t.up((t.x<.75)|(t.x>5.65),.30); t.up(t.box(0,6.4,.0,.35),.12); t.up(t.arch(2.05,4.35,1.7,4.35,1),.07); t.paint(t.arch(2.05,4.35,1.7,4.35,1),(.80,.79,.74)); m=t.arch(2.45,3.95,1.95,4.2,1); t.up(m,-.32); t.paint(m,(.62,.6,.55))
+    for i in range(2): t.glass(t.arch(2.52+i*.72,3.16+i*.72,2.05,3.75,1),-.36)
+@own('tower',10,4.6,11.3,grime=.08)
+def lofty(t):   # the towers of the bridge: a tall window under a pointed arch, panels below it
+    t.ashlar(.42,.8,dep=.012,var=.045)
+    for x in(0,4.6): t.up(abs(t.x-x)<.34,.22)
+    t.up(t.box(0,4.6,.0,.45),.16); t.up(t.box(.34,4.26,10.7,11.),.16); t.up(t.arch(.75,3.85,2.6,7.9,1.2),.10); m=t.arch(1.0,3.6,2.8,7.8,1.2); t.up(m,-.24)
+    for i in range(4): x=.42+i*.95; t.up(t.arch(x+.08,x+.83,.75,1.75,1.2),-.09)
+    for i in range(3):
+        a=1.06+i*.84
+        for y0,ys in((2.95,5.0),(5.25,7.55 if i!=1 else 8.0)): t.glass(t.arch(a+.05,a+.75,y0,ys,1.25),-.4)
+    for c in(1.72,2.88): t.glass(((t.x-c)**2+(t.y-8.75)**2<.2**2)&m,-.4)
+if len(sys.argv)>2:
+    for i,(fn,w,h,k) in OWN[sys.argv[2]].items(): t=Tile(w,h,i*11+503); fn(t); T[i]=t.out(**k)
 S=Image.new('RGB',(OUT*4,OUT*4)); R=Image.new('RGB',(OUT*4,OUT*4))
 for i,(c,n) in enumerate(T):
     at=(i%4*OUT,i//4*OUT); srgb=np.clip(c,0,1); S.paste(Image.fromarray((srgb*255+.5).astype('u1')),at); R.paste(Image.fromarray((np.clip(n,0,1)*255+.5).astype('u1')),at)

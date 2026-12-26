@@ -19,14 +19,20 @@ const q = new URLSearchParams(location.search), $ = id => document.getElementByI
 const lite = q.get('quality') ? q.get('quality') === 'low' : coarse || (navigator.deviceMemory || 8) < 4;
 // a film-like curve with some contrast to it: AgX, then a little more slope and colour
 const FILM = 'vec3 CustomToneMapping( vec3 color ) { vec3 c = AgXToneMapping( color ); c = pow( max( c, vec3( 0. ) ), vec3( 1.32 ) ) * 1.16; float l = dot( c, vec3( .2126, .7152, .0722 ) ); return clamp( mix( vec3( l ), c, 1.10 ), 0., 1. ); }';
+// the page speaks of Westminster; another place puts its own words in
+function words() {
+  document.title = place.title; for (const [id, t] of [['where', place.name + ', London'], ['opening', place.name], ['spot', place.name], ['stands', place.stands], ['lie', place.lie]]) if (t) $(id).textContent = t; if (place.view) $('c').setAttribute('aria-label', place.view); $('now').setAttribute('aria-label', place.name + ' now');
+  for (const c of Object.values(CITIES)) if (c !== place) { const a = document.createElement('a'); a.className = 'b'; a.href = '?place=' + c.id; a.textContent = c.name; $('top').prepend(a); }
+}
 async function start() {
+  words();
   let done = 0; const step = () => { $('bar').style.width = Math.min(96, ++done * 11) + '%'; }, live = startLive(place, {lite, q});
   const canvas = $('c'), renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'}); THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', FILM); renderer.toneMapping = THREE.CustomToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; renderer.info.autoReset = false;
   const maxDpr = lite ? 1.5 : 2; let dpr = Math.min(devicePixelRatio || 1, maxDpr);
-  const [city] = await Promise.all([loadCity(place.data, step), live.ready]); step(); const meta = city.meta;
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, .6, 9500), sky = createSky(renderer, lite), air = createAir(city, sky.texture, lite), aniso = Math.min(lite ? 4 : 8, renderer.capabilities.getMaxAnisotropy()); scene.background = sky.texture;
-  const built = buildCity(city, air, {lite, aniso}); scene.add(built.group); step(); const river = buildRiver(city, air, renderer, scene, lite); scene.add(river.mesh); const trees = buildTrees(meta, air, renderer, {lite, month: live.month()}); scene.add(trees.group);
-  const traffic = createTraffic(meta, {seed: 11}), people = createWalkers(meta, traffic), street = buildStreet(meta, air, traffic, {lite}), vehicles = buildVehicles(air, {max: lite ? 40 : 90}), crowd = buildCrowd(air, {max: lite ? 70 : 220}); scene.add(street.group, vehicles.group, crowd.group); step();
+  const [city] = await Promise.all([loadCity(place.data, step), live.ready]); step(); const {meta, ground} = city;
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, .6, 9500), sky = createSky(renderer, lite), air = createAir(city, sky.texture, lite), aniso = Math.min(lite ? 4 : 8, renderer.capabilities.getMaxAnisotropy()); scene.add(sky.dome);
+  const built = buildCity(city, air, {lite, aniso}); scene.add(built.group); step(); const river = buildRiver(city, air, renderer, scene, lite); scene.add(river.mesh); const trees = buildTrees(meta, air, renderer, {lite, month: live.month(), ground}); scene.add(trees.group);
+  const traffic = createTraffic(meta, {seed: 11}), people = createWalkers(meta, traffic), street = buildStreet(meta, air, traffic, {lite, ground, eye: place.eye}), vehicles = buildVehicles(air, ground, {max: lite ? 40 : 90}), crowd = buildCrowd(air, ground, {max: lite ? 70 : 220}); scene.add(street.group, vehicles.group, crowd.group); step();
   const sun = new THREE.DirectionalLight('#fff', 0), SH = lite ? 1536 : 3072; sun.castShadow = true; sun.shadow.mapSize.set(SH, SH); sun.shadow.bias = -.0004; sun.shadow.normalBias = .25; scene.add(sun, sun.target); const wet = rainOf(air, lite); scene.add(wet.mesh);
 
   // ---- looking round
@@ -36,7 +42,7 @@ async function start() {
   for (const v of place.views) { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = v.id; b.textContent = v.name; b.addEventListener('click', () => view(v.id)); $('views').append(b); }
   const letGo = () => { if (!flight && !exact) return; flight = null; exact = null; for (const b of $('views').children) b.classList.remove('on'); cam.roll = 0; resize(); }; canvas.addEventListener('pointerdown', letGo); canvas.addEventListener('wheel', letGo, {passive: true}); canvas.addEventListener('keydown', e => { if (e.key.startsWith('Arrow')) letGo(); });
   function resize() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } addEventListener('resize', resize);
-  const bounds = meta.area; function keepIn() { const t = ctl.target; t.x = Math.max(bounds[0] - 150, Math.min(bounds[2] + 150, t.x)); t.z = Math.max(bounds[1] - 150, Math.min(bounds[3] + 150, t.z)); t.y = Math.max(0, Math.min(110, t.y)); if (cam.position.y < 1.6) cam.position.y = 1.6; }
+  const bounds = meta.area, floor = (x, z) => ground.flat ? 0 : Math.max(ground.water, ground.h(x, z)); function keepIn() { const t = ctl.target; t.x = Math.max(bounds[0] - 150, Math.min(bounds[2] + 150, t.x)); t.z = Math.max(bounds[1] - 150, Math.min(bounds[3] + 150, t.z)); t.y = Math.max(Math.min(0, ground.h(t.x, t.z)), Math.min(110, t.y)); const low = floor(cam.position.x, cam.position.z) + 1.6; if (cam.position.y < low) cam.position.y = low; }
 
   // ---- light
   let lit = null, litAt = -1e9, lightKey = ''; const col = new THREE.Color(), focus = new THREE.Vector3(1e9, 0, 0); let extent = 0;
@@ -68,7 +74,7 @@ async function start() {
   function loop(t) { if (frozen) return; requestAnimationFrame(loop); if (document.hidden) { last = t; return; } const dt = Math.min(.1, (t - last) / 1000); last = t; if (t - litAt > 5000) { litAt = t; relight(); crowdNow(); } tick(dt); draw();
     if (dt > .030) slow++; else slow = Math.max(0, slow - .5); if (slow > 50 && dpr > .75) { dpr = Math.max(.75, dpr * .82); slow = 0; resize(); } }   // (a device that cannot keep up gets fewer pixels, not fewer things)
   resize(); view(q.get('view'), true); relight(); step(); tick(1 / 60); await renderer.compileAsync(scene, cam).catch(() => {}); draw(); await drawn(renderer.getContext()); $('bar').style.width = '100%'; $('load').classList.add('gone'); setTimeout(() => $('load').remove(), 900); live.show(); panel(live); requestAnimationFrame(t => { last = t; loop(t); });
-  window.RealCity = {renderer, sky, river, scene, cam, ctl, traffic, people, live, air, meta, lite, view, relight, place, THREE, freeze() { frozen = true; }, play(secs, d = 1 / 30) { for (let i = 0; i < secs / d; i++) tick(d); draw(); }, draw, light: () => lit, info: () => ({calls, tris, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, dpr}), look(p, t, fov = 42) { flight = exact = null; cam.position.set(...p); ctl.target.set(...t); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(...t); cam.updateMatrixWorld(); trees.update(cam.position); shadows(true); draw(); }};
+  window.RealCity = {renderer, sky, river, scene, cam, ctl, traffic, people, live, air, meta, lite, view, relight, place, ground, THREE, freeze() { frozen = true; }, play(secs, d = 1 / 30) { for (let i = 0; i < secs / d; i++) tick(d); draw(); }, draw, light: () => lit, info: () => ({calls, tris, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, dpr}), look(p, t, fov = 42) { flight = exact = null; cam.position.set(...p); ctl.target.set(...t); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(...t); cam.updateMatrixWorld(); trees.update(cam.position); shadows(true); draw(); }};
 }
 // waits until the graphics card has really finished the first picture, so that the loading screen does not open on a page that stands still
 async function drawn(gl) { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), t = performance.now(); gl.flush(); while (f && performance.now() - t < 30000) { const s = gl.clientWaitSync(f, 0, 0); if (s !== gl.TIMEOUT_EXPIRED) break; await new Promise(r => setTimeout(r, 30)); } gl.deleteSync(f); }
