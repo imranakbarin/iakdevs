@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-25T20:36:30.814Z",
+  "generated_at": "2026-12-26T07:24:47.325Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -24,52 +24,52 @@
       "published_at": "2026-12-25T19:00:31.000Z"
     },
     {
-      "title": "I'm spending Christmas Day on Christmas Island with 100 million crabs",
-      "url": "https://www.bbc.co.uk/news/videos/cmrlln9283p4o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
+      "title": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
+      "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-25T09:14:22.000Z"
+      "published_at": "2026-12-26T05:05:00.000Z"
     },
     {
-      "title": "Strictly Come Dancing crowns its Christmas champions",
-      "url": "https://www.bbc.co.uk/news/articles/cqn4ekpk9kk1o?at_medium=RSS&at_campaign=rss",
+      "title": "Bruce Willis' wife calls for US dementia registry",
+      "url": "https://www.bbc.co.uk/news/articles/cm4ggpd407ljo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-25T18:38:38.000Z"
+      "published_at": "2026-12-25T21:01:04.000Z"
     },
     {
-      "title": "When England's players held a Christmas panto",
-      "url": "https://www.bbc.co.uk/sport/cricket/articles/cq622m64gd85o?at_medium=RSS&at_campaign=rss",
+      "title": "Who am I? Plus today's other quizzes",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm7448219y40o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-25T12:04:29.000Z"
+      "published_at": "2026-12-26T06:27:25.000Z"
     },
     {
-      "title": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
-      "url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
-      "source": "Ars Technica",
+      "title": "German voice actors who fear being dubbed out of existence by AI",
+      "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-25T11:00:28.000Z"
+      "published_at": "2026-12-26T00:15:05.000Z"
     },
     {
-      "title": "No turkey and a dip in the hot tub - living off-grid over the festive season",
-      "url": "https://www.bbc.co.uk/news/articles/cq2d96w5jrldo?at_medium=RSS&at_campaign=rss",
+      "title": "Are influencers changing the way we see car boot sales?",
+      "url": "https://www.bbc.co.uk/news/articles/c6n9rnnzx3eeo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-25T08:19:46.000Z"
+      "published_at": "2026-12-26T07:11:56.000Z"
     },
     {
-      "title": "Saudi pop music is thriving — but for the right reasons?",
-      "url": "https://www.dw.com/en/saudi-pop-music-is-thriving-but-for-the-right-reasons/a-80036013?maca=en-rss-en-world-4025-xml-mrss",
-      "source": "DW",
+      "title": "Al Jazeera network banned from operating in Pakistan",
+      "url": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-25T18:30:00.000Z"
+      "published_at": "2026-12-26T07:05:51.000Z"
     },
     {
       "title": "Buddhist Kingdom Becomes 48th Nation to Eradicate Malaria",
@@ -80,12 +80,12 @@
       "published_at": "2026-12-25T16:30:16.000Z"
     },
     {
-      "title": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
-      "source": "NASA",
+      "title": "I'm spending Christmas Day on Christmas Island with 100 million crabs",
+      "url": "https://www.bbc.co.uk/news/videos/cmrlln9283p4o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-25T05:05:00.000Z"
+      "published_at": "2026-12-25T09:14:22.000Z"
     }
   ]
 }
