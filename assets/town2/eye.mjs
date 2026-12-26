@@ -87,13 +87,13 @@ function stitch(list, w, h) {
   }
   return out;
 }
-function soften(d, w, h) {
+export function soften(d, w, h) {
   const o = new Uint8Array(d.length);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const xa = x ? x - 1 : 0, xb = x < w - 1 ? x + 1 : x, ya = y ? y - 1 : 0, yb = y < h - 1 ? y + 1 : y, i = (y * w + x) * 4;
     for (let c = 0; c < 3; c++) o[i + c] = (d[(ya * w + xa) * 4 + c] + d[(ya * w + x) * 4 + c] + d[(ya * w + xb) * 4 + c] + d[(y * w + xa) * 4 + c] + d[i + c] * 2 + d[(y * w + xb) * 4 + c] + d[(yb * w + xa) * 4 + c] + d[(yb * w + x) * 4 + c] + d[(yb * w + xb) * 4 + c]) / 10; }
   return o;
 }
-const bgLum = (d, i) => lumOf(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
+export const bgLum = (d, i) => lumOf(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
 // Brightness against the average of the (2R+1) square around each pixel, by running sums; clipped, so a lamp does not drown the car it is on.
 const warmth = (d, i) => 85 + (d[i * 4] - d[i * 4 + 2]) * .5;
 function detail(d, w, h, R, of) {

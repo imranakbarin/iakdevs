@@ -38,7 +38,7 @@ import {UPGRADES, canBuy, balance as chestBal} from './chest.mjs';
 import {newBite, markerAt, reel as angleReel, message as angleMessage} from './angling.mjs';
 const PLOT_COUNT = PLOTS.length;
 import {openWindow, startWindow, openPicker} from './live.mjs';
-import {createAirship, buildHeadlights} from './airship.mjs';
+import {buildHeadlights} from './headlights.mjs';
 import {describeResident, describeBuilding, describeVehicle, describeAnimal, describeTrain} from './inspect.mjs';
 
 const canvas = document.getElementById('town'), q = new URLSearchParams(location.search);
@@ -186,7 +186,7 @@ if (roomBar) {
 }
 addEventListener('keydown',e=>{if(e.key==='Escape'&&gallery.id){leaveRoom();e.preventDefault();}});
 
-function fit() { const a = innerWidth / innerHeight; view.tdist = view.dist = clamp(34, a > 1.5 ? 43 : 43 * 1.5 / a, 92); if (win && win.place.clip) { view.tz = view.z = -3.6; view.tdist = view.dist = Math.min(96, view.dist * 1.12); } }   // (room for the picture airship over the far shore)
+function fit() { const a = innerWidth / innerHeight; view.tdist = view.dist = clamp(34, a > 1.5 ? 43 : 43 * 1.5 / a, 92); }
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 function placeCamera() {
   const c = Math.cos(TILT), s = Math.sin(TILT);
@@ -543,7 +543,7 @@ function sync(dt) {
   districtLife.update({flowers: sim.eco.flowers, delivered: sim.freightStats.delivered, marketOpen: sim.market.open, dist: view.dist});
   if (gallery.id) gallery.update(dt,roomContext());
   if (gallery.id && time-roomMessageAt > 2) {roomMessageAt=time;refreshRoomLabel();}
-  if (live) { live.step(dt); if (ship) ship.update(dt, time, view, reduceMotion); lights.userData.update(sim.vehicles, nightNow, cars); }
+  if (live) { live.step(dt); lights.userData.update(sim.vehicles, nightNow, cars); }
   news(); caption();
 }
 // A phone pass: if frames run slow (under ~24 fps for two seconds) the render resolution steps down, and creeps back up when there is room.
@@ -582,8 +582,7 @@ function frame(t) {
   sync(dt); renderer.render(sceneForRender(), camera); tune(dt); if (window.__dbg) window.__dbg(dt);
 }
 const lights = win ? buildHeadlights() : null; if (lights) scene.add(lights);
-const ship = win && win.place.clip ? createAirship(built.material, lite) : null; if (ship) { scene.add(ship.group); ship.update(0, 0, view, reduceMotion); critters.push({g: ship.group, wild: true, describe: () => ({title: 'The picture airship', lines: ['Showing ' + win.place.name + ', ' + win.place.city, live.state.seen ? live.state.cast + ' of its vehicles are driving round the town' : 'Waiting for the camera']})}); }
-if (win) { document.documentElement.classList.add('is-live'); live = startWindow({win, sim, ship, q, lite, reduceMotion}); }
+if (win) { document.documentElement.classList.add('is-live'); live = startWindow({win, sim, lite}); }
 { const b = document.getElementById('worldBtn'); if (b) b.addEventListener('click', () => openPicker(win && win.place.id)); }
 resize(); fit(); placeCamera(); requestAnimationFrame(frame);
 const hint = document.getElementById('hint'); if (hint) setTimeout(() => { hint.style.opacity = '0'; }, 6000);
@@ -612,7 +611,7 @@ document.addEventListener('visibilitychange', () => sound.pause(document.hidden)
 
 // Hooks for tests and screenshots.
 window.ToyTownNew = {
-  lite, live: () => live, win, ship: () => ship, openPicker,
+  lite, live: () => live, win, openPicker,
   sim, scene, camera, renderer, view, season, sound,
   hour: () => sim.hour, setHour(h) { sim.setHour(h); sync(0); renderer.render(sceneForRender(), camera); },
   explore: enterRoom, exitInterior: leaveRoom, interior: () => gallery.stats(), interiorRooms: roomIds, districts: () => districtLife.stats(),

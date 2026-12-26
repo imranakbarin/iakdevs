@@ -32,6 +32,12 @@ on:
       - 'tests/toy-town-living.cjs'
       - 'tests/toy-town-live.cjs'
       - 'tests/fixtures/toy-street.webm'
+      - 'assets/real-city/**'
+      - 'real-city.html'
+      - 'scripts/stamp-real-city.cjs'
+      - 'tests/real-city*.cjs'
+      - 'tests/real-street.cjs'
+      - 'tests/fixtures/real-street.webm'
       - '.github/workflows/toy-town-visual.yml'
 
 permissions:
@@ -90,7 +96,7 @@ jobs:
   # the regular visual shard does not hit the combined 15-minute job timeout.
   living-town:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -105,6 +111,9 @@ jobs:
       - name: Check the World Window (a real place's clock, weather and street camera, stood in for by a made-up clip)
         if: always()
         run: node tests/toy-town-live.cjs
+      - name: Check the real city (Westminster in 3D, its camera stood in for by a made-up clip)
+        if: always()
+        run: node tests/real-city-visual.cjs
       - name: Keep living-town screenshots
         if: always()
         uses: actions/upload-artifact@v4
