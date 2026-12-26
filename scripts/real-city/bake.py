@@ -98,6 +98,7 @@ for x in list(B.values())+parts:
     q=x['properties']; part='building_id' in q; own=B.get(q.get('building_id')) if part else x; nm=name(own)
     if q.get('is_underground') or (not part and q['id'] in owners) or 'Tattershall' in nm: continue
     if nm.startswith(('London Eye','Elizabeth Tower')) or (part and not own and (q.get('height') or 0)>62 and hexc(q.get('facade_color') or '#000000')[0]>210): continue   # (the wheel and the clock tower are built by hand)
+    if not part and not nm and shape(x['geometry']).distance(Point(-.11955,51.50332))<.0002: continue
     if part and not own and shape(x['geometry']).distance(Point(-.11955,51.50332))<.00115: continue
     g=m(shape(x['geometry'])).buffer(0); g=g if part else g.intersection(AREA)
     z0,z1=num(q); known=next((v for k,v in KNOWN.items() if nm.startswith(k)),None)
@@ -111,7 +112,7 @@ def covered(x,y,z,me):   # something as tall stands right here
     pt=Point(x,y); return any(i!=me and tops[i]>=z and todo[i][5].contains(pt) for i in tree.query(pt))
 roadside=unary_union([m(shape(x['geometry'])).intersection(AREA) for x in L('segment') if cls(x) in('primary','secondary','tertiary')]); n=0
 for me,(x,q,part,own,nm,p,z0,H) in enumerate(todo):
-    k=h((own or x)['properties']['id']); sd=k%256; mat=q.get('facade_material') or ''; fc=hexc(q['facade_color']) if q.get('facade_color') else None; rs=q.get('roof_shape'); rh=q.get('roof_height') or (0 if rs in(None,'flat') else min(4,H*.25)); a=p.area; base=None; rt=SLATE; rc=hexc(q['roof_color']) if q.get('roof_color') else None
+    k=h((own or x)['properties']['id']); sd=3 if nm.startswith(GOTHIC) else 4 if nm.startswith(AB) else k%250+5; mat=q.get('facade_material') or ''; fc=hexc(q['facade_color']) if q.get('facade_color') else None; rs=q.get('roof_shape'); rh=q.get('roof_height') or (0 if rs in(None,'flat') else min(4,H*.25)); a=p.area; base=None; rt=SLATE; rc=hexc(q['roof_color']) if q.get('roof_color') else None
     goth=nm.startswith(GOTHIC); abb=nm.startswith(AB); hall=nm.startswith(('County Hall','The County Hall','South Block')); w=min(math.dist(*e) for e in zip(ring(p),ring(p)[1:]))
     glassy=mat=='glass' or 'Casson' in nm or nm in('SEVEN','Two Southbank Place','One Southbank Place','Belvedere Gardens','Urbanest Westminster Bridge') or 'Park Plaza' in nm
     if goth or abb:
@@ -412,8 +413,8 @@ for x in L('wide/building'):
     k=h(q['id']); H=H or (8+k%4*2.6 if a<250 else 13+k%5*3.2); t,c=((BRICK,tuple(int(v*.6+60) for v in RED[k%5])) if k%3==0 else (SASH,STONE[k%5])) if H<38 else ((PORT,(186,180,168)) if k%2 else (GLASS,(140,148,154)))
     for p in polys(g.buffer(0).simplify(.6 if d<150 else 1.4)):
         p=Polygon(p.exterior) if d>200 else p; rs=q.get('roof_shape'); rh=q.get('roof_height') or (min(4,H*.25) if rs in('gabled','hipped','pyramidal') else 0)
-        if d<260 and not rh and t in(BRICK,SASH) and H>8 and k%3: walls(FAR,p,0,H-3,c,t,k%256); z=mansard(FAR,p,H-3,SL[k%3],k%256,3,1.6); (top(FAR,p,H-3,(120,116,110),FLAT,k%256) if not z else None)
-        else: roof(FAR,p,H,rh,rs,q.get('roof_direction'),c,SL[k%3],t,SLATE,k%256,0)
+        if d<260 and not rh and t in(BRICK,SASH) and H>8 and k%3: walls(FAR,p,0,H-3,c,t,k%250+5); z=mansard(FAR,p,H-3,SL[k%3],k%250+5,3,1.6); (top(FAR,p,H-3,(120,116,110),FLAT,k%250+5) if not z else None)
+        else: roof(FAR,p,H,rh,rs,q.get('roof_direction'),c,SL[k%3],t,SLATE,k%250+5,0)
         nf+=1
 # ---- how much sky each spot sees (R) and how high the things around it stand (G), one metre to the pixel
 from PIL import Image, ImageDraw

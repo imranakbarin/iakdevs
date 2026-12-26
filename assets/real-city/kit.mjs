@@ -9,10 +9,10 @@ export function part(g, colour, make = 0, {x = 0, y = 0, z = 0, rx = 0, ry = 0, 
 export const box = (w, h, d, colour, make, at) => part(new THREE.BoxGeometry(w, h, d), colour, make, at), rod = (r0, r1, h, colour, make, at, n = 8) => part(new THREE.CylinderGeometry(r1, r0, h, n), colour, make, at), ball = (r, colour, make, at, n = 8) => part(new THREE.SphereGeometry(r, n, Math.max(4, n * .75 | 0)), colour, make, at);
 export const merge = parts => { const g = mergeGeometries(parts.map(p => { for (const k of Object.keys(p.attributes)) if (!['position', 'normal', 'color', 'make'].includes(k)) p.deleteAttribute(k); return p; })); parts.forEach(p => p.dispose()); return g; };
 // A skin over rings of points (all rings the same length); quads take their colour and make from pick(i, j)
-export function loft(rings, pick, crease = .55, ends = true) {
-  const P = [], C = [], K = [], c = new THREE.Color(), tri = (a, b, d, i, j) => { P.push(...a, ...b, ...d); const [col, mk] = pick(i, j); c.set(col); for (let k = 0; k < 3; k++) { C.push(c.r, c.g, c.b); K.push(mk); } }, m = rings[0].length;
-  for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < m; j++) { const a = rings[i][j], b = rings[i][(j + 1) % m], d = rings[i + 1][(j + 1) % m], e = rings[i + 1][j]; tri(a, b, d, i, j); tri(a, d, e, i, j); }
-  if (ends) for (const [r, i, f] of [[rings[0], 0, 1], [rings[rings.length - 1], rings.length - 2, 0]]) { const o = [0, 1, 2].map(k => r.reduce((s, p) => s + p[k], 0) / m); for (let j = 0; j < m; j++) { const a = r[j], b = r[(j + 1) % m]; f ? tri(b, a, o, i, j) : tri(a, b, o, i, j); } }
+export function loft(rings, pick, crease = .55, ends = pick) {
+  const P = [], C = [], K = [], c = new THREE.Color(), tri = (a, b, d, i, j) => { P.push(...a, ...b, ...d); const [col, mk] = (i < 0 ? ends : pick)(Math.abs(i) - 1, j); c.set(col); for (let k = 0; k < 3; k++) { C.push(c.r, c.g, c.b); K.push(mk); } }, m = rings[0].length;
+  for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < m; j++) { const a = rings[i][j], b = rings[i][(j + 1) % m], d = rings[i + 1][(j + 1) % m], e = rings[i + 1][j]; tri(a, b, d, i + 1, j); tri(a, d, e, i + 1, j); }
+  for (const [r, i, f] of [[rings[0], -1, 1], [rings[rings.length - 1], 1 - rings.length, 0]]) { const o = [0, 1, 2].map(k => r.reduce((s, p) => s + p[k], 0) / m); for (let j = 0; j < m; j++) { const a = r[j], b = r[(j + 1) % m]; f ? tri(b, a, o, i, j) : tri(a, b, o, i, j); } }
   let g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('make', new THREE.Float32BufferAttribute(K, 1)); g = toCreasedNormals(g, crease); return g;
 }
 // One material for all of it. Per copy: paint (instanceColor) and look = [fade 0..1, brake or signal state, own seed, lights on]

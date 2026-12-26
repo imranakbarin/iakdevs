@@ -12,12 +12,12 @@ void main(){vec3 v=normalize(vD);vec3 d=normalize(vec3(v.x,max(v.y,.004),v.z)),T
  vec3 T2;vec3 zen=air(vec3(0.,1.,0.),uSun,T2);vec3 sT;air(normalize(vec3(uSun.x,max(uSun.y,.01),uSun.z)),uSun,sT);float mu=dot(d,uSun);
  float over=smoothstep(.62,.97,uCloud);c+=sT*smoothstep(.99990,.99996,mu)*60.*step(0.,uSun.y)*(1.-over);
  vec2 p=d.xz/(d.y+.09)*1.15;float k=dens(p,uCloud),k2=dens(p+normalize(uSun.xz+1e-4)*.22,uCloud);float fade=smoothstep(.0,.10,d.y);
- c=c*vec3(.90,.97,1.14)+sunUp*(zen*.9+vec3(.004,.006,.008))*exp(-d.y*3.2);
+ c=c*vec3(.94,.97,1.04)+sunUp*(zen*.7+dot(zen,vec3(.33))*.5+vec3(.005,.006,.007))*exp(-d.y*3.2);
  float grey=dot(zen,vec3(.3,.5,.2))+.012*sunUp; vec3 lit=sT*(.42*exp(-k2*2.2)+.35*pow(max(mu,0.),6.)*exp(-k*2.))*1.5*sunUp*smoothstep(-.05,.12,uSun.y);
  vec3 cl=lit*(1.-over)+mix(zen*1.6+grey*.8,vec3(grey)*vec3(.94,.99,1.07)*2.1,over)*(1.-.42*k*(.35+.65*over));
  cl=mix(cl,c,.35*(1.-over)); c=mix(c,cl,k*fade*mix(.86,1.,over));
  if(over>0.){float t=fb(p*.5+fb(p*.9)*.8),t2=fb(p*1.7+7.);vec3 o=vec3(grey)*vec3(.95,.99,1.06)*(1.15+.9*max(d.y,0.))*(.42+.98*smoothstep(.22,.78,t*.75+t2*.25)+.30*(t2-.5))*(1.+.35*pow(max(mu,0.),4.));o=mix(o,vec3(grey)*vec3(1.02,1.02,1.03)*1.22,exp(-d.y*11.));c=mix(c,o*(1.-.35*uRain),over);}
- c+=uNight*(vec3(.0016,.0022,.0042)+vec3(.020,.0135,.008)*exp(-max(d.y,0.)*4.5)*(1.+1.4*uCloud)+vec3(.006,.0045,.0032)*uCloud*(.5+fb(p*.6)));
+ c+=uNight*(vec3(.0015,.0022,.0044)+vec3(.0105,.0074,.0052)*exp(-max(d.y,0.)*4.5)*(1.+1.4*uCloud)+vec3(.0030,.0025,.0024)*uCloud*(.5+fb(p*.6)));
  if(v.y<0.){float g=smoothstep(0.,-.12,v.y);c=mix(c,vec3(dot(c,vec3(.3,.5,.2)))*vec3(.20,.195,.18),g);}
  gl_FragColor=vec4(min(c,vec3(90.)),1.);}`;
 export function createSky(renderer, lite) {

@@ -33,7 +33,7 @@ export function createAir(city, skyCube, lite) {
 float fbm(vec2 p){return vn(p)*.5+vn(p*2.1)*.3+vn(p*4.7)*.2;}
 vec2 mapAt(vec2 p){return (p-uArea.xy)*uArea.zw;}
 float openTo(vec3 w,vec3 n){vec2 q=mapAt(w.xz+n.xz*1.6);if(q.x<.0||q.y<.0||q.x>1.||q.y>1.)return .86;vec4 s=texture2D(uSeen,q);float h=max(s.g*100.,.5);return mix(s.r,1.,smoothstep(0.,1.,clamp(w.y/h,0.,1.)));}
-vec3 lampAt(vec3 w){vec2 q=mapAt(w.xz);if(uNight<.01||q.x<.0||q.y<.0||q.x>1.||q.y>1.)return vec3(0.);float l=texture2D(uLamps,q).r;return vec3(1.,.74,.44)*l*uNight*.34*uGlow*(w.y>7.5?exp(-(w.y-7.5)*.35):1.);}
+vec3 lampAt(vec3 w){vec2 q=mapAt(w.xz);if(uNight<.01||q.x<.0||q.y<.0||q.x>1.||q.y>1.)return vec3(0.);float l=texture2D(uLamps,q).r;return vec3(1.,.74,.44)*l*l*uNight*1.5*uGlow*(w.y>7.5?exp(-(w.y-7.5)*.35):1.);}
 vec3 hazed(vec3 c){vec3 e=vW-cameraPosition;float d=length(e),f=1.-exp(-pow(d/uFar,1.15));e.y=max(e.y,0.)+d*.02;return mix(c,textureLod(uSky,normalize(e),4.5).rgb,f);}`;
   // o: color (after the albedo is known), rough, emit, normal: GLSL; attr/vary/vert: extra vertex data
   function dress(mat, o = {}) {
