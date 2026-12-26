@@ -1,0 +1,2 @@
+import {clockIn} from '../town2/sun.mjs';
+export function startLive(place,{lite}){const q=new URLSearchParams(location.search),at=q.get('at')?new Date(q.get('at')):null,w=JSON.parse(q.get('wx')||'null')||{cloud:.9,rain:0,fog:0};const now=()=>at||new Date();return{ready:Promise.resolve(),now,month:()=>clockIn(place.tz,now()).month,hour:()=>clockIn(place.tz,now()).hour,weather:()=>w,busy:()=>1,replay(){},bind(){},show(){}}}
