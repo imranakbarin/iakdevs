@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-26T14:56:49.966Z",
+  "generated_at": "2026-12-26T19:27:11.126Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,12 +16,12 @@
   ],
   "stories": [
     {
-      "title": "Eating Hard Cheeses Can be Good for Your heart, New Study Says",
-      "url": "https://www.goodnewsnetwork.org/eating-hard-cheeses-can-be-good-for-your-heart-new-study-says/",
+      "title": "He Bought a Pool Table After Winning the Lottery—Now He’s a World Champion",
+      "url": "https://www.goodnewsnetwork.org/he-bought-a-pool-table-after-winning-the-lottery-now-hes-a-world-champion/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-26T14:51:38.000Z"
+      "published_at": "2026-12-26T16:18:55.000Z"
     },
     {
       "title": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
@@ -32,20 +32,20 @@
       "published_at": "2026-12-26T05:05:00.000Z"
     },
     {
-      "title": "Bruce Willis' wife calls for US dementia registry",
-      "url": "https://www.bbc.co.uk/news/articles/cm4ggpd407ljo?at_medium=RSS&at_campaign=rss",
+      "title": "Harry Potter HBO show streamed by 2.7m fans in UK as Christmas Day viewing falls on TV channels",
+      "url": "https://www.bbc.co.uk/news/articles/cm3ee3xqj5l3o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-25T21:01:04.000Z"
+      "published_at": "2026-12-26T16:34:51.000Z"
     },
     {
-      "title": "Chohan taken to hospital after collision with team-mate",
-      "url": "https://www.bbc.co.uk/sport/cricket/articles/cvwyy4k056plo?at_medium=RSS&at_campaign=rss",
+      "title": "Pochettino wants Man Utd players to ignore transfer rumours",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6800v9kz447o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-26T13:12:51.000Z"
+      "published_at": "2026-12-26T18:55:02.000Z"
     },
     {
       "title": "German voice actors who fear being dubbed out of existence by AI",
@@ -56,36 +56,36 @@
       "published_at": "2026-12-26T00:15:05.000Z"
     },
     {
-      "title": "Boxing Day sales off to steady start, early data suggests",
+      "title": "Boxing Day sales footfall down 11% year on year",
       "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-26T13:45:48.000Z"
+      "published_at": "2026-12-26T18:08:04.000Z"
     },
     {
-      "title": "North Korea's Kim opens ski resort in tourism drive",
-      "url": "https://www.dw.com/en/north-korea-s-kim-opens-ski-resort-in-tourism-drive/a-80297900?maca=en-rss-en-world-4025-xml-mrss",
-      "source": "DW",
+      "title": "Why are tensions high between the US and Cuba right now?",
+      "url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-26T13:47:00.000Z"
+      "published_at": "2026-12-26T17:10:46.000Z"
     },
     {
-      "title": "Your 2027 Weekly Horoscope: ‘Free Will Astrology’ by Rob Brezsny",
-      "url": "https://www.goodnewsnetwork.org/horoscope-from-rob-brezsnys-free-will-astrology-12-26-2026/",
+      "title": "Eating Hard Cheeses Can be Good for Your heart, New Study Says",
+      "url": "https://www.goodnewsnetwork.org/eating-hard-cheeses-can-be-good-for-your-heart-new-study-says/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-26T11:00:00.000Z"
+      "published_at": "2026-12-26T14:51:38.000Z"
     },
     {
-      "title": "I'm spending Christmas Day on Christmas Island with 100 million crabs",
-      "url": "https://www.bbc.co.uk/news/videos/cmrlln9283p4o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
-      "category": "Science",
+      "title": "Bruce Willis' wife calls for US dementia registry",
+      "url": "https://www.bbc.co.uk/news/articles/cm4ggpd407ljo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-25T09:14:22.000Z"
+      "published_at": "2026-12-25T21:01:04.000Z"
     }
   ]
 }
