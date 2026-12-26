@@ -38,6 +38,11 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 
 ## Exchange log (newest first)
 
+### START — Claude — 2026-12-26 UTC — Toy Town: the real city (Westminster)
+- **Base**: current master (43c3938) merged into `claude/nifty-cannon-t86wqu`. **Request (owner)**: "I'm not looking for the video in a screen, I want the city to become one like reality view"; then yes to replacing the Live world view with the real 3D city, starting with Westminster.
+- **Plan**: a page of its own, `real-city.html` + `assets/real-city/`, reached from the "Live world" chooser and from old `?live=westminster` links, so the toy town's own code and budget are untouched. Baked from open map data by `scripts/real-city/`. Real clock, sun and weather; the street camera's clip is only an input: vehicles it films are placed where they really were on the real road. The picture airship and the video in the card go away for every other place too. `eye.mjs` gets a daylight mode. Tests, a CI step, spec section, map credits.
+- **Files likely touched**: new ones above; `places.mjs`, `eye.mjs`, `live.mjs`, `airship.mjs` (removed), hooks in `main.mjs`, page styles, stamp, `tests/toy-town-live.cjs`, workflow.
+
 ### START — Claude — 2026-12-26 UTC — Toy Town: the World Window by daylight
 - **Base**: current master (after PR #266). **Request (owner)**: tune the traffic detection on daylight clips (it was only tuned on night ones).
 - **Plan**: collect clips from all eight London cameras by day, compare what `eye.mjs` reports with what is in them by eye, fix the errors without losing the night results. Files: `eye.mjs`, perhaps the ignore boxes in `places.mjs`, tests, stamp. No real footage is committed.
