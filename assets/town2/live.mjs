@@ -35,10 +35,10 @@ async function readClip(url, ignore, lite) {
   const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
   const once = (ev, ms) => within(new Promise((ok, no) => { v.addEventListener(ev, ok, {once: true}); v.addEventListener('error', () => no(new Error('the clip cannot be played here')), {once: true}); }), ms);
   try {
-    await once('loadeddata', 15000); const {w, h} = EYE, fps = lite ? 8 : EYE.fps, len = Math.min(v.duration || 0, 14), c = document.createElement('canvas'); c.width = w; c.height = h;
+    await once('loadeddata', 30000); const {w, h} = EYE, fps = lite ? 8 : EYE.fps, len = Math.min(v.duration || 0, 14), c = document.createElement('canvas'); c.width = w; c.height = h;
     const g = c.getContext('2d', {willReadFrequently: true}), frames = [];
-    let step = 1 / fps; const began = performance.now();   // (a slow device takes fewer looks rather than minutes: after a few seeks the step is set so the whole clip takes about ten seconds, but never so coarse that a car could be lost between two looks)
-    for (let t = 0; t < len - .05; t += step) { if (frames.length === 6) step = Math.max(step, Math.min(.2, (performance.now() - began) / 6 / 1000 * len / 10)); const seeked = once('seeked', 3000); v.currentTime = t + .001; await seeked; g.drawImage(v, 0, 0, w, h); frames.push({t, data: g.getImageData(0, 0, w, h).data}); }
+    let step = 1 / fps; const began = performance.now();   // (a slow device takes fewer looks rather than minutes: after a few seeks the step is set so the whole clip takes about ten seconds, but never so coarse that a car could be lost between two looks. One look takes 20 ms on an idle machine and seconds on a weak one that is drawing the town at the same time: the limit is there for a look that never comes back, not for a slow one)
+    for (let t = 0; t < len - .05; t += step) { if (frames.length === 6) step = Math.max(step, Math.min(.2, (performance.now() - began) / 6 / 1000 * len / 10)); const seeked = once('seeked', 15000); v.currentTime = t + .001; await seeked; g.drawImage(v, 0, 0, w, h); frames.push({t, data: g.getImageData(0, 0, w, h).data}); }
     return await look(frames, w, h, ignore);
   } finally { v.removeAttribute('src'); v.load(); }
 }
@@ -76,10 +76,10 @@ export function startWindow({win, sim, ship, q, lite, reduceMotion, note = () =>
       const lm = r.headers.get('last-modified') || ''; if (lm && lm === stamp) return;
       const blob = await r.blob(); if (blob.size < 2000) throw new Error('the camera sent an empty clip');
       const next = URL.createObjectURL(blob); let seen = null; if (!state.clips) { state.problem = 'Looking at the clip\u2026'; render(); }
-      try { seen = await readClip(next, place.ignore, lite); } catch (e) { URL.revokeObjectURL(next); throw e; }
+      try { seen = await readClip(next, place.ignore, lite); } catch (e) { URL.revokeObjectURL(next); e.clip = true; throw e; }
       stamp = lm; const old = url; url = next; state.filmed = lm ? new Date(lm) : null; state.clips++; state.seen = seen; state.problem = '';
       play(); if (old) setTimeout(() => URL.revokeObjectURL(old), 4000); setFresh(); cast();
-    } catch (e) { state.problem = state.clips ? '' : 'The camera is not answering just now (' + e.message + '). The town keeps its own traffic.'; if (!state.clips) { sim.setFleet(true); still(); } }
+    } catch (e) { state.problem = state.clips ? '' : (e.clip ? 'The clip could not be read just now (' : 'The camera is not answering just now (') + e.message + '). The town keeps its own traffic.'; if (!state.clips) { sim.setFleet(true); still(); } }
     finally { busy = false; render(); }
   }
   // a camera that has sent nothing new for a long while is asleep: its clip stays up with its age, but the town goes back to its own traffic

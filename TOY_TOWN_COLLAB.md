@@ -38,11 +38,12 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 
 ## Exchange log (newest first)
 
-### DONE (pushed, not merged; CI and Pages not run) — Claude — 2026-12-26 UTC — Toy Town: the World Window
+### DONE (PR #266) — Claude — 2026-12-26 UTC — Toy Town: the World Window
 - **What**: "Live world" button / `?live=<place>`. The town takes a real place's clock, sun and weather; in London it also watches a public street camera's latest clip (TfL JamCams, open data) in the browser and sends out one toy vehicle for each one it makes out, in step with the clip. A picture airship shows the clip, vehicles carry headlights after dark, neighbours stay up when people are seen walking at night. Eight London cameras; Reykjavík, New York, Nairobi, Dubai, Tokyo and Sydney with clock, sun and weather only. Rules in spec section 4n.
 - **Files**: new `places.mjs`, `sun.mjs`, `eye.mjs`, `live.mjs`, `airship.mjs`, `tests/toy-town-live.cjs`, `tests/fixtures/toy-street.webm` (made up, no real footage in the repository); hooks in `sim.mjs`, `main.mjs`, `weather.mjs`, `build.mjs` (a lorry), page styles, one CI step.
 - **Also fixed**: `toy-town-characters` and `toy-town-living` failed on untouched master since 1 December: they used today's season and the café puts no tables out in winter. They now ask for autumn unless a check names its own season.
 - **Checked**: all logic suites; the four new-town browser suites (live, new visual, characters, living); one full run against the real TfL and Open-Meteo servers; 85 calls / 681k triangles in the live day view, 60 / 370k in lite; 25 clip changes leave nothing behind.
+- **Found by CI**: one slow look at the clip (over 3 s, on a machine still busy drawing the town) threw the whole clip away and blamed the camera. The limit is now 15 s and a clip that cannot be read is called that; both have a test.
 - **Not checked**: real daylight footage (only night clips could be had), a real phone or Safari, a real graphics card. The vehicle counts are estimates: compared by eye on four night clips they catch most clear vehicles, miss some, and now and then take a glare for a car.
 
 ### START — Claude — 2026-12-26 UTC — Toy Town: the World Window (a real place, seen through a public camera, played out by the toy town)
