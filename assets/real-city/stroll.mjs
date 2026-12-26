@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {walkMap, footway, createHands} from './walk.mjs';
 const EYE = 1.68, BUS = 3.5;
-export function createStroll({canvas, cam, ctl, meta, ground, built, leaves, traffic, lift, still, coarse, $, resize, onStart}) {
+export function createStroll({canvas, cam, ctl, meta, ground, built, leaves, traffic, lift, still, coarse, $, resize, onStart, next = () => ''}) {
   const hands = createHands(canvas, $('stick'), {coarse}), p = {x: 0, y: 0, z: 0}, dir = new THREE.Vector3(); let map = null, on = false, bus = null, bob = 0, busYaw = 0, note = '', noteT = 0, near0 = cam.near, api = null, moved = 0;
   // the corners of a drawn shape, in metres; and the pieces of the leaves lying down
   function corners(m) { const g = m.geometry, P = g.attributes.position, ix = g.index ? g.index.array : null, n = ix ? ix.length : P.count, o = new Float32Array(n * 3), k = m.scale.x; for (let i = 0; i < n; i++) { const j = ix ? ix[i] : i; o[i * 3] = P.getX(j) * k; o[i * 3 + 1] = P.getY(j) * k; o[i * 3 + 2] = P.getZ(j) * k; } return o; }
@@ -15,7 +15,8 @@ export function createStroll({canvas, cam, ctl, meta, ground, built, leaves, tra
   function stop() { if (!on) return; on = false; bus = null; hands.stop(); ctl.enabled = true; cam.near = near0; cam.fov = innerHeight > innerWidth ? 55 : 42; cam.rotation.z = 0; cam.getWorldDirection(dir); if (dir.y > -.05) dir.setY(-.05).normalize(); ctl.target.copy(cam.position).addScaledVector(dir, 26); traffic.guest = null; if (lift) lift.guest = null; moved = 0; resize(); ctl.update(); api.changed?.(); }
   function ride() {
     if (!on) return; if (bus) { off('You got off.'); return; } let best = null, d0 = 1e9; for (const v of traffic.list) if (v.kind === 'bus' && !v.gone) { const d = Math.hypot(v.x - p.x, v.z - p.z); if (d < d0) { d0 = d; best = v; } }
-    if (!best) { const e = traffic.edges.filter(e => e.c === 'p' && e.len > 30).sort((a, b) => Math.hypot(a.p[0][0] - p.x, a.p[0][1] - p.z) - Math.hypot(b.p[0][0] - p.x, b.p[0][1] - p.z))[0]; if (!e) { say('No bus on the road just now.'); return; } best = traffic.add('bus', 'red', e, 8, {lane: 0}); } bus = best; busYaw = bus.yaw; hands.yaw = 0; hands.pitch = -.08; traffic.guest = null; say('On the top deck of the ' + (d0 < 1e9 ? 'nearest' : 'next') + ' bus.', 5);
+    if (!best && traffic.realBuses) { say('No bus on the road here just now. ' + next(), 7); return; }
+    if (!best) { const e = traffic.edges.filter(e => e.c === 'p' && e.len > 30).sort((a, b) => Math.hypot(a.p[0][0] - p.x, a.p[0][1] - p.z) - Math.hypot(b.p[0][0] - p.x, b.p[0][1] - p.z))[0]; if (!e) { say('No bus on the road just now.'); return; } best = traffic.add('bus', 'red', e, 8, {lane: 0}); } bus = best; busYaw = bus.yaw; hands.yaw = 0; hands.pitch = -.08; traffic.guest = null; say('On the top deck of the ' + (bus.live ? bus.live.line + ' to ' + bus.live.to : (d0 < 1e9 ? 'nearest' : 'next') + ' bus') + '.', 6);
   }
   function off(t) { const w = footway(meta, bus.x, bus.z), at = w && map.near(w.x, w.z, shut); hands.yaw += busYaw; bus = null; if (at) { Object.assign(p, at); p.y = stand(); } say(t, 4); api.changed?.(); }
   function step(dt) {
