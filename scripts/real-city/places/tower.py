@@ -20,7 +20,7 @@ def ground():
     global OVER,YARD,DOCKS,DITCH,PIERS
     PIERS=[max(polys(m(shape(x['geometry'])).buffer(0)),key=lambda g:g.area) for x in B.values() if name(x) in('Tower Bridge North Tower','Tower Bridge South Tower')]
     deck=next(g for g in (m(shape(x['geometry'])).buffer(0) for x in L('infrastructure') if cls(x)=='bridge' and name(x)==BRIDGE and x['geometry']['type']=='Polygon')); south=LineString([a[:2] for a in AXIS[-9:]]).buffer(10.4,cap_style=2); start=Polygon([(-29,-18),*WEST,*EAST,(-10,-18)])
-    OVER=unary_union([start.buffer(.05),deck.buffer(.05),south,*[p.buffer(.1) for p in PIERS]]).buffer(0); OVER=max(polys(OVER),key=lambda p:p.area)
+    OVER=unary_union([start.buffer(.05),deck.buffer(.05),south,LineString([(-49,-225),(-62,-256)]).buffer(9.3,cap_style=2),*[p.buffer(.1) for p in PIERS]]).buffer(0); OVER=max(polys(OVER),key=lambda p:p.area)
     inside=[t[5] for t in todo if TOL.contains(t[5].centroid)]; ditch=max(polys(m(shape(next(x for x in L('land_use') if name(x)=='The Ditch')['geometry'])).buffer(0)),key=lambda p:p.area)
     YARD=unary_union([g for g in inside if g.distance(Point(-165,-100))<150]).buffer(9).buffer(-9.2); YARD=Polygon(max(polys(YARD),key=lambda p:p.area).exterior).buffer(0); prepare(YARD); DITCH=max(polys(TOL.difference(YARD).difference(OVER).buffer(-.4).buffer(.4)),key=lambda p:p.area)
     DOCKS=[(p,-10.7 if 'Saviour' in name(x) else -9.4) for x in L('water') if cls(x) in('dock','water') and 'Polygon' in x['geometry']['type'] for p in polys(m(shape(x['geometry'])).buffer(0).intersection(AREA)) if p.area>300]; wet=[m(shape(x['geometry'])).buffer(0).intersection(box(-1500,-1500,1500,1500)) for f in('water','wide/water') for x in L(f) if cls(x) in('river','sea','dock','water') and 'Polygon' in x['geometry']['type']]
@@ -34,6 +34,7 @@ def level(nm,p,own):   # the height a building stands at, where the middle of th
     q=m(shape(own['geometry'])).buffer(0) if own else p; z=sorted(LAND.plain(*c) for g in polys(q) for c in g.buffer(.6).exterior.segmentize(6).coords if contains_xy(YARD,*c)); return z[len(z)//2] if z else LAND.plain(p.centroid.x,p.centroid.y)
 def border(a,b,l,r,z):
     lo=min(l[0],r[0]),min(l[1],r[1]); hi=max(l[0],r[0]),max(l[1],r[1]); mid=Point((a[0]+b[0])/2,(a[1]+b[1])/2)
+    if roadp.distance(mid)<.3: return   # (no wall across a street)
     if max(hi[0]-lo[0],hi[1]-lo[1])<.25 or water.distance(mid)<.5 or YARD.distance(mid)<1.2: return
     if l[0]+l[1]>r[0]+r[1]: a,b,lo,hi=b,a,lo[::-1],hi[::-1]   # (the wall looks to the left: that side is lower)
     if z.z if isinstance(z,Level) else 0: c=(150,140,118)

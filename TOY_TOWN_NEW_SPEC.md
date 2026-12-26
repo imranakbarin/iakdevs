@@ -290,8 +290,8 @@ At the default zoom the whole island is on screen, so anything small and bright 
 
 `?live=<place>` (or the "Live world" button) lets the town follow a real place. Opt-in: without it no other server is asked for anything and the simulation, its random stream and the saved town are unchanged.
 
-- **Westminster is different**: it opens the real city (section 4o), not the toy town.
-- **Places** (`places.mjs`): seven more London street cameras (Transport for London JamCams: a ~10 s clip renewed every few minutes, open data, CORS open) and six cities with clock, sun and weather only. A camera entry needs `clip`, `still`, `by`/`byUrl` (credit is mandatory, tested) and `ignore` boxes for burnt-in captions, logos and advertising screens. Only add cameras whose owner publishes them as open data and lets a web page read the pixels.
+- **Westminster and Tower Bridge are different**: they open the real city (section 4o), not the toy town.
+- **Places** (`places.mjs`): more London street cameras (Transport for London JamCams: a ~10 s clip renewed every few minutes, open data, CORS open) and six cities with clock, sun and weather only. A camera entry needs `clip`, `still`, `by`/`byUrl` (credit is mandatory, tested) and `ignore` boxes for burnt-in captions, logos and advertising screens. Only add cameras whose owner publishes them as open data and lets a web page read the pixels.
 - **Clock and sun** (`sun.mjs`): the town runs on the place's local time at real speed. `lightHour` bends the real day (sunrise and sunset from latitude, longitude and date) onto the one day `sky.mjs` knows. The lamplighter follows the light, not the clock. News, emergencies and day speed are off.
 - **Weather**: Open-Meteo, every 15 minutes. White ground only if snow is falling or lying. If it cannot be had the card says "weather unknown".
 - **The eye** (`eye.mjs`, pure, runs in a worker): background subtraction on local detail (so pools of headlight do not count), tracking, then size, shape and main colour. It says "about this many of roughly this kind" and nothing else: no faces, plates or identities, no model, nothing uploaded or kept. Standing traffic is not counted. In the dark the colour is reported as unknown and the paint is a guess, and the vehicle's card says so.
@@ -302,15 +302,18 @@ At the default zoom the whole island is on screen, so anything small and bright 
 
 ## 4o. The real city (December 2026)
 
-`real-city.html` + `assets/real-city/`: Westminster in 3D, as it is now. The owner's wish: "I'm not looking for the video in a screen, I want the city to become one like reality view."
+`real-city.html` + `assets/real-city/`: Westminster, and Tower Bridge (`?place=tower`), in 3D, as they are now. The owner's wish: "I'm not looking for the video in a screen, I want the city to become one like reality view."
 
+- **Places** (`cities.mjs`): the camera, the viewpoints, the light and the words of each. The page is written for Westminster; `main.mjs` puts another place's words in, and links to the other one. `places.mjs` of the toy town lists them with `real` and `see`.
+- **Tower Bridge** (`tower/`, about 2.4 MB): the bridge is built by hand on its measured line (towers, chains, walkways, bascules, gates), as are the Shard and the Gherkin; the Tower of London stands on its mapped walls behind its moat, with HMS Belfast, the docks, City Hall and the City's towers. The bascules do not open.
+- **Ground** (`ground.mjs`, `meta.land`): Westminster lies flat. At Tower Bridge the ground comes from the Environment Agency's LIDAR survey (Open Government Licence, credited in "About"), 10 m near and 40 m far, with a zone of its own for the bridge with its ramps and one for the moat. Bake and page build the same triangles, so whatever stands on the ground asks `ground.h(x, z)`.
 - **Data** (`westminster/`, about 1.5 MB): baked by `scripts/real-city/` from Overture Maps (OpenStreetMap contributors, ODbL; Microsoft). Buildings with drawn (not photographed) facades, the palace and Elizabeth Tower modelled by hand on their real footprints, roads with markings, signals, crossings, lamps, trees, bridge, river. Some heights are estimates. The credit line must stay visible.
 - **Light and weather** (`solar.mjs`, `sky.mjs`): the sun's true position, Open-Meteo's weather (rain, fog, snow, cloud), lit windows and lamps after dark.
 - **The street camera** (`camera.mjs`, pure, runs in a worker): the camera's position, direction and lens were solved from landmarks in its picture (`eye` in `cities.mjs`). Boxes of real vehicle sizes are stood on every metre of the real road and matched with what changed in the clip; the result is a kind, a colour and a path in metres. By day the colour is measured; at night it goes by the lamps and the colour is a guess. The clip is never shown or kept; nothing is uploaded.
-- **How exact**: about 1 to 2 m within 70 m of the camera, up to 12 m short at 90 m and beyond. Known misses: a second car in a standing queue, dark parked coaches far away, fragments in very dense traffic.
+- **How exact** (Westminster): about 1 to 2 m within 70 m of the camera, up to 12 m short at 90 m and beyond. Known misses: a second car in a standing queue, dark parked coaches far away, fragments in very dense traffic. At Tower Bridge a post stands before the lane coming in: one that vanishes behind it and comes out on the same line is one vehicle (`join`).
 - **Traffic and people** (`traffic.mjs`, `walkers.mjs`, pure): filmed vehicles are held to their path (`replay`) and then join the simulated ones, which keep lanes, lights and crossings. Everybody on foot is simulated. The number of vehicles follows what the camera sees.
 - **Honesty rules**: as in 4n (the clip's age is shown, 45 minutes is too old, an unknown weather is called unknown), and "About this view" lists what is made up.
-- **Budget**: desktop 130 calls and 1.6M triangles at most, phone (`quality=low`, chosen by itself) 80 calls and 600k.
+- **Budget**: desktop 130 calls and 1.6M triangles at most, phone (`quality=low`, chosen by itself) 80 calls and 600k; Tower Bridge 80 calls, 1.65M and 700k.
 - **Test overrides**: `?at=<ISO time>`, `?wx=<weather JSON>`, `?clip=<url>|off`, `?view=`, `?quality=`. After any edit: `node scripts/stamp-real-city.cjs`. Tests: `tests/real-city.test.cjs`, `tests/real-city-visual.cjs`; their clip is drawn by `tests/real-street.cjs`, never real footage.
 
 ## 5. Art rules

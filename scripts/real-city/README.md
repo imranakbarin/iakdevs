@@ -1,12 +1,15 @@
 # Baking a real city
 
-Real map data to `assets/real-city/westminster/` for `real-city.html`.
+Real map data to `assets/real-city/<place>/` for `real-city.html`. `bake.py` has what any city needs, `places/<place>.py` what belongs to one (its box, its landmarks, its heights), `ground.py` the lie of the land.
 
-1. `pip install pyarrow shapely numpy mapbox_earcut pillow`
-2. In an empty folder, `python fetch-map.py <west,south,east,north> <theme/type>` for `buildings/building`, `buildings/building_part`, `transportation/segment`, `base/water`, `base/land`, `base/land_use`, `base/infrastructure` with `-0.1290,51.4975,-0.1130,51.5045`, and in its subfolder `wide/` for building, segment, water and land_use with `-0.1480,51.4880,-0.0980,51.5160` (Overture Maps, public bucket)
-3. `python facades.py` draws the facade sheets; `python bake.py` writes `out/`
-4. Copy `out/*` to `assets/real-city/westminster/`, then `node scripts/stamp-real-city.cjs` and `node tests/real-city.test.cjs`
+1. `pip install pyarrow shapely numpy scipy mapbox_earcut pillow`
+2. In an empty folder, `python fetch-map.py <west,south,east,north> <theme/type>` for `buildings/building`, `buildings/building_part`, `transportation/segment`, `base/water`, `base/land`, `base/land_use`, `base/infrastructure` with the place's `NEAR` box, and in its subfolder `wide/` for building, segment, water and land_use with its `WIDE` box (both stand at the top of `places/<place>.py`; Tower Bridge also takes wide building_part). Overture Maps, public bucket
+3. Where the ground is not flat (Tower Bridge): `python fetch-land.py <WIDE>` in the same folder
+4. `python facades.py . [place]` draws the facade sheets (a place can have its own on top); `python bake.py <place>` writes `out/`
+5. Copy `out/*` and the sheets to `assets/real-city/<place>/`, then `node scripts/stamp-real-city.cjs` and `node tests/real-city.test.cjs`
 
-The street camera's position and lens (`eye` in `assets/real-city/cities.mjs`) were solved from landmarks in its picture: the palace's towers and turrets, the kerbs of the crossing, the length and height of a bus. Metres; x east, y up, z south of 51.5009, -0.11762.
+After a change to `bake.py`, bake Westminster too: it should come out byte for byte the same.
 
-Map data: OpenStreetMap contributors (ODbL), Microsoft, through Overture Maps. Any page that shows it must say so.
+The street cameras' positions and lenses (`eye` in `assets/real-city/cities.mjs`) were solved from landmarks in their pictures: kerbs, stop lines, towers, the length and height of vehicles. Metres; x east, y up, z south of the place's `AT`.
+
+Map data: OpenStreetMap contributors (ODbL), Microsoft, through Overture Maps. Heights: Environment Agency LIDAR (Open Government Licence), through the public terrain tiles. Any page that shows them must say so.

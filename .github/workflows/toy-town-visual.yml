@@ -111,7 +111,7 @@ jobs:
       - name: Check the World Window (a real place's clock, weather and street camera, stood in for by a made-up clip)
         if: always()
         run: node tests/toy-town-live.cjs
-      - name: Check the real city (Westminster in 3D, its camera stood in for by a made-up clip)
+      - name: Check the real city (Westminster and Tower Bridge in 3D, their cameras stood in for by a made-up clip)
         if: always()
         run: node tests/real-city-visual.cjs
       - name: Keep living-town screenshots

@@ -22,8 +22,8 @@ export const CITIES = {
     // the camera at the north end of the approach looks along East Smithfield; worked out from the Mint's gatehouse and wall, the crossing island, the stop line and the width of the cars
     eye: {p: [2.93, 7.86, -9.07], t: [85.15, -23.36, 38.52], fov: 45.1, aspect: 1.298, rise: [45, 170, .021], roll: .0456},
     views: [
-      {id: 'river', name: 'From the river', p: [-318, -3, 452], t: [-117, 20, 392], fov: 50, tall: {p: [-330, -3, 470], t: [-117, 22, 392], fov: 64}},
-      {id: 'bridge', name: 'On the bridge', p: [-61, 2.6, 236], t: [-101, 17, 349], fov: 56},
+      {id: 'river', name: 'From the river', p: [-318, -3, 452], t: [-117, 20, 392], fov: 50, tall: {p: [-318, -3, 452], t: [-135, 22, 396], fov: 66}},
+      {id: 'bridge', name: 'On the bridge', p: [-61, 2.6, 236], t: [-101, 17, 349], fov: 56, tall: {p: [-41, 3.4, 193], t: [-98, 24, 341], fov: 66}},
       {id: 'tower', name: 'The Tower', p: [-262, 13, 262], t: [-172, 3, 110], fov: 46, tall: {p: [-262, 13, 262], t: [-172, 5, 110], fov: 62}},
       {id: 'above', name: 'From above', p: [150, 190, 560], t: [-150, 0, 250]},
       {id: 'camera', name: 'Street camera', p: [2.93, 7.86, -9.07], t: [85.15, -23.36, 38.52], exact: {p: [2.93, 7.86, -9.07], t: [85.15, -23.36, 38.52], roll: .0456, fov: 45.1}, fov: 45.1}
