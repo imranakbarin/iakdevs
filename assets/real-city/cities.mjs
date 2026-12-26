@@ -16,7 +16,10 @@ export const CITIES = {
   },
   tower: {
     id: 'tower', name: 'Tower Bridge', title: 'Tower Bridge, now', view: 'Tower Bridge in 3D: the bridge, the Tower of London, the river and the City behind them, in the light and weather of this moment',
-    stands: 'A public traffic camera stands at the north end of the approach to the bridge and looks along East Smithfield.', lie: 'Heights of the ground: contains public sector information from the Environment Agency (\u00a9 Environment Agency copyright and/or database right 2015), Open Government Licence. ', ignore: [[0, 0, .5, .07], [.74, 0, 1, .135], [.03, .07, .18, .18], [.18, .94, .82, 1], [.71, 0, .775, 1]],
+    lifts: 'The bridge opens here when you ask for it and at a quarter past and a quarter to each hour, for a made-up ship; that is not its real timetable.',
+    stands: 'A public traffic camera stands at the north end of the approach to the bridge and looks along East Smithfield.', lie: 'Heights of the ground: contains public sector information from the Environment Agency (\u00a9 Environment Agency copyright and/or database right 2015), Open Government Licence. ', 
+    // the bridge opens: the middle of its first and second tower, where the leaves hinge, where the road is stopped (all in metres along the bridge from the first tower), its half width, where the ship waits in the river, and half her length
+    lift: {a: [-100.85, 349.25], b: [-132.8, 425.4], hinge: 11.5, bar: -13, wide: 9.2, wait: 300, half: 30}, ignore: [[0, 0, .5, .07], [.74, 0, 1, .135], [.03, .07, .18, .18], [.18, .94, .82, 1], [.71, 0, .775, 1]],
     lat: 51.5090, lon: -.07368, tz: 'Europe/London', data: 'assets/real-city/tower/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.03500.mp4',
     light: {sun: 1, clear: 1.9, low: 2.3, grey: [1.95, .2], night: 6},
     // the camera at the north end of the approach looks along East Smithfield; worked out from the Mint's gatehouse and wall, the crossing island, the stop line and the width of the cars

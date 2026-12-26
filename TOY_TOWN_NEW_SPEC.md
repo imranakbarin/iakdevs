@@ -316,6 +316,9 @@ At the default zoom the whole island is on screen, so anything small and bright 
 - **Honesty rules**: as in 4n (the clip's age is shown, 45 minutes is too old, an unknown weather is called unknown), and "About this view" lists what is made up.
 - **Budget**: desktop 130 calls and 1.6M triangles at most, phone (`quality=low`, chosen by itself) 80 calls and 600k; Tower Bridge 80 calls, 1.65M and 700k.
 - **Test overrides**: `?at=<ISO time>`, `?wx=<weather JSON>`, `?clip=<url>|off`, `?view=`, `?quality=`. After any edit: `node scripts/stamp-real-city.cjs`. Tests: `tests/real-city.test.cjs`, `tests/real-city-visual.cjs`; their clip is drawn by `tests/real-street.cjs`, never real footage.
+- **On foot** (`walk.mjs`, `stroll.mjs`): the walking map is made from the drawn shapes on the first walk (half-metre cells: ground with nothing solid between knee and shoulder). `bar` shuts the leaves of the bridge. `traffic.guest` is what vehicles brake for. The view buttons and Esc end a walk.
+- **The bridge** (`lift.mjs` decides, `leaves.mjs` draws): `rest`, `stop`, `open`, `pass`, `close`, `free`. The leaves never move while anybody is on them, the visitor included, and the ship never passes before they are fully up. The numbers for a place are in `cities.mjs` (`lift`). The page must keep saying that the times are made up.
+- **Sound** (`sound.mjs`): all made with Web Audio, no files; off until asked for. The tune before the hour starts 25 s early so that the first stroke is on the hour.
 
 ## 5. Art rules
 
