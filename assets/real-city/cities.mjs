@@ -15,6 +15,8 @@ export const CITIES = {
       {id: '490003059E', name: 'Abingdon Street', x: -554, z: 368}
     ],
     // the river gauge, where its zero lies here (y = zero + k * level; this city is drawn flat, so the river moves a little less than it does), the lowest and highest it is drawn, the green line it leaves, and how far down the quays have to go
+    // the turn of the year: where one sees it from, and where it goes up (x, z, height): the wheel and two barges on the river before it
+    eve: {view: {p: [-255, 7, 190], t: [-330, 60, -120], fov: 70, tall: {p: [-262, 7, 250], t: [-262, 88, -170], fov: 74}}, from: [[-160, -262, 175], [-225, -205, 150], [-232, -330, 165]]},
     tide: {gauge: '0006', name: 'Westminster', zero: -6.1, k: .88, low: -8.5, top: -2.2, green: -3.4, under: [-6.9, -8.9]},
     lat: 51.5009, lon: -.11762, tz: 'Europe/London', data: 'assets/real-city/westminster/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04502.mp4',
     light: {sun: 1, clear: 1.9, low: 2.3, grey: [1.95, .2], night: 6},
@@ -50,6 +52,7 @@ export const CITIES = {
     // the bridge opens: the middle of its first and second tower, where the leaves hinge, where the road is stopped (all in metres along the bridge from the first tower), its half width, where the ship waits in the river, and half her length
     lift: {a: [-100.85, 349.25], b: [-132.8, 425.4], hinge: 11.5, bar: -13, wide: 9.2, wait: 300, half: 30}, ignore: [[0, 0, .5, .07], [.74, 0, 1, .135], [.03, .07, .18, .18], [.18, .94, .82, 1], [.71, 0, .775, 1]],
     // (land: streets behind the walls lie lower than a high tide; far off the river is not drawn higher than that)
+    eve: {view: {p: [-262, 13, 262], t: [-60, 40, 420], fov: 58, tall: {p: [-262, 13, 262], t: [-85, 62, 400], fov: 74}}, from: [[40, 470, 175], [95, 545, 195], [10, 560, 170]]},
     tide: {gauge: '0007', name: 'Tower Pier', zero: -11.2, k: 1, low: -14.3, top: -6.9, land: -8.25, green: -8.65, under: [-10.85, -14.8]}, floats: {a: [-617.5, 243.7], b: [-440.1, 297.1], half: 12.3},
     lat: 51.5090, lon: -.07368, tz: 'Europe/London', data: 'assets/real-city/tower/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.03500.mp4',
     light: {sun: 1, clear: 1.9, low: 2.3, grey: [1.95, .2], night: 6},
