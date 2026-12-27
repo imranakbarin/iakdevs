@@ -1631,3 +1631,10 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Done**: `boats.mjs`, `fleet.mjs`, `docks.mjs`, `tfl.mjs`, `scripts/real-city/docks.cjs`; spec section 4o. Boats of the lines RB1 and RB6 at Westminster and Tower Bridge, floating piers, a "The pier" view, boarding a boat at the gangway; 21 docks with their bikes across the four places. Tower Pier was a stone house in the river; it is cut out.
 - **Checked**: `real-city.test.cjs`, all jobs of `real-city-visual.cjs` (new: `river`), TfL's real answers for the docks (all found). Within the drawing limits as they were.
 - **Not checked**: a real boat at these piers (none was near at 07:00 UTC; the made-up ones are in the form of TfL's own answers); a real phone or graphics card.
+
+### 2026-12-27 · Claude · DONE, not merged (the real city: the West End cameras by daylight; live river boats seen)
+- **Base**: master at f3f766f. The daylight check that was left open when Piccadilly Circus and Trafalgar Square were built.
+- **Found**: at Piccadilly six vehicles on an empty road whenever the wall of screens changed its picture, and "standing buses" on roads behind that wall; at Trafalgar Square a bus taken for a red car and the bus behind it lost.
+- **Changed**: `camera.mjs` (light shared by a whole piece of the picture is taken off, `eye.flicker`; `eye.wall`; a track is judged by how much each look explains; weak ends of a bus's way cut off), `cities.mjs`, a check in `real-city.test.cjs`, spec 4o.
+- **Checked**: 28 real clips of the two cameras, and 26 of Westminster and Tower Bridge, old against new; the map's kerbs lie on the real ones in both daylight pictures; unit test and all 14 browser jobs. Live boats followed for 14 minutes: five arrivals at the Westminster, Embankment, Millbank and Tower piers within 4 s of TfL's time.
+- **Still so**: the finder is not exact: now and then one bus is seen as two, or a leftover of a bus as a van. No real footage is in the repository.
