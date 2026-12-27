@@ -1,6 +1,10 @@
 // Real city: the places that have been built. x east, y up, z south, in metres from the street camera.
+// the hire-bike docks round both squares (scripts/real-city/docks.cjs)
+const WEST_END = [[64, 'William IV Street', 699.1, 19.3, -1.571, 22], [83, 'Panton Street', 232.3, -13.2, -1.047, 21], [129, 'Golden Square', -152.6, -251.3, 0.524, 18], [160, 'Waterloo Place', 212.5, 329.7, 0.524, 20], [226, 'Charles II Street', 189.8, 125.8, -1.047, 22], [228, 'St. James\u2019s Square', 9.5, 236.2, 0.524, 22], [233, 'Pall Mall East', 287.9, 203.4, -1.178, 22], [341, 'Craven Street', 615.0, 158.3, -0.785, 22]];
 export const CITIES = {
   westminster: {
+    // the hire-bike docks (scripts/real-city/docks.cjs)
+    bikes: [[361, 'Waterloo Station 2', 290.9, -334.6, 1.309, 22], [374, 'Waterloo Station 1', 260.6, -346.6, 1.047, 22], [583, 'Abingdon Green', -580.4, 363.5, -1.571, 20], [641, 'Archbishop\u2019s Park', 15.8, 299.1, -0.524, 22], [672, 'Chicheley Street', 60.5, -199.8, 1.178, 22], [815, 'Lambeth Palace Road', 67.2, 92.7, -0.131, 22], [818, 'Westminster Pier', -431.3, -70.7, 0, 22], [870, 'Lower Marsh', 257.4, 84.6, -0.785, 17]],
     id: 'westminster', name: 'Westminster', title: 'Westminster, now', ignore: [[0, 0, .5, .055], [.74, 0, 1, .135], [.18, .94, .82, 1], [.9, .5, 1, .76]],
     stops: [
       {id: '490005646D', name: 'County Hall', x: -121, z: 20},
@@ -17,7 +21,12 @@ export const CITIES = {
     // the river gauge, where its zero lies here (y = zero + k * level; this city is drawn flat, so the river moves a little less than it does), the lowest and highest it is drawn, the green line it leaves, and how far down the quays have to go
     // the turn of the year: where one sees it from, and where it goes up (x, z, height): the wheel and two barges on the river before it
     eve: {view: {p: [-255, 7, 190], t: [-330, 60, -120], fov: 70, tall: {p: [-262, 7, 250], t: [-262, 88, -170], fov: 74}}, from: [[-160, -262, 175], [-225, -205, 150], [-232, -330, 165]]},
-    tide: {gauge: '0006', name: 'Westminster', zero: -6.1, k: .88, low: -8.5, top: -2.2, green: -3.4, under: [-6.9, -8.9]},
+    tide: {gauge: '0006', name: 'Westminster', zero: -6.1, k: .88, low: -8.5, top: -2.65, green: -3.4, under: [-6.9, -8.9]},
+    // the river boats' piers (TfL's own numbers) and their ways between them, upstream and downstream: each keeps to the right, goes through an arch, and lies alongside; roof: how high it may be there
+    boats: {piers: [{id: '930GEMB', name: 'Embankment Pier'}, {id: '930GWMR', name: 'Westminster Pier', here: 1}, {id: '930GMBK', name: 'Millbank Pier'}], roof: -.95, bridge: {a: [-412.9, 8], b: [-164.8, 19]},
+      pier: {a: [-389.5, -176], b: [-398.5, -76], half: 3.6, brows: [[[-412, -66], [-399, -88]]]},
+      up: [[240, -880], [60, -850], [-120, -790], [-215, -735], [-255, -701, '930GEMB', 1], [-272, -640], [-292, -480], [-318, -330], [-348, -210], [-377, -138, '930GWMR'], [-385, -106, '930GWMR', 1], [-386, -76, '930GWMR'], [-359, -20], [-357.5, 6], [-359, 34], [-378, 180], [-400, 378], [-425, 600], [-470, 800], [-512, 905, '930GMBK', 1], [-520, 1000], [-545, 1180]],
+      down: [[-515, 1180], [-500, 1030], [-498, 965, '930GMBK', 1], [-476, 880], [-405, 600], [-352, 378], [-325, 180], [-319, 34], [-320, 6], [-322, -20], [-356, -84, '930GWMR'], [-377.5, -124, '930GWMR'], [-382, -156, '930GWMR', 1], [-377, -190, '930GWMR'], [-300, -330], [-250, -480], [-232, -640], [-238, -690, '930GEMB', 1], [-205, -738], [-120, -778], [70, -820], [240, -845]]},
     lat: 51.5009, lon: -.11762, tz: 'Europe/London', data: 'assets/real-city/westminster/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04502.mp4',
     light: {sun: 1, clear: 1.9, low: 2.3, grey: [1.95, .2], night: 6},
     // where that camera stands and how it looks, worked out from landmarks in its picture (the towers and turrets of the palace, the crossing, the length and height of a bus); rise: between these two x the road falls a little, seen from it; w and h are the clip's own size
@@ -25,12 +34,14 @@ export const CITIES = {
     views: [
       {id: 'river', name: 'From the river', p: [-170, 7, 128], t: [-420, 36, 74], tall: {p: [-185, 7, 126], t: [-470, 48, 40]}},
       {id: 'bridge', name: 'On the bridge', p: [-150, 4.4, 18], t: [-300, 9, 34]},
+      {id: 'pier', name: 'The pier', p: [-338, 3.6, -190], t: [-398, 6, -70], fov: 52, tall: {p: [-335, 4, -205], t: [-398, 14, -60], fov: 66}},
       {id: 'above', name: 'From above', p: [40, 190, 330], t: [-330, 0, 40]},
       {id: 'square', name: 'Parliament Square', p: [-592, 6.5, 44], t: [-495, 42, 34], fov: 56, tall: {p: [-592, 6.5, 44], t: [-486, 46, 25], fov: 64}},
       {id: 'camera', name: 'Street camera', p: [-11.03, 9.13, 7.05], t: [-108.86, -0.36, 25.47], exact: {p: [-11.03, 9.13, 7.05], t: [-108.86, -0.36, 25.47], roll: .0283, fov: 37.44}, fov: 37.44}
     ]
   },
   tower: {
+    bikes: [[130, 'Tower Gardens', -125.6, -59.5, -1.178, 22], [199, 'Great Tower Street', -645.0, -164.9, 1.178, 22], [278, 'Tooley Street', -411.2, 611.1, 1.178, 22], [298, 'Curlew Street', -35.6, 753.9, -0.654, 21], [452, 'St. Katharine\u2019s Way', 221.8, 361.6, 0.916, 22]],
     id: 'tower', name: 'Tower Bridge', title: 'Tower Bridge, now', view: 'Tower Bridge in 3D: the bridge, the Tower of London, the river and the City behind them, in the light and weather of this moment',
     // the bus stops asked about (TfL's own numbers and places)
     stops: [
@@ -54,6 +65,10 @@ export const CITIES = {
     // (land: streets behind the walls lie lower than a high tide; far off the river is not drawn higher than that)
     eve: {view: {p: [-262, 13, 262], t: [-60, 40, 420], fov: 58, tall: {p: [-262, 13, 262], t: [-85, 62, 400], fov: 74}}, from: [[40, 470, 175], [95, 545, 195], [10, 560, 170]]},
     tide: {gauge: '0007', name: 'Tower Pier', zero: -11.2, k: 1, low: -14.3, top: -6.9, land: -8.25, green: -8.65, under: [-10.85, -14.8]}, floats: {a: [-617.5, 243.7], b: [-440.1, 297.1], half: 12.3},
+    boats: {piers: [{id: '930GTMP', name: 'Tower Pier', here: 1}, {id: '930GLBR', name: 'London Bridge City Pier'}],
+      pier: {a: [-449, 148], b: [-309, 206], half: 4.2, brows: [[[-365, 136], [-392, 169]], [[-343, 156], [-352, 185]]]}, gone: [{a: [-452, 147], b: [-308, 207], half: 11}, {a: [-379, 136], b: [-361, 181], half: 13}],
+      up: [[1200, 830], [820, 690], [430, 634], [330, 545], [215, 440], [90, 425], [-55, 396], [-110.6, 372.5], [-166, 349], [-270, 262], [-318, 231, '930GTMP'], [-351, 211, '930GTMP'], [-376, 192, '930GTMP'], [-392, 182.5, '930GTMP', 1], [-422, 171, '930GTMP'], [-560, 170], [-700, 205], [-766, 226, '930GLBR', 1], [-860, 215], [-1100, 120]],
+      down: [[-1100, 160], [-860, 232], [-766, 238, '930GLBR', 1], [-690, 214], [-600, 194], [-480, 188], [-404, 197, '930GTMP'], [-368, 197, '930GTMP'], [-344, 202.5, '930GTMP', 1], [-316, 216, '930GTMP'], [-250, 292], [-178, 379], [-123, 402], [-68, 425], [40, 500], [150, 580], [290, 650], [430, 684], [820, 740], [1200, 860]]},
     lat: 51.5090, lon: -.07368, tz: 'Europe/London', data: 'assets/real-city/tower/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.03500.mp4',
     light: {sun: 1, clear: 1.9, low: 2.3, grey: [1.95, .2], night: 6},
     // the camera at the north end of the approach looks along East Smithfield; worked out from the Mint's gatehouse and wall, the crossing island, the stop line and the width of the cars
@@ -62,12 +77,14 @@ export const CITIES = {
       {id: 'river', name: 'From the river', p: [-318, -3, 452], t: [-117, 20, 392], fov: 50, tall: {p: [-318, -3, 452], t: [-135, 22, 396], fov: 66}},
       {id: 'bridge', name: 'On the bridge', p: [-61, 2.6, 236], t: [-101, 17, 349], fov: 56, tall: {p: [-41, 3.4, 193], t: [-98, 24, 341], fov: 66}},
       {id: 'tower', name: 'The Tower', p: [-262, 13, 262], t: [-172, 3, 110], fov: 46, tall: {p: [-262, 13, 262], t: [-172, 5, 110], fov: 62}},
+      {id: 'pier', name: 'The pier', p: [-292, 1, 232], t: [-392, 2, 165], fov: 54, tall: {p: [-280, 2, 240], t: [-392, 8, 165], fov: 68}},
       {id: 'above', name: 'From above', p: [150, 190, 560], t: [-150, 0, 250]},
       {id: 'camera', name: 'Street camera', p: [2.93, 7.86, -9.07], t: [85.15, -23.36, 38.52], exact: {p: [2.93, 7.86, -9.07], t: [85.15, -23.36, 38.52], roll: .0456, fov: 45.1}, fov: 45.1}
     ]
   },
   // Piccadilly Circus and Trafalgar Square are one piece of city (five minutes' walk apart): two doors into the same data, each with its own street camera
   piccadilly: {
+    bikes: WEST_END,
     id: 'piccadilly', name: 'Piccadilly Circus', title: 'Piccadilly Circus, now', view: 'Piccadilly Circus in 3D: the curved wall of screens, the winged figure on its fountain, Regent Street and Shaftesbury Avenue, in the light and weather of this moment',
     stops: [
       {id: '490000179B', name: 'Piccadilly Circus', x: -98, z: 33},
@@ -93,6 +110,7 @@ export const CITIES = {
     ]
   },
   trafalgar: {
+    bikes: WEST_END,
     id: 'trafalgar', name: 'Trafalgar Square', title: 'Trafalgar Square, now', view: 'Trafalgar Square in 3D: Nelson\u2019s Column and its lions, the fountains, the National Gallery and St Martin-in-the-Fields, in the light and weather of this moment',
     stops: [
       {id: '490000135A', name: 'Leicester Square', x: 437, z: -110},
@@ -108,7 +126,7 @@ export const CITIES = {
       {id: '490014585N', name: 'Whitehall', x: 540, z: 366}
     ],
     stands: 'A public traffic camera stands at the south side of the square and looks past the statue of Charles I down Whitehall.', lie: 'Heights of the ground: contains public sector information from the Environment Agency (\u00a9 Environment Agency copyright and/or database right 2015), Open Government Licence. ', crowd: 1.4, ignore: [[0, 0, .36, .07], [.74, 0, 1, .135], [.32, .94, .68, 1]],
-    eve: {view: {p: [452, 26, 96], t: [760, 60, 440], fov: 60, tall: {p: [452, 26, 96], t: [760, 100, 440], fov: 74}}, from: [[1010, 640, 175], [1060, 720, 195], [985, 770, 165]]}, lat: 51.5080, lon: -.1277, tz: 'Europe/London', data: 'assets/real-city/westend/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06502.mp4',
+    eve: {view: {p: [452, 26, 96], t: [760, 60, 440], fov: 60, tall: {p: [452, 26, 96], t: [760, 100, 440], fov: 74}}, from: [[1010, 640, 175], [1060, 720, 195], [985, 770, 165]]}, zero: [51.5096, -.13484], lat: 51.5080, lon: -.1277, tz: 'Europe/London', data: 'assets/real-city/westend/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06502.mp4',
     light: {sun: 1, clear: 1.9, low: 2.3, grey: [1.95, .2], night: 6},
     eye: {p: [502.53, 3.44, 235.89], t: [509.5, -13.39, 293.06], fov: 37.69, aspect: 1.222, road: [.094, -.0161, -.0175], roll: .0069},
     views: [
