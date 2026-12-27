@@ -1622,3 +1622,4 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Not checked**: the two cameras by daylight (only night clips could be had, 05:31 to 05:46 on 27 December; buses and a car go by in them and are not found, and the page says that it is too dark to tell); a real phone, a real graphics card, Safari; the sound by ear.
 - **Simplified**: a small traffic island before the screens is not on the map and is missing. The heights of some buildings are estimates. The sculptures are plain shapes.
 - **Next**: look at both cameras by day; river boats once their feed has been seen by day.
+- **Found by CI**: the classic town's close-up check read the zoom before a slow machine had drawn a frame ("Closeup camera did not reach its target"). It now waits up to 20 s for the zoom, then checks the same thing. The classic town itself is unchanged.
