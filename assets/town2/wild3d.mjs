@@ -228,7 +228,7 @@ export function buildGardens(season, material) {
       const wall = new THREE.BoxGeometry(q.w, q.h, q.d).translate(q.x, q.y + q.h / 2, q.z), sh = new THREE.Shape(); sh.moveTo(-q.d / 2, 0); sh.lineTo(q.d / 2, 0); sh.lineTo(0, q.hh); sh.closePath();
       const roof = new THREE.ExtrudeGeometry(sh, {depth: q.w, bevelEnabled: false}); roof.translate(0, 0, -q.w / 2); roof.rotateY(Math.PI / 2); roof.translate(q.x, q.y + q.h, q.z); geos.push(wall.toNonIndexed(), roof.toNonIndexed());
     }
-    const gm = new THREE.Mesh(mergeGeometries(geos, false), new THREE.MeshLambertMaterial({color: '#cfeef6', transparent: true, opacity: .34, depthWrite: false, side: THREE.DoubleSide})); gm.renderOrder = 2; g.add(gm);
+    const gm = new THREE.Mesh(mergeGeometries(geos, false), new THREE.MeshLambertMaterial({color: '#cfeef6', transparent: true, opacity: .34, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true})); gm.renderOrder = 2; g.add(gm);
   }
   return g;
 }
