@@ -15,3 +15,12 @@ After a change to `bake.py`, bake Westminster and Tower Bridge too: they should 
 The street cameras' positions and lenses (`eye` in `assets/real-city/cities.mjs`) were solved from landmarks in their pictures: kerbs, stop lines, towers, the length and height of vehicles. Metres; x east, y up, z south of the place's `AT`.
 
 Map data: OpenStreetMap contributors (ODbL), Microsoft, through Overture Maps. Heights: Environment Agency LIDAR (Open Government Licence), through the public terrain tiles. Any page that shows them must say so.
+
+## Hire-bike docks
+
+```bash
+curl -sS https://api.tfl.gov.uk/BikePoint -o /tmp/bikepoints.json
+THREE_LOCAL=<three 0.187.0 package> node scripts/real-city/docks.cjs /tmp/bikepoints.json westminster,tower,piccadilly
+```
+
+Prints the `bikes` rows for `assets/real-city/cities.mjs`: for each dock in the area, the nearest strip of pavement that is free of road, walls, posts and the line people walk. Run it again after a new bake or when TfL adds a dock.

@@ -1,0 +1,5 @@
+// Real city: asks TfL for one list, again and again, and says when it cannot be had. Soon again after a failure, then less and less often; not at all while nobody is looking.
+export function askTfl(path, {on, take, tell = () => {}, every = 60, what = 'answer'}) {
+  let bad = 0; const state = {ok: false, down: false}; async function one() { if (!on()) return 2; try { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000), r = await fetch('https://api.tfl.gov.uk/' + path, {signal: c.signal, credentials: 'omit', referrerPolicy: 'no-referrer'}); if (!r.ok) throw new Error('HTTP ' + r.status); const d = await r.json(); clearTimeout(t); const l = Array.isArray(d) ? d : d && d.places; if (!Array.isArray(l)) throw new Error('no list'); take(l); bad = 0; state.ok = true; state.down = false; } catch (e) { if (++bad >= 3) { state.ok = false; state.down = true; } if (bad === 3) console.info('Real city: no ' + what + ' (' + e.message + ')'); } tell(state); return bad ? Math.min(every * 4, 6 * 2 ** (bad - 1)) : every; }
+  (async function go() { const wait = await one(); setTimeout(go, wait * 1000); })(); return state;
+}

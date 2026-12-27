@@ -55,7 +55,7 @@ function buildShip(mat, lite) {
   const one = new Many(merge(P), mat, 1); one.put(0, 0, 0); one.end(); const group = new THREE.Group(); group.add(one.mesh); return {group};
 }
 // foam at the bow and the broken water behind her
-function buildWake(air) {
+export function buildWake(air) {
   const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {...air.u, uV: {value: 0}}, vertexShader: 'varying vec3 vW;varying vec2 vP;void main(){vP=position.xz;vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}', fragmentShader: `#include <common>
 ${air.HEAD}
 uniform float uV;varying vec2 vP;void main(){float back=25.-vP.x,w=abs(vP.y),n=fbm(vW.xz*.55+uTime*.12)*.6+fbm(vW.xz*2.3-uTime*.3)*.4;float arm=back*.30+1.2,a=exp(-pow((w-arm)/(.5+back*.03),2.))*exp(-back*.022);float hull=4.6*pow(clamp(1.-pow(abs(vP.x)/25.,3.),0.,1.),.6);a+=exp(-pow(max(0.,w-hull)/.7,2.))*step(-25.,vP.x)*step(hull-.4,w)*.8*step(.5,back);a+=step(vP.x,-22.)*exp(-pow(w/(3.4+max(0.,back-47.)*.05),2.))*exp(-max(0.,back-47.)*.016)*.9;a*=smoothstep(.38,.62,n)*uV;if(a<.01)discard;
