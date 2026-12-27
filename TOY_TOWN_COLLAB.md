@@ -1624,7 +1624,7 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Next**: look at both cameras by day; river boats once their feed has been seen by day.
 - **Found by CI**: the classic town's close-up check read the zoom before a slow machine had drawn a frame ("Closeup camera did not reach its target"). It now waits up to 20 s for the zoom, then checks the same thing. The classic town itself is unchanged.
 
-### 2026-12-27 · Claude · DONE, not merged (the real city: river boats and hire bikes, as they are now)
+### 2026-12-27 · Claude · DONE, merged as PR #274 (f3f766f) (the real city: river boats and hire bikes, as they are now)
 - **Base**: master at 4d699ef. **Request (owner)**: "Go and what other things to develop and do it".
 - **Plan**: (1) TfL's river buses on the Thames at Westminster and Tower Bridge, from the arrival times at the piers there, in the way the real buses are done: positions between piers are worked out, and the page says so. (2) TfL's cycle-hire docks at their real places, each with as many bikes (and e-bikes) as it has now. Neither is shown away from the present moment, and what cannot be had is said, not made up.
 - **Touches**: new `assets/real-city/{boats,docks}.mjs`, hooks in `main.mjs`, `cities.mjs`, `real-city.html`, tests, spec 4o.
