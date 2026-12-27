@@ -1605,3 +1605,6 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Tests**: `real-city.test.cjs` (the clock on the days it is changed, back to now, the display, the tide of another hour), `real-city-visual.cjs` job `moment` (keyboard, snow, New Year, back to now, phone layout).
 - **Not verified**: how smoothly the light follows the slider, and the fireworks, on a real phone or graphics card; how the bangs sound (made, not heard).
 - **Next**: more places (Piccadilly Circus or Trafalgar Square); river boats once their feed has been seen by day.
+
+### START (Toy Town: the TV budget on Sundays)
+- CI of #272 failed on Sunday 27 December: `toy-town-new-visual.cjs` measures the TV version on the real weekday, and on Sundays and Wednesdays it took 61 draw calls (budget 60; 58 on the other days). The same files are on `master`. Plan: draw the glass box in `wild3d.mjs` once instead of twice, and measure the TV on a Sunday always. Budget unchanged.
