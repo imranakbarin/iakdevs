@@ -100,7 +100,7 @@ export const CITIES = {
     lifts: 'The wall of screens is where the real one is; what it shows is made up here, but for the time, the weather and the buses.', stands: 'A public traffic camera stands at the west side of the Circus and looks across it at the screens.', lie: 'Heights of the ground: contains public sector information from the Environment Agency (\u00a9 Environment Agency copyright and/or database right 2015), Open Government Licence. ', crowd: 1.5, ignore: [[0, 0, .36, .07], [.74, 0, 1, .135], [.32, .94, .68, 1]],
     eve: {view: {p: [452, 26, 96], t: [760, 60, 440], fov: 60, tall: {p: [452, 26, 96], t: [760, 100, 440], fov: 74}}, from: [[1010, 640, 175], [1060, 720, 195], [985, 770, 165]]}, lat: 51.5096, lon: -.13484, tz: 'Europe/London', data: 'assets/real-city/westend/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.07450.mp4',
     light: {sun: 1, clear: 1.9, low: 2.3, grey: [1.95, .2], night: 6},
-    eye: {p: [.37, 7.89, 1.84], t: [8.22, -2.55, -56.72], fov: 32.45, aspect: 1.222, road: [.198, -.006, -.0225], roll: -.0039},
+    eye: {p: [.37, 7.89, 1.84], t: [8.22, -2.55, -56.72], fov: 32.45, aspect: 1.222, road: [.198, -.006, -.0225], roll: -.0039, flicker: true, wall: [[-24, -84], [-6.7, -80.2], [13, -71.8], [26, -72.5], [32.1, -83.3]]},
     views: [
       {id: 'circus', name: 'The Circus', p: [1, 4.6, -3], t: [19, 10.5, -62], fov: 58, tall: {p: [4, 4.6, 4], t: [15, 14, -62], fov: 72}},
       {id: 'eros', name: 'The fountain', p: [8, 3.4, -22], t: [27, 7.6, -40], fov: 60, tall: {p: [8, 3.4, -20], t: [25, 9, -40], fov: 70}},

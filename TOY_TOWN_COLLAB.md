@@ -1624,10 +1624,17 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Next**: look at both cameras by day; river boats once their feed has been seen by day.
 - **Found by CI**: the classic town's close-up check read the zoom before a slow machine had drawn a frame ("Closeup camera did not reach its target"). It now waits up to 20 s for the zoom, then checks the same thing. The classic town itself is unchanged.
 
-### 2026-12-27 · Claude · DONE, not merged (the real city: river boats and hire bikes, as they are now)
+### 2026-12-27 · Claude · DONE, merged as PR #274 (f3f766f) (the real city: river boats and hire bikes, as they are now)
 - **Base**: master at 4d699ef. **Request (owner)**: "Go and what other things to develop and do it".
 - **Plan**: (1) TfL's river buses on the Thames at Westminster and Tower Bridge, from the arrival times at the piers there, in the way the real buses are done: positions between piers are worked out, and the page says so. (2) TfL's cycle-hire docks at their real places, each with as many bikes (and e-bikes) as it has now. Neither is shown away from the present moment, and what cannot be had is said, not made up.
 - **Touches**: new `assets/real-city/{boats,docks}.mjs`, hooks in `main.mjs`, `cities.mjs`, `real-city.html`, tests, spec 4o.
 - **Done**: `boats.mjs`, `fleet.mjs`, `docks.mjs`, `tfl.mjs`, `scripts/real-city/docks.cjs`; spec section 4o. Boats of the lines RB1 and RB6 at Westminster and Tower Bridge, floating piers, a "The pier" view, boarding a boat at the gangway; 21 docks with their bikes across the four places. Tower Pier was a stone house in the river; it is cut out.
 - **Checked**: `real-city.test.cjs`, all jobs of `real-city-visual.cjs` (new: `river`), TfL's real answers for the docks (all found). Within the drawing limits as they were.
 - **Not checked**: a real boat at these piers (none was near at 07:00 UTC; the made-up ones are in the form of TfL's own answers); a real phone or graphics card.
+
+### 2026-12-27 · Claude · DONE, not merged (the real city: the West End cameras by daylight; live river boats seen)
+- **Base**: master at f3f766f. The daylight check that was left open when Piccadilly Circus and Trafalgar Square were built.
+- **Found**: at Piccadilly six vehicles on an empty road whenever the wall of screens changed its picture, and "standing buses" on roads behind that wall; at Trafalgar Square a bus taken for a red car and the bus behind it lost.
+- **Changed**: `camera.mjs` (light shared by a whole piece of the picture is taken off, `eye.flicker`; `eye.wall`; a track is judged by how much each look explains; weak ends of a bus's way cut off), `cities.mjs`, a check in `real-city.test.cjs`, spec 4o.
+- **Checked**: 28 real clips of the two cameras, and 26 of Westminster and Tower Bridge, old against new; the map's kerbs lie on the real ones in both daylight pictures; unit test and all 14 browser jobs. Live boats followed for 14 minutes: five arrivals at the Westminster, Embankment, Millbank and Tower piers within 4 s of TfL's time.
+- **Still so**: the finder is not exact: now and then one bus is seen as two, or a leftover of a bus as a van. No real footage is in the repository.
