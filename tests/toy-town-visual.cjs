@@ -343,6 +343,8 @@ async function main(){
         console.log('METROPOLIS '+JSON.stringify(metro));
         beforeFrame=await page.evaluate(()=>ToyTown3D.getStats().frames);
       }
+      // the zoom eases in over drawn frames, and a slow machine may not have drawn one yet
+      await page.waitForFunction(()=>{const {z,tz}=ToyTown.debug().cam;return Math.abs(z-tz)<=.001;},null,{timeout:20000}).catch(()=>{});
       const actualZoom=await page.evaluate(()=>{
         const {z,tz}=ToyTown.debug().cam;
         return {z,tz};

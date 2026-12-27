@@ -137,6 +137,18 @@ def lofty(t):   # the towers of the bridge: a tall window under a pointed arch, 
         a=1.06+i*.84
         for y0,ys in((2.95,5.0),(5.25,7.55 if i!=1 else 8.0)): t.glass(t.arch(a+.05,a+.75,y0,ys,1.25),-.4)
     for c in(1.72,2.88): t.glass(((t.x-c)**2+(t.y-8.75)**2<.2**2)&m,-.4)
+@own('westend',8,3.6,4.1,grime=.08)
+def regent(t):   # Regent Street: channelled stone, a window with a hood on brackets
+    t.ashlar(.41,1.2,dep=.03,var=.03,wid=.03); t.up(t.box(0,3.6,3.86,4.1),.16); t.up(t.box(.78,2.82,.5,.68),.18); t.up(t.box(.86,2.74,.68,3.12),.09); t.up(t.box(.66,2.94,3.12,3.34),.24); t.up(t.box(.8,1.0,2.8,3.12),.2); t.up(t.box(2.6,2.8,2.8,3.12),.2); t.sash(1.1,2.5,.72,3.0,2,4,rec=.24)
+@own('westend',9,5.2,9.4,grime=.09)
+def blind(t):   # the National Gallery: flat pillars, a blind window between them, an entablature
+    t.ashlar(.5,1.1,dep=.01,var=.03)
+    for x in(0,5.2): t.up(abs(t.x-x)<.5,.22); t.up((abs(t.x-x)<.62)&(t.y<.5),.28); t.up((abs(t.x-x)<.62)&(t.y>7.0)&(t.y<7.7),.30)
+    t.up(t.box(0,5.2,7.7,8.2),.24); t.up(t.box(0,5.2,8.7,9.1),.42); t.up(t.box(0,5.2,9.1,9.4),.3); t.up(t.box(1.45,3.75,1.0,5.5),.08); t.up(t.box(1.3,3.9,5.5,5.8),.22); t.up(t.box(1.3,3.9,.8,1.0),.18); t.up(t.box(1.7,3.5,1.1,5.3),-.12)
+@own('westend',10,4.4,8.8,grime=.08)
+def order(t):   # two storeys between tall half-columns
+    t.ashlar(.44,1.1,dep=.012,var=.035); d=np.minimum(t.x,4.4-t.x); t.H=np.where(d<.42,np.sqrt(np.clip(.42**2-d**2,0,1))*.9+.06,t.H); t.up((d<.56)&(t.y<.45),.5); t.up((d<.56)&(t.y>7.2)&(t.y<7.8),.52); t.up(t.box(0,4.4,7.8,8.25),.46); t.up(t.box(0,4.4,8.4,8.8),.66)
+    t.up(t.box(1.05,3.35,.55,4.35),.08); t.up(t.box(.95,3.45,4.35,4.6),.24); t.sash(1.3,3.1,.7,4.2,2,4,rec=.24); t.up(t.box(1.15,3.25,4.95,7.3),.08); t.sash(1.35,3.05,5.1,7.15,2,3,rec=.22)
 if len(sys.argv)>2:
     for i,(fn,w,h,k) in OWN[sys.argv[2]].items(): t=Tile(w,h,i*11+503); fn(t); T[i]=t.out(**k)
 S=Image.new('RGB',(OUT*4,OUT*4)); R=Image.new('RGB',(OUT*4,OUT*4))

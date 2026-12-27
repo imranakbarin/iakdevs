@@ -214,7 +214,7 @@ for s in segs:
     if s[2] in('service','cycleway') and not s[3].intersection(AREA).is_empty: car.append((s[3].difference(P.OVER) if LAND else s[3]).intersection(AREA).buffer(WID[s[2]]/2,cap_style=1,quad_segs=3))
 infra=L('infrastructure'); water=unary_union([m(shape(x['geometry'])).buffer(0) for x in L('water') if cls(x) in('river','sea') and 'Polygon' in x['geometry']['type']]).intersection(AREA); water=unary_union([Polygon(p.exterior) for p in polys(water)])   # (the piers of the bridge are holes in the river)
 if LAND: water=unary_union([water]+[p for p,_ in give().pools()])
-br=[(name(x),m(shape(x['geometry'])).buffer(0)) for x in infra if cls(x)=='bridge' and x['geometry']['type']=='Polygon']; wb=max((g for k,g in br if k==P.BRIDGE),key=lambda g:g.area)
+br=[(name(x),m(shape(x['geometry'])).buffer(0)) for x in infra if cls(x)=='bridge' and x['geometry']['type']=='Polygon']; wb=max((g for k,g in br if k==P.BRIDGE),key=lambda g:g.area,default=Polygon())
 if LAND: wb=give().deck(wb)
 isl=unary_union([m(shape(x['geometry'])).buffer(0) for x in infra if cls(x)=='kerb' and x['geometry']['type']=='Polygon']); isl=unary_union([isl]+P.islands(Polygon))
 foot=[s for s in segs if s[2] in('footway','pedestrian','path','steps')]; paths=unary_union([s[3].buffer(1.5) for s in foot])
@@ -278,7 +278,7 @@ for x in infra:
     a=(px-dx*s0-dy*(hw-.3),py-dy*s0+dx*(hw-.3)); b=(px-dx*s0-dy*(-hw+.3 if e['one'] else .15),py-dy*s0+dx*(-hw+.3 if e['one'] else .15)); strip(a,b,.3,WHITE)
     e['dn' if back else 'up'].append(round((e['g'].length-s if back else s)-s0,1)); signals.append([round(px-dx*s0-dy*(hw+.7),2),round(-(py-dy*s0+dx*(hw+.7)),2),round(math.atan2(-dy,dx),3),round(px,1),round(-py,1)])
 # river, embankment walls and the bridge: seven spans of green iron, lattice parapets on top
-wbb=wb.buffer(.6); edge=water.boundary; C.lift=lift if LAND else 0; GR=(150,144,130)
+water=Polygon() if water.is_empty else water; wbb=wb.buffer(.6); edge=water.boundary; C.lift=lift if LAND else 0; GR=(150,144,130)
 for p in polys(land):
     for r in[ring(p)]+holes(p):
         for a,b in (e for e in zip(r,r[1:]) for e in sub(*e)):
@@ -305,7 +305,7 @@ for g in lines_of(rail.boundary):
 # low walls and railings
 rails=[]
 for x in infra:
-    if x['geometry']['type']!='LineString' or cls(x) not in('wall','fence','hedge'): continue
+    if x['geometry']['type']!='LineString' or cls(x) not in('wall','fence','hedge') or (hasattr(P,'nowall') and P.nowall(m(shape(x['geometry'])))): continue
     g=m(shape(x['geometry'])).simplify(.1).intersection(land).difference(solidp)
     for l in lines_of(g):
         if cls(x)=='fence': rails.append([[round(a,2),round(-b,2)] for a,b in l.coords]); continue
