@@ -1587,7 +1587,7 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Tests**: `real-city.test.cjs` (the lift both ways with a full road, nobody on the leaves, waits for a visitor; cutting; walking; the chimes), `real-city-visual.cjs` jobs `bridge` and `foot`. The desktop drawing budget at Tower Bridge went from 80 to 100 calls: 16 more things to draw.
 - **Not verified**: frame rate and the thumb controls on a real phone, how it sounds on real speakers (levels were measured, not heard), Safari.
 
-### 2026-12-26 · Claude · PARTIAL (the real city: live London, buses and the tide; built and tested, not merged)
+### 2026-12-26 · Claude · DONE (the real city: live London, buses and the tide; merged as #271, 4ad5d1a, deployed by Pages)
 - **Base**: master 6992eb9 (#270). **Request (owner)**: "Go and start others", the ideas offered after #270: live London, then a time slider, then more places. (This entry was written after the first lines of code, not before them.)
 - **Plan**: `buses.mjs`: TfL's own predictions for the stops in each place put the real buses on their real roads, in time for each stop, with number and destination on the blinds; where a bus is between two stops is worked out, not reported, and the page says so. No made-up buses while the feed answers. `tide.mjs`: the river stands at the level the Environment Agency's gauges read (Westminster and Tower Pier). Tests with made-up answers, spec 4o.
 - **Also touched**: `walkers.mjs`, `traffic.mjs`: people on a long path held up every road it crosses; now only the one they are about to cross.
@@ -1597,3 +1597,14 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Known limits**: a bus the street camera filmed can also be on the road as the live one, further on. Low water shows walls, not the mud and beaches. Westminster is drawn flat, so its river moves 12% less than the real one.
 - **Not verified**: a weekday rush hour, a real phone, TfL's limit for many visitors behind one address. River boats: the feed was empty on the evening of 26 December; to be looked at by day.
 - **Next**: the time slider (24 hours, snow, fog, New Year's Eve), then more places.
+
+### 2026-12-26 · Claude · PARTIAL (the real city: any hour, any weather, New Year’s Eve; built and tested, not merged)
+- **Base**: master 4ad5d1a (#271). **Request (owner)**: "Go and start others"; this is the second of the ideas offered: a time slider through the 24 hours (sun, shadows, lights), snow, fog, and New Year's Eve over the river, one tap back to now.
+- **Plan**: one source of time for the page (`live.now()`), which can be moved; everything follows it (light, clock and bells, tide, how busy it is). Real buses and the street camera belong to now, so away from now the traffic is simulated and the page says plainly that this is not now. `moment.mjs` (pure: which moment, which weather), `fireworks.mjs`. Both cities, phone and desktop. Tests, spec 4o.
+- **Done**: as planned, both cities. `live.now()` can be moved, `live.real()` cannot; see spec 4o for which is for what.
+- **Tests**: `real-city.test.cjs` (the clock on the days it is changed, back to now, the display, the tide of another hour), `real-city-visual.cjs` job `moment` (keyboard, snow, New Year, back to now, phone layout).
+- **Not verified**: how smoothly the light follows the slider, and the fireworks, on a real phone or graphics card; how the bangs sound (made, not heard).
+- **Next**: more places (Piccadilly Circus or Trafalgar Square); river boats once their feed has been seen by day.
+
+### 2026-12-27 · Claude · DONE (Toy Town: the TV budget on Sundays; part of #272)
+- CI of #272 failed on Sunday 27 December: `toy-town-new-visual.cjs` measures the TV version on the real weekday, and on Sundays and Wednesdays it took 61 draw calls (budget 60; 58 on the other days). The same files are on `master`. Done: the greenhouse's glass in `wild3d.mjs` is drawn once instead of twice (looks the same), and the TV is always measured on a Sunday, one of its two busiest days. Budget unchanged; there is no room left in it: the next thing added to the TV version has to save a call elsewhere.

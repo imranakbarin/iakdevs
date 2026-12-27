@@ -5,6 +5,7 @@ import {weatherUrl, readWeather, clockText, agoText} from '../town2/places.mjs';
 import {readClip, within} from '../town2/clip.mjs';
 import {sunAt} from './solar.mjs';
 import {lens} from './camera.mjs';
+import {createMoment} from './moment.mjs';
 
 const POLL = 75e3, STALE = 45 * 6e4, quiet = {credentials: 'omit', referrerPolicy: 'no-referrer'};
 const GUESS = ['grey', 'black', 'silver', 'white', 'black', 'blue', 'grey', 'white'], NAMES = [['bus', 'bus', 'buses'], ['car', 'car', 'cars'], ['van', 'van', 'vans'], ['lorry', 'large vehicle', 'large vehicles'], ['cycle', 'cyclist', 'cyclists']];
@@ -17,7 +18,7 @@ export function tidy(seen) {
 export const cast = seen => [...seen.still.map(o => ({kind: o.kind, colour: o.kind === 'bus' ? 'red' : 'black', still: true, hd: o.hd, path: [{t: 0, x: o.x, z: o.z}], seen: {t: 0, sure: o.kind === 'bus'}})), ...seen.movers.map((m, i) => ({kind: m.kind, colour: m.colour === 'unknown' ? GUESS[i % GUESS.length] : m.colour, path: m.path, seen: {t: m.from, sure: m.colour !== 'unknown', speed: m.speed}}))];
 
 export function startLive(place, {lite, q = new URLSearchParams(location.search)}) {
-  const at = q.get('at') ? new Date(q.get('at')) : null, set = q.get('wx') ? JSON.parse(q.get('wx')) : null, began = Date.now(), now = () => at ? new Date(at.getTime() + Date.now() - began) : new Date(), clip = q.get('clip') || place.clip, off = q.get('clip') === 'off' || !clip, W = lite ? 264 : 352, H = lite ? 216 : 288;
+  const at = q.get('at') ? new Date(q.get('at')) : null, set = q.get('wx') ? JSON.parse(q.get('wx')) : null, began = Date.now(), real = () => at ? new Date(at.getTime() + Date.now() - began) : new Date(), moment = createMoment(place.tz, real), now = moment.now, clip = q.get('clip') || place.clip, off = q.get('clip') === 'off' || !clip, W = lite ? 264 : 352, H = lite ? 216 : 288;
   const state = {weather: set, seen: null, filmed: null, clips: 0, problem: off ? 'off' : 'wait', stale: false, placed: 0}, watchers = []; let traffic = null, roads = null, busy = false, misses = 0, stamp = '', worker = null, job = null, cached = null, cachedAt = -1;
   const clock = () => { const t = now().getTime(); if (!cached || Math.abs(t - cachedAt) > 400) { cached = clockIn(place.tz, new Date(t)); cachedAt = t; } return cached; }, tell = () => { for (const f of watchers) f(state); };
   let asked = 0, again = 0;   // (while the city is being built an answer can lie waiting for long; and one that did not come is asked for again soon, not after a quarter of an hour)
@@ -25,7 +26,7 @@ export function startLive(place, {lite, q = new URLSearchParams(location.search)
   const L = lens(place.eye, 1, 1), inView = (x, z) => { const s = L.see(x, .5, z); return !!s && s[0] > -.05 && s[0] < 1.05 && s[1] > .3 && s[1] < 1.15 && s[2] < 145; };
 
   async function look(frames, filmed) {
-    const night = sunAt(place.lat, place.lon, filmed || now()).alt < -.07, msg = {frames, roads, eye: place.eye, ignore: place.ignore, w: W, h: H, night}, url = import.meta.resolve ? import.meta.resolve('./camera.mjs') : new URL('./camera.mjs', import.meta.url);
+    const night = sunAt(place.lat, place.lon, filmed || real()).alt < -.07, msg = {frames, roads, eye: place.eye, ignore: place.ignore, w: W, h: H, night}, url = import.meta.resolve ? import.meta.resolve('./camera.mjs') : new URL('./camera.mjs', import.meta.url);
     if (worker === null) try { worker = new Worker(url, {type: 'module'}); worker.onmessage = e => { const j = job; job = null; if (j) e.data.error ? j.no(new Error(e.data.error)) : j.ok(e.data.seen); }; worker.onerror = () => { worker = false; const j = job; job = null; if (j) j.no(new Error('no worker')); }; } catch (e) { worker = false; }
     const here = async () => { const {film, stands, blank} = await import('./camera.mjs'), skip = blank(place.ignore, W, H); return film(frames, stands({roads}, place.eye, W, H, skip, {night}), skip); };
     if (!worker) return here(); try { return await within(new Promise((ok, no) => { job = {ok, no}; worker.postMessage(msg); }), 40000); } catch (e) { if (worker === false) return here(); if (worker) worker.terminate(); worker = job = null; throw e; }   // (one that is stuck must not hold up the next clip)
@@ -38,14 +39,14 @@ export function startLive(place, {lite, q = new URLSearchParams(location.search)
       stamp = lm; state.filmed = filmed; state.how = how; misses = 0; state.seen = seen; state.clips++; state.problem = ''; fresh(); if (!state.stale) replay();
     } catch (e) { if (!state.clips) state.problem = e.message || 'unknown'; console.info('Real city: no clip (' + e.message + ')'); if (misses++ < 4) setTimeout(clipAgain, 12e3); } finally { busy = false; tell(); }
   }
-  function fresh() { state.stale = !!state.filmed && now() - state.filmed > STALE; }
-  function replay() { if (!traffic || !state.seen || state.stale) return; state.placed = traffic.replay(cast(state.seen), inView); }
+  function fresh() { state.stale = !!state.filmed && real() - state.filmed > STALE; }
+  function replay() { if (!traffic || !state.seen || state.stale || moment.away) return; state.placed = traffic.replay(cast(state.seen), inView); }
   // how many vehicles the camera sees against how many it sees on an ordinary day
-  const share = () => !state.seen || state.stale ? 1 : Math.max(.45, Math.min(1.25, .45 + (state.seen.movers.length + state.seen.still.length) * .09));
-  return {ready: set ? Promise.resolve() : within(weatherAgain(), 6500).catch(() => {}), state, now, month: () => clock().month, hour: () => clock().hour, seconds: () => clockIn(place.tz, now()).hour * 3600, weather: () => state.weather || {cloud: .5, rain: 0, fog: 0}, busy: share, replay, refresh: clipAgain, inView, tell, watch(f) { watchers.push(f); f(state); },
+  const share = () => !state.seen || state.stale || moment.away ? 1 : Math.max(.45, Math.min(1.25, .45 + (state.seen.movers.length + state.seen.still.length) * .09));
+  return {ready: set ? Promise.resolve() : within(weatherAgain(), 6500).catch(() => {}), state, now, real, moment, month: () => clock().month, hour: () => clock().hour, seconds: () => clockIn(place.tz, now()).hour * 3600, weather: () => moment.weather || state.weather || {cloud: .5, rain: 0, fog: 0}, busy: share, replay, refresh: clipAgain, inView, tell, watch(f) { watchers.push(f); f(state); },
     bind(o) { traffic = o.traffic; roads = o.meta.roads.filter(r => r.p.some(p => Math.hypot(p[0] - place.eye.p[0], p[1] - place.eye.p[2]) < 260)); },
     show() { clipAgain(); setInterval(() => { fresh(); clipAgain(); tell(); }, POLL); setInterval(tell, 10e3); setInterval(weatherAgain, 15 * 6e4); document.addEventListener('visibilitychange', () => { if (!document.hidden) { clipAgain(); tell(); } }); },
     text() {
-      const w = state.weather, s = sunTimes(place.lat, place.lon, place.tz, now()), c = state.seen && count(state.seen), t = state.filmed && clockText(clockIn(place.tz, state.filmed).hour), real = traffic && traffic.realBuses, rest = real ? 'other traffic' : 'traffic', other = real ? 'the other traffic' : 'all traffic'; return {time: clockText(clock().hour), weather: w ? (w.temp === undefined ? '' : w.temp + '\u00b0C, ') + (w.text || '') : 'Weather unknown just now', sun: s.polar ? '' : 'Sunrise ' + clockText(s.rise) + ', sunset ' + clockText(s.set),
-        camera: state.problem === 'off' ? 'The ' + rest + ' is simulated.' : state.problem === 'wait' ? 'Asking the street camera\u2026' : state.problem === 'look' ? 'Looking at the latest clip\u2026' : state.problem ? 'The street camera cannot be read just now (' + state.problem + '), so ' + other + ' is simulated.' : state.stale ? 'The street camera has sent nothing new since ' + t + ', so ' + other + ' is simulated.' : (t ? 'Filmed at ' + t + ', ' + agoText(now() - state.filmed) + ': ' : 'In the latest clip: ') + (c ? c + ' as far as we can tell, placed where they were on the road.' : 'an empty road.')}; }};
+      const w = moment.weather || state.weather, s = sunTimes(place.lat, place.lon, place.tz, now()), c = state.seen && count(state.seen), t = state.filmed && clockText(clockIn(place.tz, state.filmed).hour), known = traffic && traffic.realBuses, rest = known ? 'other traffic' : 'traffic', other = known ? 'the other traffic' : 'all traffic'; return {time: clockText(clock().hour), weather: w ? moment.weather ? w.text[0].toUpperCase() + w.text.slice(1) : (moment.moved ? 'Weather as it is now: ' : '') + (w.temp === undefined ? '' : w.temp + '\u00b0C, ') + (w.text || '') : 'Weather unknown just now', sun: s.polar ? '' : 'Sunrise ' + clockText(s.rise) + ', sunset ' + clockText(s.set),
+        camera: moment.away ? 'All traffic is simulated.' : state.problem === 'off' ? 'The ' + rest + ' is simulated.' : state.problem === 'wait' ? 'Asking the street camera\u2026' : state.problem === 'look' ? 'Looking at the latest clip\u2026' : state.problem ? 'The street camera cannot be read just now (' + state.problem + '), so ' + other + ' is simulated.' : state.stale ? 'The street camera has sent nothing new since ' + t + ', so ' + other + ' is simulated.' : (t ? 'Filmed at ' + t + ', ' + agoText(real() - state.filmed) + ': ' : 'In the latest clip: ') + (c ? c + ' as far as we can tell, placed where they were on the road.' : 'an empty road.')}; }};
 }
