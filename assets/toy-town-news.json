@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-27T05:55:51.529Z",
+  "generated_at": "2026-12-27T13:30:35.349Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -15,6 +15,54 @@
     "NASA"
   ],
   "stories": [
+    {
+      "title": "Good News in History, December 27",
+      "url": "https://www.goodnewsnetwork.org/events061227/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-27T08:00:00.000Z"
+    },
+    {
+      "title": "The sky's the limit - what can you do with a school that cost £1?",
+      "url": "https://www.bbc.co.uk/news/articles/cqy7rremp6lmo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-12-27T09:22:35.000Z"
+    },
+    {
+      "title": "Rare The Hobbit book found in Oxfam sells for £5,200",
+      "url": "https://www.bbc.co.uk/news/articles/c5n44x07mrx8o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-27T09:59:54.000Z"
+    },
+    {
+      "title": "Dragons end hoodoo and Davies under pressure",
+      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cjr44rv05yv1o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-27T12:08:05.000Z"
+    },
+    {
+      "title": "The woman who went from bankruptcy to helping others with money woes",
+      "url": "https://www.bbc.co.uk/news/articles/ck9ddlx1gnz5o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-12-27T07:22:19.000Z"
+    },
+    {
+      "title": "Party people - Nigerians find ways to enjoy 'Detty December' despite economic woes",
+      "url": "https://www.bbc.co.uk/news/articles/c98rrdk7p86yo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-27T00:03:03.000Z"
+    },
     {
       "title": "Wisconsin Families Earning $100k or Less Can Send Students to University in Madison Tuition-Free",
       "url": "https://www.goodnewsnetwork.org/wisc-families-earning-100k-can-send-students-to-university-in-madison-tuition-free/",
@@ -38,54 +86,6 @@
       "category": "Culture",
       "tone": "light",
       "published_at": "2026-12-26T16:34:51.000Z"
-    },
-    {
-      "title": "Donnarumma needs to be taken out of Man City team - Rooney",
-      "url": "https://www.bbc.co.uk/sport/football/videos/ck9ddp7pgdj0o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-27T00:10:52.000Z"
-    },
-    {
-      "title": "German voice actors who fear being dubbed out of existence by AI",
-      "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-12-26T00:15:05.000Z"
-    },
-    {
-      "title": "Boxing Day sales footfall down 11% year on year",
-      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-12-26T18:08:04.000Z"
-    },
-    {
-      "title": "Party people - Nigerians find ways to enjoy 'Detty December' despite economic woes",
-      "url": "https://www.bbc.co.uk/news/articles/c98rrdk7p86yo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-12-27T00:03:03.000Z"
-    },
-    {
-      "title": "He Bought a Pool Table After Winning the Lottery—Now He’s a World Champion",
-      "url": "https://www.goodnewsnetwork.org/he-bought-a-pool-table-after-winning-the-lottery-now-hes-a-world-champion/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-26T16:18:55.000Z"
-    },
-    {
-      "title": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
-      "source": "NASA",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-12-26T05:05:00.000Z"
     }
   ]
 }
