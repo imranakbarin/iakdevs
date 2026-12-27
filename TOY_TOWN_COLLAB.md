@@ -1608,3 +1608,8 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 
 ### 2026-12-27 · Claude · DONE (Toy Town: the TV budget on Sundays; part of #272)
 - CI of #272 failed on Sunday 27 December: `toy-town-new-visual.cjs` measures the TV version on the real weekday, and on Sundays and Wednesdays it took 61 draw calls (budget 60; 58 on the other days). The same files are on `master`. Done: the greenhouse's glass in `wild3d.mjs` is drawn once instead of twice (looks the same), and the TV is always measured on a Sunday, one of its two busiest days. Budget unchanged; there is no room left in it: the next thing added to the TV version has to save a call elsewhere.
+
+### 2026-12-27 · Claude · START (the real city: Piccadilly Circus and Trafalgar Square)
+- **Base**: master f6d28ed (#272). **Request (owner)**: "Both together": the last of the ideas offered after #270, more places.
+- **Plan**: one new place, `westend`, that holds both squares and the streets between them (they are 470 m apart), so that one can walk from one to the other. By hand on their mapped footprints: at Piccadilly Circus the curved screens (with made-up pictures, no real brands), the Shaftesbury Memorial with its winged figure and the curve of the Quadrant; at Trafalgar Square Nelson's Column with the lions, the fountains, the National Gallery, St Martin-in-the-Fields and Admiralty Arch. Ground from the LIDAR tiles, TfL's street cameras and stops as in the other places, no river. The time slider, buses, walking and sound work as elsewhere.
+- **Touches**: `scripts/real-city/`, `assets/real-city/`, `real-city.html`, the place list of the toy town, the tests, spec 4o. Westminster and Tower Bridge should not change.
