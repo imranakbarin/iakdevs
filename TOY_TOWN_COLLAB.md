@@ -1598,7 +1598,7 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Not verified**: a weekday rush hour, a real phone, TfL's limit for many visitors behind one address. River boats: the feed was empty on the evening of 26 December; to be looked at by day.
 - **Next**: the time slider (24 hours, snow, fog, New Year's Eve), then more places.
 
-### 2026-12-26 · Claude · PARTIAL (the real city: any hour, any weather, New Year’s Eve; built and tested, not merged)
+### 2026-12-26 · Claude · DONE (the real city: any hour, any weather, New Year’s Eve; merged as #272, f6d28ed, deployed by Pages)
 - **Base**: master 4ad5d1a (#271). **Request (owner)**: "Go and start others"; this is the second of the ideas offered: a time slider through the 24 hours (sun, shadows, lights), snow, fog, and New Year's Eve over the river, one tap back to now.
 - **Plan**: one source of time for the page (`live.now()`), which can be moved; everything follows it (light, clock and bells, tide, how busy it is). Real buses and the street camera belong to now, so away from now the traffic is simulated and the page says plainly that this is not now. `moment.mjs` (pure: which moment, which weather), `fireworks.mjs`. Both cities, phone and desktop. Tests, spec 4o.
 - **Done**: as planned, both cities. `live.now()` can be moved, `live.real()` cannot; see spec 4o for which is for what.
