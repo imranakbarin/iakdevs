@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-26T19:27:11.126Z",
+  "generated_at": "2026-12-26T23:44:04.631Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,12 +16,12 @@
   ],
   "stories": [
     {
-      "title": "He Bought a Pool Table After Winning the Lottery—Now He’s a World Champion",
-      "url": "https://www.goodnewsnetwork.org/he-bought-a-pool-table-after-winning-the-lottery-now-hes-a-world-champion/",
+      "title": "Wisconsin Families Earning $100k or Less Can Send Students to University in Madison Tuition-Free",
+      "url": "https://www.goodnewsnetwork.org/wisc-families-earning-100k-can-send-students-to-university-in-madison-tuition-free/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-26T16:18:55.000Z"
+      "published_at": "2026-12-26T20:10:48.000Z"
     },
     {
       "title": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
@@ -40,12 +40,12 @@
       "published_at": "2026-12-26T16:34:51.000Z"
     },
     {
-      "title": "Pochettino wants Man Utd players to ignore transfer rumours",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6800v9kz447o?at_medium=RSS&at_campaign=rss",
+      "title": "'You have to think to change something' - Maresca on Donnarumma error",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cmn55rd2pvp2o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-26T18:55:02.000Z"
+      "published_at": "2026-12-26T23:02:03.000Z"
     },
     {
       "title": "German voice actors who fear being dubbed out of existence by AI",
@@ -64,20 +64,20 @@
       "published_at": "2026-12-26T18:08:04.000Z"
     },
     {
-      "title": "Why are tensions high between the US and Cuba right now?",
-      "url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+      "title": "Watch: Korean food is disappearing across the country - the BBC cooks some to find out why",
+      "url": "https://www.bbc.co.uk/news/videos/c62kkdd52l3go?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-26T17:10:46.000Z"
+      "published_at": "2026-12-26T23:06:43.000Z"
     },
     {
-      "title": "Eating Hard Cheeses Can be Good for Your heart, New Study Says",
-      "url": "https://www.goodnewsnetwork.org/eating-hard-cheeses-can-be-good-for-your-heart-new-study-says/",
+      "title": "He Bought a Pool Table After Winning the Lottery—Now He’s a World Champion",
+      "url": "https://www.goodnewsnetwork.org/he-bought-a-pool-table-after-winning-the-lottery-now-hes-a-world-champion/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-26T14:51:38.000Z"
+      "published_at": "2026-12-26T16:18:55.000Z"
     },
     {
       "title": "Bruce Willis' wife calls for US dementia registry",
