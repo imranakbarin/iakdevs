@@ -25,7 +25,9 @@ export function createBuses(traffic, stops) {
   }
   // what is due next, for the words on the page
   function next(now) { let best = null; for (const r of runs.values()) for (const [id, t] of r.due) if (t > now && (!best || t < best.t)) best = {t, line: r.line, to: r.to, name: at[id].name}; for (const v of traffic.list) if (v.live && !v.gone) for (const c of v.calls) if (c.t > now && (!best || c.t < best.t)) best = {t: c.t, ...v.live, name: c.name}; return best; }
-  return {feed, step, next, at, runs, clear() { runs.clear(); }, get out() { return traffic.list.filter(v => v.live && !v.gone); }};
+  // the first of each line, soonest first
+  function board(now, most = 4) { const at1 = new Map(), put = (t, l) => { if (t > now && !(at1.get(l.line)?.t <= t)) at1.set(l.line, {t, line: l.line, to: l.to}); }; for (const r of runs.values()) for (const t of r.due.values()) put(t, r); for (const v of traffic.list) if (v.live && !v.gone) for (const c of v.calls) put(c.t, v.live); return [...at1.values()].sort((a, b) => a.t - b.t).slice(0, most); }
+  return {feed, step, next, board, at, runs, clear() { runs.clear(); }, get out() { return traffic.list.filter(v => v.live && !v.gone); }};
 }
 // asks for one stop after the other, each about once a minute
 export function askBuses(buses, stops, {now, on, tell, every = 60}) {

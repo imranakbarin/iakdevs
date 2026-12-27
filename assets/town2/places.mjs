@@ -5,10 +5,10 @@ const LONDON = {city: 'London', tz: 'Europe/London', by: 'Powered by TfL Open Da
 const JAM = 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/', cam = (id, name, icon, lat, lon, tfl, ignore = []) => ({...LONDON, id, name, icon, lat, lon, still: JAM + tfl + '.jpg', clip: JAM + tfl + '.mp4', ignore: [...OVERLAY, ...ignore]});
 const OVERLAY = [[0, 0, .5, .055], [.74, 0, 1, .135], [0, .94, 1, 1], [0, .06, .2, .19]];   // the time, the logo, the caption and the camera number burnt into every picture
 export const PLACES = [
-  cam('piccadilly', 'Piccadilly Circus', '\u{1F3AD}', 51.5096, -.1348, '00001.07450', [[0, 0, 1, .38]]),   // (the big screens would look like traffic)
+  {...LONDON, id: 'piccadilly', name: 'Piccadilly Circus', icon: '\u{1F3AD}', lat: 51.5096, lon: -.1348, still: JAM + '00001.07450.jpg', real: 'real-city.html?place=piccadilly', see: 'The wall of screens, the fountain and the streets round them as they are now'},
   {...LONDON, id: 'westminster', name: 'Westminster', icon: '\u{1F570}\uFE0F', lat: 51.5009, lon: -.1176, still: JAM + '00001.04502.jpg', real: 'real-city.html', see: 'Big Ben, the bridge and the river as they are now'},   // (has its own page: the real place in 3D)
   {...LONDON, id: 'tower', name: 'Tower Bridge', icon: '\u{1F3F0}', lat: 51.509, lon: -.0737, still: JAM + '00001.03500.jpg', real: 'real-city.html?place=tower', see: 'The bridge, the Tower of London and the river as they are now'},
-  cam('trafalgar', 'Trafalgar Square', '\u{1F981}', 51.5074, -.1277, '00001.06502'),
+  {...LONDON, id: 'trafalgar', name: 'Trafalgar Square', icon: '\u{1F981}', lat: 51.5074, lon: -.1277, still: JAM + '00001.06502.jpg', real: 'real-city.html?place=trafalgar', see: 'Nelson\u2019s Column, the fountains and the National Gallery as they are now'},
   cam('hydepark', 'Hyde Park Corner', '\u{1F333}', 51.5021, -.1524, '00001.06515', [[0, 0, 1, .22]]),
   cam('stgeorge', 'St George\u2019s Circus', '\u{1F5FC}', 51.499, -.1049, '00001.04245', [[.38, 0, .72, .62]]),   // (the obelisk and its lights)
   cam('camden', 'Camden High Street', '\u{1F3B8}', 51.5391, -.1426, '00001.09551'),

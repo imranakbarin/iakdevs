@@ -65,5 +65,60 @@ export const CITIES = {
       {id: 'above', name: 'From above', p: [150, 190, 560], t: [-150, 0, 250]},
       {id: 'camera', name: 'Street camera', p: [2.93, 7.86, -9.07], t: [85.15, -23.36, 38.52], exact: {p: [2.93, 7.86, -9.07], t: [85.15, -23.36, 38.52], roll: .0456, fov: 45.1}, fov: 45.1}
     ]
+  },
+  // Piccadilly Circus and Trafalgar Square are one piece of city (five minutes' walk apart): two doors into the same data, each with its own street camera
+  piccadilly: {
+    id: 'piccadilly', name: 'Piccadilly Circus', title: 'Piccadilly Circus, now', view: 'Piccadilly Circus in 3D: the curved wall of screens, the winged figure on its fountain, Regent Street and Shaftesbury Avenue, in the light and weather of this moment',
+    stops: [
+      {id: '490000179B', name: 'Piccadilly Circus', x: -98, z: 33},
+      {id: '490000179F', name: 'Piccadilly Circus', x: -142, z: -40},
+      {id: '490000179S', name: 'Piccadilly Circus', x: -99, z: 50},
+      {id: '490011515W', name: 'Piccadilly Circus', x: -174, z: -31},
+      {id: '490011515Z', name: 'Regent Street', x: 53, z: 97},
+      {id: '490011516Y', name: 'Regent Street', x: 42, z: 73},
+      {id: '490007960P', name: 'Haymarket', x: 190, z: 69},
+      {id: '490007960R', name: 'Haymarket', x: 146, z: -9},
+      {id: '490000135A', name: 'Leicester Square', x: 437, z: -110}
+    ],
+    lifts: 'The wall of screens is where the real one is; what it shows is made up here, but for the time, the weather and the buses.', stands: 'A public traffic camera stands at the west side of the Circus and looks across it at the screens.', lie: 'Heights of the ground: contains public sector information from the Environment Agency (\u00a9 Environment Agency copyright and/or database right 2015), Open Government Licence. ', crowd: 1.5, ignore: [[0, 0, .36, .07], [.74, 0, 1, .135], [.32, .94, .68, 1]],
+    eve: {view: {p: [452, 26, 96], t: [760, 60, 440], fov: 60, tall: {p: [452, 26, 96], t: [760, 100, 440], fov: 74}}, from: [[1010, 640, 175], [1060, 720, 195], [985, 770, 165]]}, lat: 51.5096, lon: -.13484, tz: 'Europe/London', data: 'assets/real-city/westend/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.07450.mp4',
+    light: {sun: 1, clear: 1.9, low: 2.3, grey: [1.95, .2], night: 6},
+    eye: {p: [.37, 7.89, 1.84], t: [8.22, -2.55, -56.72], fov: 32.45, aspect: 1.222, road: [.198, -.006, -.0225], roll: -.0039},
+    views: [
+      {id: 'circus', name: 'The Circus', p: [1, 4.6, -3], t: [19, 10.5, -62], fov: 58, tall: {p: [4, 4.6, 4], t: [15, 14, -62], fov: 72}},
+      {id: 'eros', name: 'The fountain', p: [8, 3.4, -22], t: [27, 7.6, -40], fov: 60, tall: {p: [8, 3.4, -20], t: [25, 9, -40], fov: 70}},
+      {id: 'regent', name: 'Regent Street', p: [-14, 4, -48], t: [-110, 11, -42], fov: 58, tall: {p: [-12, 4, -48], t: [-110, 17, -42], fov: 72}},
+      {id: 'above', name: 'From above', p: [90, 150, 190], t: [0, 0, -50]},
+      {id: 'camera', name: 'Street camera'}
+    ]
+  },
+  trafalgar: {
+    id: 'trafalgar', name: 'Trafalgar Square', title: 'Trafalgar Square, now', view: 'Trafalgar Square in 3D: Nelson\u2019s Column and its lions, the fountains, the National Gallery and St Martin-in-the-Fields, in the light and weather of this moment',
+    stops: [
+      {id: '490000135A', name: 'Leicester Square', x: 437, z: -110},
+      {id: '490016161S', name: 'St Martin\u2019s Place', x: 483, z: -28},
+      {id: '490013767C', name: 'Trafalgar Square', x: 520, z: 149},
+      {id: '490013767D', name: 'Trafalgar Square', x: 539, z: 157},
+      {id: '490013767S', name: 'Trafalgar Square', x: 378, z: 237},
+      {id: '490013767T', name: 'Trafalgar Square', x: 342, z: 230},
+      {id: '490013767A', name: 'Trafalgar Square', x: 349, z: 219},
+      {id: '490013766K', name: 'Charing Cross', x: 589, z: 177},
+      {id: '490013766E', name: 'Charing Cross', x: 579, z: 173},
+      {id: '490014585M', name: 'Whitehall', x: 533, z: 347},
+      {id: '490014585N', name: 'Whitehall', x: 540, z: 366}
+    ],
+    stands: 'A public traffic camera stands at the south side of the square and looks past the statue of Charles I down Whitehall.', lie: 'Heights of the ground: contains public sector information from the Environment Agency (\u00a9 Environment Agency copyright and/or database right 2015), Open Government Licence. ', crowd: 1.4, ignore: [[0, 0, .36, .07], [.74, 0, 1, .135], [.32, .94, .68, 1]],
+    eve: {view: {p: [452, 26, 96], t: [760, 60, 440], fov: 60, tall: {p: [452, 26, 96], t: [760, 100, 440], fov: 74}}, from: [[1010, 640, 175], [1060, 720, 195], [985, 770, 165]]}, lat: 51.5080, lon: -.1277, tz: 'Europe/London', data: 'assets/real-city/westend/', clip: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06502.mp4',
+    light: {sun: 1, clear: 1.9, low: 2.3, grey: [1.95, .2], night: 6},
+    eye: {p: [502.53, 3.44, 235.89], t: [509.5, -13.39, 293.06], fov: 37.69, aspect: 1.222, road: [.094, -.0161, -.0175], roll: .0069},
+    views: [
+      {id: 'square', name: 'The square', p: [452, -4.6, 133], t: [482, 8, 210], fov: 66, tall: {p: [452, -4.6, 133], t: [480, 12, 210], fov: 76}},
+      {id: 'gallery', name: 'The Gallery', p: [466, -6.6, 190], t: [452, 3, 108], fov: 62, tall: {p: [466, -6.6, 190], t: [453, 8, 108], fov: 74}},
+      {id: 'fountain', name: 'A fountain', p: [476, -7.6, 184], t: [497, -4.2, 160], fov: 58},
+      {id: 'above', name: 'From above', p: [600, 130, 350], t: [465, -8, 165]},
+      {id: 'camera', name: 'Street camera'}
+    ]
   }
 };
+// (the view called Street camera is the camera's own: where it stands and how it looks, worked out from landmarks in its picture)
+for (const c of [CITIES.piccadilly, CITIES.trafalgar]) { const {p, t, fov, roll} = c.eye; Object.assign(c.views[c.views.length - 1], {p, t, fov, exact: {p, t, fov, roll}}); }
