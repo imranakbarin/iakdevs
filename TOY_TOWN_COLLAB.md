@@ -1638,3 +1638,8 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Changed**: `camera.mjs` (light shared by a whole piece of the picture is taken off, `eye.flicker`; `eye.wall`; a track is judged by how much each look explains; weak ends of a bus's way cut off), `cities.mjs`, a check in `real-city.test.cjs`, spec 4o.
 - **Checked**: 28 real clips of the two cameras, and 26 of Westminster and Tower Bridge, old against new; the map's kerbs lie on the real ones in both daylight pictures; unit test and all 14 browser jobs. Live boats followed for 14 minutes: five arrivals at the Westminster, Embankment, Millbank and Tower piers within 4 s of TfL's time.
 - **Still so**: the finder is not exact: now and then one bus is seen as two, or a leftover of a bus as a van. No real footage is in the repository.
+
+### 2026-12-27 · Claude · START (the real city: the Underground, live)
+- **Request (owner)**: "Go and start the next feature". PR #275 (the West End cameras) is open and green.
+- **Plan**: (1) stairways down to the stations of the three pieces of city, where TfL says the entrances are, as real openings in the pavement; (2) TfL's arrival times: when a train gets in, people come up the stairs a little later, others go down; (3) a line with the next train; (4) tests and spec.
+- **Touches**: new `assets/real-city/{tube,stairs}.mjs`, `scripts/real-city/stairs.cjs`; `walkers.mjs`, `crowd.mjs`, `city.mjs`, `cities.mjs`, `main.mjs`, `real-city.html`, tests, spec 4o.
