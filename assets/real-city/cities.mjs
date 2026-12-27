@@ -1,9 +1,14 @@
 // Real city: the places that have been built. x east, y up, z south, in metres from the street camera.
 // the hire-bike docks round both squares (scripts/real-city/docks.cjs)
+// the Underground: TfL's number of the station, and the stairs down to it as [x, z of the head, yaw of going down], set by scripts/real-city/stairs.cjs near the entrances TfL lists
+const PICCADILLY = {id: '940GZZLUPCC', name: 'Piccadilly Circus', stairs: [[-23.7, -81.9, 2.880], [-31.2, -37.3, 3.578], [-11.1, -25.7, 1.833], [36.0, -42.2, 4.538], [24.9, 4.3, 2.094], [-2.2, 6.7, 5.236], [45.7, -60.0, 4.625], [60.3, -61.1, 0.087]]},
+  CHARING = {id: '940GZZLUCHX', name: 'Charing Cross', stairs: [[669.4, 148.2, 0.785], [703.2, 114.5, 2.356], [684.4, 70.3, 0.698], [615.6, 130.2, 3.927], [690.4, 102.2, 5.498], [641.6, 148.1, 5.585], [525.7, 186.8, 2.182], [509.7, 209.0, 2.094], [623.2, 66.2, 4.712], [445.5, 250.5, 2.967], [531.2, 212.8, 4.189]]},
+  LEICESTER = {id: '940GZZLULSQ', name: 'Leicester Square', stairs: [[456.7, -206.7, 0.349], [439.2, -202.1, 1.571], [477.5, -219.6, 3.752], [438.7, -235.5, 3.054]]};
 const WEST_END = [[64, 'William IV Street', 699.1, 19.3, -1.571, 22], [83, 'Panton Street', 232.3, -13.2, -1.047, 21], [129, 'Golden Square', -152.6, -251.3, 0.524, 18], [160, 'Waterloo Place', 212.5, 329.7, 0.524, 20], [226, 'Charles II Street', 189.8, 125.8, -1.047, 22], [228, 'St. James\u2019s Square', 9.5, 236.2, 0.524, 22], [233, 'Pall Mall East', 287.9, 203.4, -1.178, 22], [341, 'Craven Street', 615.0, 158.3, -0.785, 22]];
 export const CITIES = {
   westminster: {
     // the hire-bike docks (scripts/real-city/docks.cjs)
+    tube: [{id: '940GZZLUWSM', name: 'Westminster', stairs: [[-426.2, -38.9, 4.451], [-510.4, 6.2, 0.000], [-428.1, -10.4, 2.967], [-577.9, -46.8, 1.571], [-615.0, -40.0, 4.625], [-433.2, -27.2, 4.538]]}, {id: '940GZZLUWLO', name: 'Waterloo', stairs: [[288.1, -323.4, 5.934], [152.5, -303.8, 4.189]]}], onward: 'tower',
     bikes: [[361, 'Waterloo Station 2', 290.9, -334.6, 1.309, 22], [374, 'Waterloo Station 1', 260.6, -346.6, 1.047, 22], [583, 'Abingdon Green', -580.4, 363.5, -1.571, 20], [641, 'Archbishop\u2019s Park', 15.8, 299.1, -0.524, 22], [672, 'Chicheley Street', 60.5, -199.8, 1.178, 22], [815, 'Lambeth Palace Road', 67.2, 92.7, -0.131, 22], [818, 'Westminster Pier', -431.3, -70.7, 0, 22], [870, 'Lower Marsh', 257.4, 84.6, -0.785, 17]],
     id: 'westminster', name: 'Westminster', title: 'Westminster, now', ignore: [[0, 0, .5, .055], [.74, 0, 1, .135], [.18, .94, .82, 1], [.9, .5, 1, .76]],
     stops: [
@@ -41,6 +46,7 @@ export const CITIES = {
     ]
   },
   tower: {
+    tube: [{id: '940GZZLUTWH', name: 'Tower Hill', stairs: [[-213.6, -131.0, 1.571], [-194.8, -91.7, 1.222]]}], onward: 'piccadilly',
     bikes: [[130, 'Tower Gardens', -125.6, -59.5, -1.178, 22], [199, 'Great Tower Street', -645.0, -164.9, 1.178, 22], [278, 'Tooley Street', -411.2, 611.1, 1.178, 22], [298, 'Curlew Street', -35.6, 753.9, -0.654, 21], [452, 'St. Katharine\u2019s Way', 221.8, 361.6, 0.916, 22]],
     id: 'tower', name: 'Tower Bridge', title: 'Tower Bridge, now', view: 'Tower Bridge in 3D: the bridge, the Tower of London, the river and the City behind them, in the light and weather of this moment',
     // the bus stops asked about (TfL's own numbers and places)
@@ -84,6 +90,7 @@ export const CITIES = {
   },
   // Piccadilly Circus and Trafalgar Square are one piece of city (five minutes' walk apart): two doors into the same data, each with its own street camera
   piccadilly: {
+    tube: [PICCADILLY, LEICESTER, CHARING], onward: 'trafalgar',
     bikes: WEST_END,
     id: 'piccadilly', name: 'Piccadilly Circus', title: 'Piccadilly Circus, now', view: 'Piccadilly Circus in 3D: the curved wall of screens, the winged figure on its fountain, Regent Street and Shaftesbury Avenue, in the light and weather of this moment',
     stops: [
@@ -110,6 +117,7 @@ export const CITIES = {
     ]
   },
   trafalgar: {
+    tube: [CHARING, LEICESTER, PICCADILLY], onward: 'westminster',
     bikes: WEST_END,
     id: 'trafalgar', name: 'Trafalgar Square', title: 'Trafalgar Square, now', view: 'Trafalgar Square in 3D: Nelson\u2019s Column and its lions, the fountains, the National Gallery and St Martin-in-the-Fields, in the light and weather of this moment',
     stops: [

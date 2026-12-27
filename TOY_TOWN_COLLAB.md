@@ -1632,9 +1632,17 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Checked**: `real-city.test.cjs`, all jobs of `real-city-visual.cjs` (new: `river`), TfL's real answers for the docks (all found). Within the drawing limits as they were.
 - **Not checked**: a real boat at these piers (none was near at 07:00 UTC; the made-up ones are in the form of TfL's own answers); a real phone or graphics card.
 
-### 2026-12-27 · Claude · DONE, not merged (the real city: the West End cameras by daylight; live river boats seen)
+### 2026-12-27 · Claude · DONE, merged as PR #275 (3e56e08) (the real city: the West End cameras by daylight; live river boats seen)
 - **Base**: master at f3f766f. The daylight check that was left open when Piccadilly Circus and Trafalgar Square were built.
 - **Found**: at Piccadilly six vehicles on an empty road whenever the wall of screens changed its picture, and "standing buses" on roads behind that wall; at Trafalgar Square a bus taken for a red car and the bus behind it lost.
 - **Changed**: `camera.mjs` (light shared by a whole piece of the picture is taken off, `eye.flicker`; `eye.wall`; a track is judged by how much each look explains; weak ends of a bus's way cut off), `cities.mjs`, a check in `real-city.test.cjs`, spec 4o.
 - **Checked**: 28 real clips of the two cameras, and 26 of Westminster and Tower Bridge, old against new; the map's kerbs lie on the real ones in both daylight pictures; unit test and all 14 browser jobs. Live boats followed for 14 minutes: five arrivals at the Westminster, Embankment, Millbank and Tower piers within 4 s of TfL's time.
 - **Still so**: the finder is not exact: now and then one bus is seen as two, or a leftover of a bus as a van. No real footage is in the repository.
+
+### 2026-12-27 · Claude · DONE, not merged (the real city: the Underground, live)
+- **Request (owner)**: "Go and start the next feature". PR #275 (the West End cameras) is open and green.
+- **Plan**: (1) stairways down to the stations of the three pieces of city, where TfL says the entrances are, as real openings in the pavement; (2) TfL's arrival times: when a train gets in, people come up the stairs a little later, others go down; (3) a line with the next train; (4) tests and spec.
+- **Touches**: new `assets/real-city/{tube,stairs}.mjs`, `scripts/real-city/stairs.cjs`; `walkers.mjs`, `crowd.mjs`, `city.mjs`, `cities.mjs`, `main.mjs`, `real-city.html`, tests, spec 4o.
+- **Done**: 33 stairways for 6 stations, cut out of the pavement for real; TfL's arrivals decide when people come up; walkers go down and stay below; "Next train" line; "Take a train" at the head of some stairs opens the next place on foot.
+- **Checked**: unit tests; all 15 visual jobs (new: `tube`); Tower Bridge still at its limit of 100 draws; the live feed of all 6 stations read once (34 trains in 10 minutes at Westminster and Waterloo). Found on the way: stairs hidden from afar while the hole still showed; "Board a boat" shown where a train would have been taken; one stairway in the road.
+- **Not checked**: a real phone or graphics card, Safari, Firefox; the live site. Some stairs are up to 20 m from TfL's point, and entrances inside buildings are drawn as stairs in the street.
