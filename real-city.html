@@ -11,7 +11,7 @@ button:hover,a.b:hover{background:rgba(255,255,255,.12)}button:focus-visible,a:f
 .glass{background:var(--glass);border-radius:13px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line)}
 #now{position:fixed;left:calc(14px + var(--sl));top:calc(14px + var(--st));width:min(300px,calc(100vw - 28px));box-sizing:border-box;padding:13px 16px 13px}
 #now h1{margin:0;font-weight:600;font-size:15px;line-height:1.3}#time{font:300 44px/1.05 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin:3px 0 2px;letter-spacing:-.02em}
-#now p{margin:0}#sun,#tide,#boat,#bikes{color:var(--soft)}#bus{margin-top:9px!important;padding-top:9px;border-top:1px solid var(--line)}#cam{margin-top:9px!important;padding-top:9px;border-top:1px solid var(--line)}
+#now p{margin:0}#sun,#tide,#train,#boat,#bikes{color:var(--soft)}#bus{margin-top:9px!important;padding-top:9px;border-top:1px solid var(--line)}#cam{margin-top:9px!important;padding-top:9px;border-top:1px solid var(--line)}
 #top{position:fixed;z-index:2;right:calc(14px + var(--sr));top:calc(14px + var(--st));display:flex;padding:3px}
 #places{position:relative}#places summary{list-style:none;border-radius:9px;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;font-weight:600;font-size:13px;cursor:pointer;box-sizing:border-box}#places summary::-webkit-details-marker{display:none}#places summary:after{content:"";width:6px;height:6px;margin:-4px 0 0 9px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}#places summary:hover,#places[open] summary{background:rgba(255,255,255,.12)}#places div{position:absolute;z-index:3;top:calc(100% + 9px);left:0;display:flex;flex-direction:column;padding:3px;min-width:180px;background:#1a2127}
 #views{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(34px + var(--sb));display:flex;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;padding:3px;box-sizing:border-box}#views::-webkit-scrollbar{display:none}#views button{flex:none}#views .on{background:var(--on);color:#11161b}
@@ -24,55 +24,57 @@ button:hover,a.b:hover{background:rgba(255,255,255,.12)}button:focus-visible,a:f
 #load{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#11161b;transition:opacity .8s;text-align:center;padding:24px}#load.gone{opacity:0;pointer-events:none}#load p{margin:0;max-width:44ch}#load b{font-weight:300;font-size:30px;line-height:1.2}#track{width:min(240px,60vw);height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}#bar{width:0;height:100%;background:var(--ink);transition:width .3s}#load a{color:#ffd166}
 dialog{border:0;padding:0;max-width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 40px);border-radius:16px;background:#1a2127;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5)}dialog::backdrop{background:rgba(8,11,14,.6)}
 #about div{padding:20px 24px 22px}#about h2{margin:0 0 10px;font-weight:600;font-size:20px;line-height:1.3}#about h3{margin:18px 0 4px;font-weight:600;font-size:14px;line-height:1.3}#about p{margin:0 0 8px;color:#dde2e5}#about a{color:#ffd166}#about button{margin-top:10px;background:var(--on);color:#11161b}
-.n{display:none}@media (max-width:640px){.w{display:none}.n{display:inline}#now{top:calc(62px + var(--st));left:calc(10px + var(--sl));width:auto;max-width:calc(100vw - 20px);padding:9px 13px}#top{left:calc(10px + var(--sl));right:calc(10px + var(--sr));top:calc(10px + var(--st));justify-content:space-between}#now #time{display:inline-block;font-size:22px;font-weight:500;margin-right:9px}#wx{display:inline!important}#now h1,#sun,#tide,#boat,#bikes{display:none}#bus{margin-top:2px!important;padding-top:0;border:0;font-size:13px}#cam{margin-top:4px!important;padding-top:0;border:0;font-size:13px;color:var(--soft)}#views{left:10px;right:10px;transform:none;bottom:calc(44px + var(--sb))}#do{top:auto;right:calc(10px + var(--sr));bottom:calc(100px + var(--sb));flex-direction:row;max-width:calc(100vw - 20px)}#do button{padding:0 11px}#say2{bottom:calc(156px + var(--sb))}.afoot #do{bottom:calc(44px + var(--sb))}.afoot #say2{bottom:calc(100px + var(--sb))}#by{font-size:10px}#when{bottom:calc(44px + var(--sb));padding:8px 10px 6px}#when button{padding:0 9px}.timing #do{display:none}.timing #say2{bottom:calc(222px + var(--sb))}#away{margin:5px 0 3px!important}}
-@media (max-height:480px){#sun,#cam,#tide,#boat,#bikes{display:none}#time{font-size:28px}}
+.n{display:none}@media (max-width:640px){.w{display:none}.n{display:inline}#now{top:calc(62px + var(--st));left:calc(10px + var(--sl));width:auto;max-width:calc(100vw - 20px);padding:9px 13px}#top{left:calc(10px + var(--sl));right:calc(10px + var(--sr));top:calc(10px + var(--st));justify-content:space-between}#now #time{display:inline-block;font-size:22px;font-weight:500;margin-right:9px}#wx{display:inline!important}#now h1,#sun,#tide,#train,#boat,#bikes{display:none}#bus{margin-top:2px!important;padding-top:0;border:0;font-size:13px}#cam{margin-top:4px!important;padding-top:0;border:0;font-size:13px;color:var(--soft)}#views{left:10px;right:10px;transform:none;bottom:calc(44px + var(--sb))}#do{top:auto;right:calc(10px + var(--sr));bottom:calc(100px + var(--sb));flex-direction:row;max-width:calc(100vw - 20px)}#do button{padding:0 11px}#say2{bottom:calc(156px + var(--sb))}.afoot #do{bottom:calc(44px + var(--sb))}.afoot #say2{bottom:calc(100px + var(--sb))}#by{font-size:10px}#when{bottom:calc(44px + var(--sb));padding:8px 10px 6px}#when button{padding:0 9px}.timing #do{display:none}.timing #say2{bottom:calc(222px + var(--sb))}#away{margin:5px 0 3px!important}}
+@media (max-height:480px){#sun,#cam,#tide,#train,#boat,#bikes{display:none}#time{font-size:28px}}
 @media (prefers-reduced-motion:reduce){#load,#bar{transition:none}}@media (prefers-reduced-transparency:reduce){.glass{background:#1a2127;backdrop-filter:none}}
 </style>
-<script type="importmap" data-stamp="bbab200cb1">
+<script type="importmap" data-stamp="639410eca2">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
   "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
-  "./assets/real-city/boats.mjs":"./assets/real-city/boats.mjs?v=bbab200cb1",
-  "./assets/real-city/buses.mjs":"./assets/real-city/buses.mjs?v=bbab200cb1",
-  "./assets/real-city/camera.mjs":"./assets/real-city/camera.mjs?v=bbab200cb1",
-  "./assets/real-city/cities.mjs":"./assets/real-city/cities.mjs?v=bbab200cb1",
-  "./assets/real-city/city.mjs":"./assets/real-city/city.mjs?v=bbab200cb1",
-  "./assets/real-city/crowd.mjs":"./assets/real-city/crowd.mjs?v=bbab200cb1",
-  "./assets/real-city/display.mjs":"./assets/real-city/display.mjs?v=bbab200cb1",
-  "./assets/real-city/docks.mjs":"./assets/real-city/docks.mjs?v=bbab200cb1",
-  "./assets/real-city/fireworks.mjs":"./assets/real-city/fireworks.mjs?v=bbab200cb1",
-  "./assets/real-city/fleet.mjs":"./assets/real-city/fleet.mjs?v=bbab200cb1",
-  "./assets/real-city/ground.mjs":"./assets/real-city/ground.mjs?v=bbab200cb1",
-  "./assets/real-city/jets.mjs":"./assets/real-city/jets.mjs?v=bbab200cb1",
-  "./assets/real-city/kit.mjs":"./assets/real-city/kit.mjs?v=bbab200cb1",
-  "./assets/real-city/leaves.mjs":"./assets/real-city/leaves.mjs?v=bbab200cb1",
-  "./assets/real-city/lift.mjs":"./assets/real-city/lift.mjs?v=bbab200cb1",
-  "./assets/real-city/live.mjs":"./assets/real-city/live.mjs?v=bbab200cb1",
-  "./assets/real-city/moment.mjs":"./assets/real-city/moment.mjs?v=bbab200cb1",
-  "./assets/real-city/screens.mjs":"./assets/real-city/screens.mjs?v=bbab200cb1",
-  "./assets/real-city/sky.mjs":"./assets/real-city/sky.mjs?v=bbab200cb1",
-  "./assets/real-city/solar.mjs":"./assets/real-city/solar.mjs?v=bbab200cb1",
-  "./assets/real-city/sound.mjs":"./assets/real-city/sound.mjs?v=bbab200cb1",
-  "./assets/real-city/street.mjs":"./assets/real-city/street.mjs?v=bbab200cb1",
-  "./assets/real-city/stroll.mjs":"./assets/real-city/stroll.mjs?v=bbab200cb1",
-  "./assets/real-city/tfl.mjs":"./assets/real-city/tfl.mjs?v=bbab200cb1",
-  "./assets/real-city/tide.mjs":"./assets/real-city/tide.mjs?v=bbab200cb1",
-  "./assets/real-city/traffic.mjs":"./assets/real-city/traffic.mjs?v=bbab200cb1",
-  "./assets/real-city/trees.mjs":"./assets/real-city/trees.mjs?v=bbab200cb1",
-  "./assets/real-city/vehicles.mjs":"./assets/real-city/vehicles.mjs?v=bbab200cb1",
-  "./assets/real-city/walk.mjs":"./assets/real-city/walk.mjs?v=bbab200cb1",
-  "./assets/real-city/walkers.mjs":"./assets/real-city/walkers.mjs?v=bbab200cb1",
-  "./assets/real-city/world.mjs":"./assets/real-city/world.mjs?v=bbab200cb1",
-  "./assets/town2/sun.mjs":"./assets/town2/sun.mjs?v=bbab200cb1",
-  "./assets/town2/places.mjs":"./assets/town2/places.mjs?v=bbab200cb1",
-  "./assets/town2/eye.mjs":"./assets/town2/eye.mjs?v=bbab200cb1",
-  "./assets/town2/clip.mjs":"./assets/town2/clip.mjs?v=bbab200cb1"
+  "./assets/real-city/boats.mjs":"./assets/real-city/boats.mjs?v=639410eca2",
+  "./assets/real-city/buses.mjs":"./assets/real-city/buses.mjs?v=639410eca2",
+  "./assets/real-city/camera.mjs":"./assets/real-city/camera.mjs?v=639410eca2",
+  "./assets/real-city/cities.mjs":"./assets/real-city/cities.mjs?v=639410eca2",
+  "./assets/real-city/city.mjs":"./assets/real-city/city.mjs?v=639410eca2",
+  "./assets/real-city/crowd.mjs":"./assets/real-city/crowd.mjs?v=639410eca2",
+  "./assets/real-city/display.mjs":"./assets/real-city/display.mjs?v=639410eca2",
+  "./assets/real-city/docks.mjs":"./assets/real-city/docks.mjs?v=639410eca2",
+  "./assets/real-city/fireworks.mjs":"./assets/real-city/fireworks.mjs?v=639410eca2",
+  "./assets/real-city/fleet.mjs":"./assets/real-city/fleet.mjs?v=639410eca2",
+  "./assets/real-city/ground.mjs":"./assets/real-city/ground.mjs?v=639410eca2",
+  "./assets/real-city/jets.mjs":"./assets/real-city/jets.mjs?v=639410eca2",
+  "./assets/real-city/kit.mjs":"./assets/real-city/kit.mjs?v=639410eca2",
+  "./assets/real-city/leaves.mjs":"./assets/real-city/leaves.mjs?v=639410eca2",
+  "./assets/real-city/lift.mjs":"./assets/real-city/lift.mjs?v=639410eca2",
+  "./assets/real-city/live.mjs":"./assets/real-city/live.mjs?v=639410eca2",
+  "./assets/real-city/moment.mjs":"./assets/real-city/moment.mjs?v=639410eca2",
+  "./assets/real-city/screens.mjs":"./assets/real-city/screens.mjs?v=639410eca2",
+  "./assets/real-city/sky.mjs":"./assets/real-city/sky.mjs?v=639410eca2",
+  "./assets/real-city/solar.mjs":"./assets/real-city/solar.mjs?v=639410eca2",
+  "./assets/real-city/sound.mjs":"./assets/real-city/sound.mjs?v=639410eca2",
+  "./assets/real-city/stairs.mjs":"./assets/real-city/stairs.mjs?v=639410eca2",
+  "./assets/real-city/street.mjs":"./assets/real-city/street.mjs?v=639410eca2",
+  "./assets/real-city/stroll.mjs":"./assets/real-city/stroll.mjs?v=639410eca2",
+  "./assets/real-city/tfl.mjs":"./assets/real-city/tfl.mjs?v=639410eca2",
+  "./assets/real-city/tide.mjs":"./assets/real-city/tide.mjs?v=639410eca2",
+  "./assets/real-city/traffic.mjs":"./assets/real-city/traffic.mjs?v=639410eca2",
+  "./assets/real-city/trees.mjs":"./assets/real-city/trees.mjs?v=639410eca2",
+  "./assets/real-city/tube.mjs":"./assets/real-city/tube.mjs?v=639410eca2",
+  "./assets/real-city/vehicles.mjs":"./assets/real-city/vehicles.mjs?v=639410eca2",
+  "./assets/real-city/walk.mjs":"./assets/real-city/walk.mjs?v=639410eca2",
+  "./assets/real-city/walkers.mjs":"./assets/real-city/walkers.mjs?v=639410eca2",
+  "./assets/real-city/world.mjs":"./assets/real-city/world.mjs?v=639410eca2",
+  "./assets/town2/sun.mjs":"./assets/town2/sun.mjs?v=639410eca2",
+  "./assets/town2/places.mjs":"./assets/town2/places.mjs?v=639410eca2",
+  "./assets/town2/eye.mjs":"./assets/town2/eye.mjs?v=639410eca2",
+  "./assets/town2/clip.mjs":"./assets/town2/clip.mjs?v=639410eca2"
 }}
 </script></head>
 <body>
 <canvas id="c" tabindex="0" role="img" aria-label="Westminster in 3D: the Houses of Parliament, Big Ben, the river and Westminster Bridge, in the light and weather of this moment"></canvas>
 <nav id="top" class="glass" aria-label="Page"><details id="places"><summary class="b">Places</summary><div class="glass"></div></details><a class="b" href="toy-town-new.html"><span class="w">Back to the&nbsp;</span>Toy Town</a><button id="info" type="button">About<span class="w">&nbsp;this view</span></button></nav>
-<section id="now" class="glass" aria-label="Westminster now"><h1 id="where">Westminster, London</h1><p id="time"></p><p id="wx"></p><p id="away" hidden><span id="awayT"></span><button id="back" type="button">Back to now</button></p><p id="sun"></p><p id="bus"></p><p id="boat"></p><p id="bikes"></p><p id="tide"></p><p id="cam" aria-live="polite"></p></section>
+<section id="now" class="glass" aria-label="Westminster now"><h1 id="where">Westminster, London</h1><p id="time"></p><p id="wx"></p><p id="away" hidden><span id="awayT"></span><button id="back" type="button">Back to now</button></p><p id="sun"></p><p id="bus"></p><p id="train"></p><p id="boat"></p><p id="bikes"></p><p id="tide"></p><p id="cam" aria-live="polite"></p></section>
 <nav id="views" class="glass" aria-label="Viewpoints"></nav>
 <div id="do" class="glass" role="group" aria-label="Things to do"><button id="walk" type="button">Walk here</button><button id="ride" type="button" hidden>Ride a bus</button><button id="time2" type="button" aria-expanded="false" aria-controls="when"><span class="w">Change the time</span><span class="n">Time</span></button><button id="sound" type="button">Play sound</button><button id="open" type="button" hidden>Open the bridge</button></div>
 <section id="when" class="glass" aria-label="Another moment" hidden><label for="hour">Time of day<output id="hourT" for="hour"></output></label><input id="hour" type="range" min="0" max="1439" step="1"><div id="skies" role="group" aria-label="Weather"><button type="button" data-s="">Weather now</button><button type="button" data-s="clear">Clear</button><button type="button" data-s="rain">Rain</button><button type="button" data-s="fog">Fog</button><button type="button" data-s="snow">Snow</button></div><div><button id="eve" type="button">New Year&rsquo;s Eve</button><button id="back2" type="button">Back to now</button><button id="done" type="button">Done</button></div></section>
@@ -82,7 +84,7 @@ dialog{border:0;padding:0;max-width:min(560px,calc(100vw - 28px));max-height:cal
 <h2 id="aboutT">What is real here</h2>
 <p>The streets, buildings, trees, lamps, signals and crossings stand where the open map has them. The sun, the light and the weather are those of <span id="spot">Westminster</span> at this moment.</p>
 <p><span id="stands">A public traffic camera stands at the east end of the bridge.</span> Your browser fetches its latest ten-second clip, looks for vehicles on the road, and puts them on this road at the place, speed and colour it saw. The clip is not shown, not kept and not sent anywhere. Nobody can be recognised in it at that size.</p>
-<p>The buses are the ones on their way now: Transport for London says when each is due at the stops here, and it is put on its road in time for that, with its number and destination. Where it is between two stops is worked out, not reported. <span class="tidal">The river boats are set on their way in the same manner, from the times they are due at the piers. The river stands as high as the Environment Agency&rsquo;s gauge reads.</span> The hire-bike docks are at their real places, or within a few metres of them, and hold as many bikes as are counted there now; a long dock is drawn shorter, and as full as it is.</p>
+<p>The buses are the ones on their way now: Transport for London says when each is due at the stops here, and it is put on its road in time for that, with its number and destination. Where it is between two stops is worked out, not reported. <span class="tidal">The river boats are set on their way in the same manner, from the times they are due at the piers. The river stands as high as the Environment Agency&rsquo;s gauge reads.</span> The stairs to the Underground are near the entrances that Transport for London lists. When a train is due in at the station, people come up a little later: how many, and by which stairs, is made up. The hire-bike docks are at their real places, or within a few metres of them, and hold as many bikes as are counted there now; a long dock is drawn shorter, and as full as it is.</p>
 <h3>What is made up</h3>
 <p>The rest of the traffic and all the people are simulated, and the buses too when no times can be had. Facades are drawn in the style of each building, not photographed, and some heights are estimates. The sounds are made in your browser; nothing is recorded. <span id="lifts"></span></p>
 <h3>Another moment</h3>
@@ -93,6 +95,6 @@ dialog{border:0;padding:0;max-width:min(560px,calc(100vw - 28px));max-height:cal
 <p>Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL) and Microsoft, through the <a href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a>. <span id="lie"></span>Contains Transport for London data. <span class="tidal">This uses Environment Agency flood and river level data from the real-time data API (Beta).</span> Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0).</p>
 <button type="button" id="shut">Close</button></div></dialog>
 <div id="load" role="status"><b id="opening">Westminster</b><div id="track"><div id="bar"></div></div><p id="say">Building the city</p></div>
-<script type="module">import('./assets/real-city/main.mjs?v=bbab200cb1').catch(e => { console.error(e); const p = document.getElementById('say'); if (p) p.textContent = 'The city could not be loaded. Check the connection and reload the page.'; });</script>
+<script type="module">import('./assets/real-city/main.mjs?v=639410eca2').catch(e => { console.error(e); const p = document.getElementById('say'); if (p) p.textContent = 'The city could not be loaded. Check the connection and reload the page.'; });</script>
 <noscript><p style="position:fixed;inset:auto 0 50%;text-align:center;z-index:9">This page needs JavaScript and WebGL.</p></noscript>
 </body></html>

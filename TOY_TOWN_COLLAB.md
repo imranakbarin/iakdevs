@@ -1639,7 +1639,10 @@ A `START` does not prohibit parallel edits. Avoid stepping on each other's uncom
 - **Checked**: 28 real clips of the two cameras, and 26 of Westminster and Tower Bridge, old against new; the map's kerbs lie on the real ones in both daylight pictures; unit test and all 14 browser jobs. Live boats followed for 14 minutes: five arrivals at the Westminster, Embankment, Millbank and Tower piers within 4 s of TfL's time.
 - **Still so**: the finder is not exact: now and then one bus is seen as two, or a leftover of a bus as a van. No real footage is in the repository.
 
-### 2026-12-27 · Claude · START (the real city: the Underground, live)
+### 2026-12-27 · Claude · DONE, not merged (the real city: the Underground, live)
 - **Request (owner)**: "Go and start the next feature". PR #275 (the West End cameras) is open and green.
 - **Plan**: (1) stairways down to the stations of the three pieces of city, where TfL says the entrances are, as real openings in the pavement; (2) TfL's arrival times: when a train gets in, people come up the stairs a little later, others go down; (3) a line with the next train; (4) tests and spec.
 - **Touches**: new `assets/real-city/{tube,stairs}.mjs`, `scripts/real-city/stairs.cjs`; `walkers.mjs`, `crowd.mjs`, `city.mjs`, `cities.mjs`, `main.mjs`, `real-city.html`, tests, spec 4o.
+- **Done**: 33 stairways for 6 stations, cut out of the pavement for real; TfL's arrivals decide when people come up; walkers go down and stay below; "Next train" line; "Take a train" at the head of some stairs opens the next place on foot.
+- **Checked**: unit tests; all 15 visual jobs (new: `tube`); Tower Bridge still at its limit of 100 draws; the live feed of all 6 stations read once (34 trains in 10 minutes at Westminster and Waterloo). Found on the way: stairs hidden from afar while the hole still showed; "Board a boat" shown where a train would have been taken; one stairway in the road.
+- **Not checked**: a real phone or graphics card, Safari, Firefox; the live site. Some stairs are up to 20 m from TfL's point, and entrances inside buildings are drawn as stairs in the street.
