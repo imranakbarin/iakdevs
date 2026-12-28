@@ -18,19 +18,28 @@ const RoadTraffic=(()=>{
  function tick(dt,camera,cruise,enabled,hold=false){
   clock+=dt;transition+=dt;
   if(enabled!==enabledBefore){
-   cars=[];nextLead=clock;nextOncoming=clock+18;enabledBefore=enabled;
+   cars=[];nextLead=clock;nextOncoming=clock+2;enabledBefore=enabled;
    if(Math.abs(lane-.52)>.001)enter('inbound');else state='follow';
   }
   const hero=camera+heroOffset;
   if(enabled){
-   if(clock>=nextLead&&!cars.some(c=>!c.front)){
-    cars.push({id:++id,s:hero+240,v:cruise*.68,lane:.52,front:false,...appearance()});nextLead=clock+38;
+   if(clock>=nextLead&&cars.filter(c=>!c.front).length<3&&cars.every(c=>c.front||c.s<hero+420)){
+    cars.push({id:++id,s:hero+(cars.some(c=>!c.front)?720:240),v:cruise*.68,lane:.52,front:false,...appearance()});nextLead=clock+8+random()*4;
    }
-   if(clock>=nextOncoming&&state==='follow'&&!cars.some(c=>c.front)){
-    cars.push({id:++id,s:camera+950,v:-cruise*.82,lane:-.52,front:true,...appearance()});nextOncoming=clock+25;
+   if((hold||!cars.some(c=>!c.front&&c.s-hero<175))&&clock>=nextOncoming&&state==='follow'&&cars.filter(c=>c.front).length<3&&cars.every(c=>!c.front||c.s<camera+690)){
+    cars.push({id:++id,s:camera+950,v:-cruise*.82,lane:-.52,front:true,...appearance()});nextOncoming=clock+6+random()*6;
    }
   }
-  for(const car of cars){car.v=car.front?-cruise*(.77+(car.pace-.61)*.6):cruise*car.pace;car.s+=car.v*dt;}
+  for(const car of cars){car.v=car.front?-cruise*(.77+(car.pace-.61)*.6):cruise*car.pace;// A faster follower in either stream
+   // matches its predecessor before the gap falls below 175 metres.
+   for(const ahead of cars){
+    if(ahead===car)continue;
+    if(ahead.front!==car.front)continue;
+    const direction=car.front?-1:1;
+    const gap=(ahead.s-car.s)*direction;if(gap<=0)continue;
+    car.v=direction*Math.min(direction*car.v,Math.max(0,direction*ahead.v+(gap-175)*.65));
+   }
+   car.s+=car.v*dt;}
   cars=cars.filter(c=>c.s-camera>8);
   const lead=cars.find(c=>!c.front),gap=lead?lead.s-hero:Infinity;
   const laneDuration=clamp(60/Math.max(1,cruise),.45,1.8);
@@ -67,7 +76,7 @@ const RoadTraffic=(()=>{
  // flow: a speed the other traffic keeps even while the player slows below it (pulled over at a stop).
  function drive(dt,camera,cruise,enabled,motion,flow=0){
   if(dt<=0){advance(0,camera,cruise,enabled);return camera;}
-  if(cruise<=0){motion.x=0;motion.v=0;advance(0,camera,0,enabled);return camera;}
+  if(cruise<=0){motion.x=0;motion.v=0;advance(dt,camera,flow,enabled,flow>0);return camera;}
   const count=Math.max(1,Math.ceil(dt*120-1e-8)),delta=dt/count;
   for(let i=0;i<count;i++){
    SceneMotion.spring(motion,cruise/42*factor,delta,2.4);
