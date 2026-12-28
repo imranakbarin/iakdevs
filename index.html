@@ -58,7 +58,7 @@ input[type=range]{width:80px;accent-color:#E63B2E}
 .controls-open .bar select:not([hidden]){background:#203b30;color:#f4ead0;border-color:#e8ddbd55;min-height:36px}.bar input[type=range]{accent-color:#c8bd8a}
 .controls-open .bar #mode{order:0}.controls-open .bar #play{order:1}.controls-open .bar #settings{order:2;background:#ffffff14}.controls-open .bar select,.controls-open .bar button{border-color:#e8ddbd40;color:#f4ead0}
 .controls-open .bar #mode{flex:1 1 45%}
-@media(max-width:600px){.ui{padding:0}.bar,.zen-mode .bar{box-sizing:border-box;width:100%;max-width:none;border:0;border-radius:0;justify-content:space-between;gap:2px;padding:5px 8px;min-height:52px}.bar #mode{min-width:0;flex:1;padding:7px 6px;font-size:14px}.bar #play,.bar #settings,.bar #sound{font-size:13px;padding:7px 10px}.controls-open .bar{padding-bottom:14px;border-radius:0 0 14px 14px;justify-content:center;gap:8px}.controls-open .bar #mode{flex:1 1 40%}.controls-open .bar select{max-width:calc(50% - 12px);font-size:13px!important}.controls-open .bar label{flex-basis:45%;justify-content:center}.controls-open .bar input{width:86px}.controls-open .bar #settings{margin-left:auto}#trip-status{font-size:11px;bottom:14px!important;padding:6px 12px!important}.fab{margin:8px}}
+@media(max-width:600px){.ui{padding:0}.bar,.zen-mode .bar{box-sizing:border-box;width:100%;max-width:none;border:0;border-radius:0;justify-content:space-between;gap:2px;padding:5px 8px;min-height:52px}.bar #mode{min-width:0;flex:1;padding:7px 6px;font-size:14px}.bar #play,.bar #settings,.bar #sound{font-size:13px;padding:7px 10px}.controls-open .bar{padding-bottom:14px;border-radius:0 0 14px 14px;justify-content:center;gap:8px}.controls-open .bar #mode{flex:1 1 40%}.controls-open .bar select{max-width:calc(50% - 12px);font-size:13px!important}.controls-open .bar label{flex-basis:45%;justify-content:center}.controls-open .bar input{width:86px}.controls-open .bar #settings{margin-left:auto}#trip-status{font-size:11px;bottom:max(5px,env(safe-area-inset-bottom))!important;padding:4px 10px!important}.fab{margin:8px}}
 /* A quiet gallery for the living paintings; road and garden controls stay independent. */
 .art-mode .bar{background:rgba(246,239,224,.94);color:#302c25;border:1px solid #5c514d22;box-shadow:0 8px 30px #30251b14;border-radius:16px;gap:6px;flex-wrap:nowrap;width:auto;max-width:calc(100vw - 24px);padding:5px 7px}
 .art-mode .bar > :not(#mode):not(#play):not(#art-browse):not(#sound){display:none!important}
@@ -158,13 +158,13 @@ input[type=range]{width:80px;accent-color:#E63B2E}
   <button id="hide" aria-label="Hide controls" title="Hide controls (H)">Hide</button>
 </div><button id="show" class="fab" hidden aria-label="Show controls" title="Show controls (H)">☰</button></div>
 <div id="ui-toast" role="status" aria-live="polite"></div>
-<div id="trip-status" hidden role="status" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--panel);padding:8px 18px;border-radius:30px;white-space:nowrap;pointer-events:none"></div>
+<div id="trip-status" hidden role="status" style="position:fixed;bottom:max(5px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--panel);padding:4px 12px;font-size:12px;max-width:92vw;overflow:hidden;text-overflow:ellipsis;border-radius:30px;white-space:nowrap;pointer-events:none"></div>
 <div id="art-status" class="art-status" role="status" hidden></div>
 <aside id="art-caption" aria-label="Artwork description"><strong id="art-title">Living paintings</strong><span id="art-medium">A collection of moving worlds</span></aside>
 <dialog id="art-gallery" aria-labelledby="art-gallery-heading"><div class="art-gallery-head"><div><h2 id="art-gallery-heading">Choose artwork</h2></div><button id="art-close" aria-label="Close art gallery">Close</button></div><div id="art-presentation" role="group" aria-label="Artwork type"><button id="art-live" type="button" aria-pressed="true">Live art</button><button id="art-painted" type="button" aria-pressed="false">Paintings</button></div><div id="art-grid"></div></dialog>
 <script src="assets/living-art.js?v=3"></script>
 <script src="assets/scene-motion.js?v=2"></script>
-<script src="assets/road-traffic.js?v=5"></script>
+<script src="assets/road-traffic.js?v=6"></script>
 <script src="assets/world-atmosphere.js?v=2"></script>
 <script src="assets/zen-steel-gpu.js?v=2"></script>
 <script src="assets/zen-garden.js?v=13"></script>
@@ -172,7 +172,7 @@ input[type=range]{width:80px;accent-color:#E63B2E}
 <script src="assets/road-illustration.js?v=12"></script>
 <script src="assets/road-rural.js?v=4"></script>
 <script src="assets/road-vehicles.js?v=8"></script>
-<script src="assets/road-weather-light.js?v=3"></script>
+<script src="assets/road-weather-light.js?v=4"></script>
 <script src="assets/creature-mind.js?v=2"></script>
 <script src="assets/art-presence.js?v=1"></script>
 <script src="assets/art-ambience.js?v=1"></script>
@@ -181,7 +181,7 @@ input[type=range]{width:80px;accent-color:#E63B2E}
 <script src="assets/art-richer.js?v=6"></script>
 <script src="assets/home.js?v=3"></script>
 <script src="assets/road-journey.js?v=2"></script>
-<script src="assets/road-stops.js?v=1"></script>
+<script src="assets/road-stops.js?v=2"></script>
 <script src="assets/world-sound.js?v=4"></script>
 <script src="assets/kangra-world.js?v=5"></script>
 <script src="assets/art-depth.js?v=13"></script>
@@ -2036,6 +2036,7 @@ function roadSurface(c,w,h){
  strip(-.73,-.57,'rgba(13,26,31,.075)');strip(-.38,-.25,'rgba(13,26,31,.075)');strip(.25,.38,'rgba(13,26,31,.075)');strip(.57,.73,'rgba(13,26,31,.075)');
  // Wet asphalt picks up the sky gradually; narrow streaks follow its perspective.
  if(a.rain>.001){c.save();c.globalAlpha=a.rain*.24;const sheen=c.createLinearGradient(0,horizon,0,h);sheen.addColorStop(0,'#d6e6df');sheen.addColorStop(.55,'#829fa9');sheen.addColorStop(1,'#294c60');strip(-.88,.88,sheen);for(let i=0;i<24;i++){const d=38+((i*57-journey*42)%1368+1368)%1368,z=36/d-.025;if(z<=0||z>1)continue;c.strokeStyle='#c3d4d7';c.lineWidth=(1+z*3)*DPR;const center=rx(z)+hw(z)*Math.sin(i*4.3)*.72;c.beginPath();c.moveTo(center-hw(z)*.06,yy(z));c.lineTo(center+hw(z)*.06,yy(z));c.stroke();}c.restore();}
+ RoadWeather.surface(c,w,h,horizon,a,strip);
  // Sparse brushed asphalt detail moves in world distance.
  for(let i=0;i<120;i++){const r=mulberry32(seed+i*97),d=35+((i*11.7-journey*42)%1400+1400)%1400,z=36/d-.025;if(z<=0||z>1)continue;const lane=(r()-.5)*1.85;c.strokeStyle=i%2?'rgba(239,222,184,.11)':'rgba(10,29,34,.12)';c.lineWidth=(.4+z)*DPR;c.beginPath();c.moveTo(rx(z)+hw(z)*lane,yy(z));const z2=36/(d+1.5+r()*3)-.025;c.lineTo(rx(z2)+hw(z2)*lane,yy(z2));c.stroke();}
  // Markings are spaced in world distance, and grow as the camera approaches.
@@ -2058,7 +2059,7 @@ function roadForeground(c,w,h){
  vehicles.sort((a,b)=>a.z-b.z);
  for(const car of vehicles){if(car.gateway){RoadIllustration.structure(c,{rx,hw,yy},w,h,car,0);continue;}if(car.hero){const pose=RoadIllustration.carGround(c,{rx,hw,yy},heroZ,lane,heroSize*135,w,h);const rendered=w/h<.85?RoadIllustration.car3d(c,{rx,hw,yy},heroZ,lane):RoadIllustration.car(c,pose.x,pose.y,heroSize,pose);if(!rendered)drawTourCar(c,pose.x,pose.y-7*heroSize,heroSize,'#c65d43',false,0);}else RoadVehicles.draw(c,{rx,hw,yy},car);RoadWeather.lamps(c,{rx,hw,yy},car.hero?{z:heroZ,lane,front:false,hero:true}:car);}
 
- if(a.night>.001){c.globalAlpha=a.night*.38;c.fillStyle='#081a32';c.fillRect(0,0,w,h);c.globalAlpha=1;}
+ if(a.night>.001){c.globalAlpha=a.night*.22;c.fillStyle='#081a32';c.fillRect(0,0,w,h);c.globalAlpha=1;}
  if(a.sunset>.001){c.globalAlpha=a.sunset*.12;c.fillStyle='#d99666';c.fillRect(0,0,w,h);c.globalAlpha=1;}
  RoadWeather.precipitation(c,w,h,{rx,hw,yy},journey,SceneMotion.time,a,SceneMotion.wind);
  if(a.fog>.001){c.globalAlpha=a.fog;const fog=c.createLinearGradient(0,horizon*.6,0,h);fog.addColorStop(0,'rgba(228,235,227,.8)');fog.addColorStop(.6,'rgba(228,235,227,.2)');fog.addColorStop(1,'rgba(228,235,227,0)');c.fillStyle=fog;c.fillRect(0,0,w,h);c.globalAlpha=1;}
@@ -2086,12 +2087,12 @@ function renderPaintedPanorama(panorama){
  return true;
 }
 function roadProjection(j,w,h,horizon){
- const camera=j*42,route=s=>260*Math.sin(s/650)+135*Math.sin(s/1700);
- const slope=260/650*Math.cos(camera/650)+135/1700*Math.cos(camera/1700);
+ const camera=j*42,route=s=>260*Math.sin(s/650)+135*Math.sin(s/1700)+27*Math.sin(s/205);
+ const slope=260/650*Math.cos(camera/650)+135/1700*Math.cos(camera/1700)+27/205*Math.cos(camera/205);
  const origin=route(camera);
- const rx=z=>{const d=36/(z+.025);return w*.5+w*.65*(route(camera+d)-origin-d*slope)/d;};
+ const rx=z=>{const d=36/(z+.025);return w*(.5+.42*Math.tanh(1.65*(route(camera+d)-origin-d*slope)/d));};
  const hw=z=>w*.34*(z+.008);
- const yy=z=>horizon+(h-horizon)*z+h*.12*Math.sin(j*.05+z*3)*Math.max(0,z*(1-z));
+ const yy=z=>horizon+(h-horizon)*z+h*(.13*Math.sin(camera/270+z*2)+.055*Math.sin(camera/123+z))*Math.max(0,z*(1-z));
  return {rx,hw,yy};
 }
 
