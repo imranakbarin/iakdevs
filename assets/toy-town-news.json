@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-28T11:45:00.787Z",
+  "generated_at": "2026-12-28T22:36:46.289Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,20 +16,20 @@
   ],
   "stories": [
     {
-      "title": "Good News in History, December 28",
-      "url": "https://www.goodnewsnetwork.org/events061228/",
+      "title": "New Commercial CT Scanner Design Cuts Patient Radiation Exposure by 90%",
+      "url": "https://www.goodnewsnetwork.org/new-commercial-ct-scanner-design-cuts-patient-radiation-exposure-by-90/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-28T08:00:00.000Z"
+      "published_at": "2026-12-28T20:30:32.000Z"
     },
     {
-      "title": "APOD: 2026 December 28 – Moon Corona, Halo, and Arcs over Manitoba",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
+      "title": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+      "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-28T05:05:00.000Z"
+      "published_at": "2026-12-28T20:58:44.000Z"
     },
     {
       "title": "Rare The Hobbit book found in Oxfam sells for £5,200",
@@ -40,20 +40,20 @@
       "published_at": "2026-12-27T18:01:34.000Z"
     },
     {
-      "title": "The athlete who made history 11 seconds too late",
-      "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o?at_medium=RSS&at_campaign=rss",
+      "title": "Humphries shakes off slow start but Self, 17, bows out",
+      "url": "https://www.bbc.co.uk/sport/darts/articles/crwyywd0p0d7o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-28T11:14:28.000Z"
+      "published_at": "2026-12-28T21:43:39.000Z"
     },
     {
-      "title": "Indian courts have more than 50 million pending cases - can AI help?",
-      "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
+      "title": "Scientists turned fish cells into lasers",
+      "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
+      "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-28T00:20:31.000Z"
+      "published_at": "2026-12-28T19:35:02.000Z"
     },
     {
       "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
@@ -69,23 +69,23 @@
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-28T11:41:32.000Z"
+      "published_at": "2026-12-28T20:28:25.000Z"
     },
     {
-      "title": "Real-life Scenes of Love Actually: Families Reunite in Airport, Coming Home for Christmas",
-      "url": "https://www.goodnewsnetwork.org/real-life-scenes-of-love-actually-as-families-reunite-in-airport-home-for-christmas/",
+      "title": "Volunteering in America Surges to Highest Rate on Record According to Two-Year Study",
+      "url": "https://www.goodnewsnetwork.org/2025-saw-more-americans-than-ever-recorded-formally-volunteer-1-in-3/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-27T23:04:42.000Z"
+      "published_at": "2026-12-28T16:30:32.000Z"
     },
     {
-      "title": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
-      "url": "https://www.bbc.co.uk/news/videos/cmx22pryr93yo?at_medium=RSS&at_campaign=rss",
+      "title": "'Fireball' meteor shower to end the year and start 2027",
+      "url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-27T21:44:10.000Z"
+      "published_at": "2026-12-28T14:16:14.000Z"
     }
   ]
 }
