@@ -46,7 +46,7 @@ const RoadStops = (() => {
       if (d < 6 && tripDrive.x < .08) { stop.phase = 'parked'; stop.at = now(); show(); }
       return d <= .5 ? .002 : clamp(.05, Math.sqrt(d / BRAKE), 1);
     }
-    if (stop.phase === 'parked') { if (now() - stop.at > WAIT) go(); else return .002; }
+    if (stop.phase === 'parked') { if (now() - stop.at > WAIT) go(); else return 0; }
     return 1;
   }
   // How fast the trip is moving compared with its usual cruise: the place cycle and the leg clock wait while parked.
