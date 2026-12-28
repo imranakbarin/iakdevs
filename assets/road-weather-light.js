@@ -24,12 +24,37 @@ const RoadWeather=(()=>{
   g.save();g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(sprite,0,0,w,h);g.restore();
   return finish;
  }
+ // Use the downsampled sky and skyline, never the road itself, to avoid feedback.
+ function surface(c,w,h,horizon,a,strip){
+  const wet=a.rain+.12*a.sunset;
+  if(wet>.005&&source){
+   c.save();
+   strip(-.99,.99,'transparent');
+   c.clip();
+   c.globalAlpha=.17*wet;
+   c.translate(0,horizon);
+   c.scale(1,-1);
+   const rows=Math.floor(horizon/h*128/.75);
+   c.drawImage(env,0,0,256,rows,0,-(h-horizon),w,h-horizon);
+   c.restore();
+  }
+  if(a.snow>.005){
+   c.save();
+   c.globalAlpha=.62*a.snow;
+   for(const side of [-1,1]){
+    strip(side*.79,side*1.09,'#edf5fa');
+    strip(side*.40,side*.56,'#cfdee5');
+   }
+   strip(-.18,.18,'#d6e6ee');
+   c.restore();
+  }
+ }
  function precipitation(c,w,h,P,j,t,a,wind){
   c.save();c.lineCap='round';
   if(a.rain>.001){
    for(const p of particles){const d=p.depth,progress=((p.y+t*(.38+d*.7)*p.speed)%1.3)-.16,y=progress*h;
-    const x=p.x*w+Math.sin(t*.32+p.phase)*w*.018+wind*d*22,velocity=5+d*17,lean=(wind*.35-.16)*velocity+(x-w*.5)/w*d*4;
-    c.globalAlpha=a.rain*(.1+d*.25);c.strokeStyle=d>.7?'#dbe9e9':'#a9bdc7';c.lineWidth=(.45+d*.6)*Math.min(2,w/600+1);c.beginPath();c.moveTo(x,y);c.lineTo(x+lean,y+velocity);c.stroke();
+    const x=p.x*w+Math.sin(t*.32+p.phase)*w*.018+wind*d*22,velocity=(3+d*d*21)*Math.min(2,h/800),lean=(wind*.35-.16)*velocity+(x-w*.5)/w*d*4;
+    c.globalAlpha=a.rain*(.07+d*.21);c.strokeStyle=d>.7?'#dbe9e9':'#a9bdc7';c.lineWidth=(.45+d*.6)*Math.min(2,w/600+1);c.beginPath();c.moveTo(x,y);c.lineTo(x+lean,y+velocity);c.stroke();
    }
    // Impacts stay on the projected road surface and expand before fading.
    for(let i=0;i<18;i++){const p=particles[i],distance=38+((i*71+p.x*70-j*42)%1200+1200)%1200,z=36/distance-.025;if(z<.08||z>.96)continue;const phase=(t*(.65+p.speed*.4)+p.y)%1,x=P.rx(z)+P.hw(z)*(p.x-.5)*1.7,y=P.yy(z),r=(1+phase*6)*z;
@@ -59,5 +84,5 @@ const RoadWeather=(()=>{
   }c.restore();
  }
  function clouds(c,w,h,a,t){const strength=Math.min(1,a.rain*.82+a.snow*.65+a.fog*.25);if(strength<.001)return;c.save();c.globalAlpha=strength*(1-a.night*.4);const width=w*1.25,x=-(t*3%width);for(let k=-1;k<2;k++)c.drawImage(cloud,x+k*width,-h*.025,width,h*.32);c.restore();}
- return {capture,snap,lit,reflect,paintedCar,precipitation,lamps,beams,clouds};
+ return {surface,capture,snap,lit,reflect,paintedCar,precipitation,lamps,beams,clouds};
 })();
