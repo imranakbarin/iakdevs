@@ -9,7 +9,7 @@ A visit without a link opens **Today** (`assets/home.js`): a card per experience
 ## Modes
 
 - **World art** — endless living paintings: Gond, Warli, Madhubani, Kangra, Japanese, Chinese and Mexican folk-art inspired. Live art uses each tradition's procedural chunk grammar; Artworks → Painting uses the authored panoramas in `assets/art-*-living.webp` (see `assets/living-art-notes.md`).
-- **Road trip** — distance-based perspective road with weather, five environments, a touring car and at most one other vehicle. An animated drive, not a traffic simulator.
+- **Road trip** — distance-based perspective road with weather, five environments, a touring car and up to three traffic vehicles per direction. Traffic keeps moving during roadside stops. Run `node tests/road-streams.cjs` to check spacing, passing and parking.
 - **Zen garden** — raked-sand patterns over painted gardens.
 - **Cozy Worlds** — calming illustrated scenes.
 - **Pip Run** — a small original platformer you can play (`#pip-run`).
