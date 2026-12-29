@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T13:38:51.227Z",
+  "generated_at": "2026-12-29T21:16:25.382Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,20 +16,20 @@
   ],
   "stories": [
     {
-      "title": "Good News in History, December 29",
-      "url": "https://www.goodnewsnetwork.org/events061229/",
+      "title": "Man Seeks to Thank the Vietnamese Kids Who Mailed His Father Wartime Christmas Cards",
+      "url": "https://www.goodnewsnetwork.org/man-seeks-to-thank-the-vietnamese-kids-who-mailed-his-father-wartime-christmas-cards/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-29T08:00:00.000Z"
+      "published_at": "2026-12-29T19:32:17.000Z"
     },
     {
-      "title": "Wildlife shelter to honour farmer",
-      "url": "https://www.bbc.co.uk/news/articles/cm9q89g7j358o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
+      "title": "NASA Awards Program Analysis, Support Services Contract",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+      "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-29T08:11:52.000Z"
+      "published_at": "2026-12-29T21:05:59.000Z"
     },
     {
       "title": "Harry Potter series reaches 46.8m global viewers, Skydance says",
@@ -40,20 +40,20 @@
       "published_at": "2026-12-29T11:27:13.000Z"
     },
     {
-      "title": "England crumble to huge defeat in second Test",
-      "url": "https://www.bbc.co.uk/sport/cricket/articles/cq2dd4551l01o?at_medium=RSS&at_campaign=rss",
+      "title": "Van Gerwen suffers shock early exit against Joyce",
+      "url": "https://www.bbc.co.uk/sport/darts/articles/c9zrrnp8zl7yo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-29T13:15:53.000Z"
+      "published_at": "2026-12-29T21:04:49.000Z"
     },
     {
-      "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
-      "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
+      "title": "Politics overrules personal experience: partisanship and antidepressants",
+      "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
       "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-29T13:00:18.000Z"
+      "published_at": "2026-12-29T20:41:40.000Z"
     },
     {
       "title": "Discount retailer Poundstretcher on brink of administration",
@@ -61,31 +61,31 @@
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-29T13:21:02.000Z"
+      "published_at": "2026-12-29T16:18:28.000Z"
     },
     {
-      "title": "Hasina's failed return poses a dilemma for India",
-      "url": "https://www.dw.com/en/hasina-s-failed-return-poses-a-dilemma-for-india/a-80312937?maca=en-rss-en-world-4025-xml-mrss",
+      "title": "After sweeping victories, Serbia's Student List must now get to work",
+      "url": "https://www.dw.com/en/after-sweeping-victories-serbia-s-student-list-must-now-get-to-work/a-80317128?maca=en-rss-en-world-4025-xml-mrss",
       "source": "DW",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-29T12:24:00.000Z"
+      "published_at": "2026-12-29T20:04:00.000Z"
     },
     {
-      "title": "New Commercial CT Scanner Design Cuts Patient Radiation Exposure by 90%",
-      "url": "https://www.goodnewsnetwork.org/new-commercial-ct-scanner-design-cuts-patient-radiation-exposure-by-90/",
+      "title": "San Francisco Giants Outfielder Turns 2026 Hits Into Support for Children with Disabilities",
+      "url": "https://www.goodnewsnetwork.org/jung-hoo-lee-donation-children-purme-foundation/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-28T20:30:32.000Z"
+      "published_at": "2026-12-29T19:00:55.000Z"
     },
     {
-      "title": "APOD: 2026 December 29 – The Rings and Moons of Uranus",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-29-the-rings-and-moons-of-uranus/",
-      "source": "NASA",
+      "title": "Wildlife shelter to honour farmer",
+      "url": "https://www.bbc.co.uk/news/articles/cm9q89g7j358o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-29T05:05:00.000Z"
+      "published_at": "2026-12-29T08:11:52.000Z"
     }
   ]
 }
