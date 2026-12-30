@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T01:57:49.850Z",
+  "generated_at": "2026-12-30T09:27:38.216Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,6 +16,62 @@
   ],
   "stories": [
     {
+      "title": "Good News in History, December 30",
+      "url": "https://www.goodnewsnetwork.org/events061230/",
+      "source": "Good News Network",
+      "category": "Good news",
+      "tone": "light",
+      "published_at": "2026-12-30T08:00:00.000Z"
+    },
+    {
+      "title": "How raising cows taught city school kids about their food",
+      "url": "https://www.bbc.co.uk/news/videos/cm0ee191835lo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
+      "category": "Science",
+      "tone": "light",
+      "published_at": "2026-12-30T07:25:07.000Z"
+    },
+    {
+      "title": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
+      "url": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Culture",
+      "category": "Culture",
+      "tone": "light",
+      "published_at": "2026-12-30T07:09:20.000Z"
+    },
+    {
+      "title": "Rain denies New Zealand chance of victory against Australia",
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/cmdxxq322637o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport",
+      "category": "Sport",
+      "tone": "light",
+      "published_at": "2026-12-30T08:47:32.000Z"
+    },
+    {
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
+      "category": "Technology",
+      "tone": "light",
+      "published_at": "2026-12-30T03:43:45.000Z"
+    },
+    {
+      "title": "Young people have 'important part' in politics",
+      "url": "https://www.bbc.co.uk/news/articles/cw077zpv8kyko?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "category": "Business",
+      "tone": "light",
+      "published_at": "2026-12-30T06:38:21.000Z"
+    },
+    {
+      "title": "How has 20 years in the EU changed Bulgaria and Romania?",
+      "url": "https://www.dw.com/en/how-has-20-years-in-the-eu-changed-bulgaria-and-romania/a-80264754?maca=en-rss-en-world-4025-xml-mrss",
+      "source": "DW",
+      "category": "World",
+      "tone": "light",
+      "published_at": "2026-12-30T08:28:00.000Z"
+    },
+    {
       "title": "Man Seeks to Thank the Vietnamese Kids Who Mailed His Father Wartime Christmas Cards",
       "url": "https://www.goodnewsnetwork.org/man-seeks-to-thank-the-vietnamese-kids-who-mailed-his-father-wartime-christmas-cards/",
       "source": "Good News Network",
@@ -24,68 +80,12 @@
       "published_at": "2026-12-29T19:32:17.000Z"
     },
     {
-      "title": "NASA Awards Program Analysis, Support Services Contract",
-      "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+      "title": "APOD: 2026 December 30 – Geminids Above the Road to a New Year",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-29T21:05:59.000Z"
-    },
-    {
-      "title": "Harry Potter series reaches 46.8m global viewers, Skydance says",
-      "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Culture",
-      "category": "Culture",
-      "tone": "light",
-      "published_at": "2026-12-29T11:27:13.000Z"
-    },
-    {
-      "title": "Cross ends Greaves' dream run as Littler marches on",
-      "url": "https://www.bbc.co.uk/sport/darts/articles/c9zrrnp8zl7yo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport",
-      "category": "Sport",
-      "tone": "light",
-      "published_at": "2026-12-29T23:45:50.000Z"
-    },
-    {
-      "title": "Google says cutting-edge AI code stolen in Christmas hack",
-      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Technology",
-      "category": "Technology",
-      "tone": "light",
-      "published_at": "2026-12-30T01:21:01.000Z"
-    },
-    {
-      "title": "Discount retailer Poundstretcher on brink of administration",
-      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Business",
-      "category": "Business",
-      "tone": "light",
-      "published_at": "2026-12-29T16:18:28.000Z"
-    },
-    {
-      "title": "Cuba backlash puts distance between US and European allies",
-      "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "category": "World",
-      "tone": "light",
-      "published_at": "2026-12-30T01:33:11.000Z"
-    },
-    {
-      "title": "San Francisco Giants Outfielder Turns 2026 Hits Into Support for Children with Disabilities",
-      "url": "https://www.goodnewsnetwork.org/jung-hoo-lee-donation-children-purme-foundation/",
-      "source": "Good News Network",
-      "category": "Good news",
-      "tone": "light",
-      "published_at": "2026-12-29T19:00:55.000Z"
-    },
-    {
-      "title": "Wildlife shelter to honour farmer",
-      "url": "https://www.bbc.co.uk/news/articles/cm9q89g7j358o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
-      "category": "Science",
-      "tone": "light",
-      "published_at": "2026-12-29T08:11:52.000Z"
+      "published_at": "2026-12-30T05:05:00.000Z"
     }
   ]
 }
