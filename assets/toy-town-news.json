@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T21:16:25.382Z",
+  "generated_at": "2026-12-30T01:57:49.850Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -40,20 +40,20 @@
       "published_at": "2026-12-29T11:27:13.000Z"
     },
     {
-      "title": "Van Gerwen suffers shock early exit against Joyce",
+      "title": "Cross ends Greaves' dream run as Littler marches on",
       "url": "https://www.bbc.co.uk/sport/darts/articles/c9zrrnp8zl7yo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-29T21:04:49.000Z"
+      "published_at": "2026-12-29T23:45:50.000Z"
     },
     {
-      "title": "Politics overrules personal experience: partisanship and antidepressants",
-      "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
-      "source": "Ars Technica",
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-29T20:41:40.000Z"
+      "published_at": "2026-12-30T01:21:01.000Z"
     },
     {
       "title": "Discount retailer Poundstretcher on brink of administration",
@@ -64,12 +64,12 @@
       "published_at": "2026-12-29T16:18:28.000Z"
     },
     {
-      "title": "After sweeping victories, Serbia's Student List must now get to work",
-      "url": "https://www.dw.com/en/after-sweeping-victories-serbia-s-student-list-must-now-get-to-work/a-80317128?maca=en-rss-en-world-4025-xml-mrss",
-      "source": "DW",
+      "title": "Cuba backlash puts distance between US and European allies",
+      "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-29T20:04:00.000Z"
+      "published_at": "2026-12-30T01:33:11.000Z"
     },
     {
       "title": "San Francisco Giants Outfielder Turns 2026 Hits Into Support for Children with Disabilities",
