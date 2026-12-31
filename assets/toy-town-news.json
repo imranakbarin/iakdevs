@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T23:42:32.606Z",
+  "generated_at": "2026-12-31T06:40:18.392Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -24,12 +24,12 @@
       "published_at": "2026-12-30T20:00:07.000Z"
     },
     {
-      "title": "2026 NASA Engineering & Safety Center Honor Awards",
-      "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
-      "source": "NASA",
+      "title": "Astronaut wants to inspire more girls into space",
+      "url": "https://www.bbc.co.uk/news/articles/cmgllx2g7x9lo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-30T20:20:27.000Z"
+      "published_at": "2026-12-31T06:14:43.000Z"
     },
     {
       "title": "Susan Boyle: 'There's more to come - I want to sing the James Bond theme'",
@@ -37,15 +37,15 @@
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2026-12-30T23:00:43.000Z"
+      "published_at": "2026-12-31T06:03:37.000Z"
     },
     {
-      "title": "Picked ahead of Welbeck and Estevao - who is Chelsea teenager Ezenwata?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm755dweyy73o?at_medium=RSS&at_campaign=rss",
+      "title": "Who am I? Plus today's other quizzes",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwn77gzr7g45o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2026-12-30T23:21:24.000Z"
+      "published_at": "2026-12-31T06:29:03.000Z"
     },
     {
       "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
@@ -64,12 +64,12 @@
       "published_at": "2026-12-30T16:27:31.000Z"
     },
     {
-      "title": "The 'quiet' Indian films that made a mark in 2026",
-      "url": "https://www.bbc.co.uk/news/articles/c9vgg16xdmm1o?at_medium=RSS&at_campaign=rss",
+      "title": "Bishop says more than 30 Christians beheaded in Mozambique",
+      "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-30T23:17:53.000Z"
+      "published_at": "2026-12-31T01:16:09.000Z"
     },
     {
       "title": "Runner Prepares for 365th Charity Half Marathon on New Year’s Eve",
@@ -80,12 +80,12 @@
       "published_at": "2026-12-30T16:46:42.000Z"
     },
     {
-      "title": "Butterfly numbers booming in an 'unlikely spot'",
-      "url": "https://www.bbc.co.uk/news/articles/cmkgg8g8e720o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Science",
+      "title": "APOD: 2026 December 31 – A Year of Launches",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
+      "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2026-12-30T14:14:11.000Z"
+      "published_at": "2026-12-31T05:05:00.000Z"
     }
   ]
 }
