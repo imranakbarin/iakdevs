@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2027-01-01T11:18:25.802Z",
+  "generated_at": "2027-01-01T19:57:32.738Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -16,44 +16,44 @@
   ],
   "stories": [
     {
-      "title": "Good News in History, January 1",
-      "url": "https://www.goodnewsnetwork.org/events070101/",
+      "title": "These Little Balls of Fur and Fury Are Breeding in England for the First Time in a Century",
+      "url": "https://www.goodnewsnetwork.org/these-little-balls-of-fur-and-fury-are-breeding-in-england-for-the-first-time-in-a-century/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2027-01-01T08:00:00.000Z"
+      "published_at": "2027-01-01T19:30:23.000Z"
     },
     {
-      "title": "Trust hopes to return wild beavers to county in 2027",
-      "url": "https://www.bbc.co.uk/news/articles/c6pv9ex78xe3o?at_medium=RSS&at_campaign=rss",
+      "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+      "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2027-01-01T07:14:50.000Z"
+      "published_at": "2027-01-01T17:37:50.000Z"
     },
     {
-      "title": "Ian Charleson: Who was the man who inspired acclaimed new film Elsinore?",
-      "url": "https://www.bbc.co.uk/news/articles/cmrly355k56ko?at_medium=RSS&at_campaign=rss",
+      "title": "Lana Del Rey reveals release date for two new albums",
+      "url": "https://www.bbc.co.uk/news/articles/c86229g1n7deo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2027-01-01T09:22:34.000Z"
+      "published_at": "2027-01-01T11:19:42.000Z"
     },
     {
-      "title": "Ten storylines to follow in Irish motorsport in 2027",
-      "url": "https://www.bbc.co.uk/sport/motorsport/articles/cm8xxlqkpqp9o?at_medium=RSS&at_campaign=rss",
+      "title": "Swansea boss plans one beer to mark first home win",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cx244977l9e4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2027-01-01T11:12:23.000Z"
+      "published_at": "2027-01-01T19:05:32.000Z"
     },
     {
-      "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
-      "url": "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/",
+      "title": "Exotic quantum vortexes can be modeled with soap bubbles",
+      "url": "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/",
       "source": "Ars Technica",
       "category": "Technology",
       "tone": "light",
-      "published_at": "2026-12-31T13:00:55.000Z"
+      "published_at": "2027-01-01T19:01:50.000Z"
     },
     {
       "title": "Energy bills rise for millions as price cap jumps by 26%",
@@ -64,20 +64,20 @@
       "published_at": "2027-01-01T10:43:50.000Z"
     },
     {
-      "title": "Turkey: LGBTQ+ community under pressure expects worse in 2027",
-      "url": "https://www.dw.com/en/turkey-lgbtq-community-under-pressure-expects-worse-in-2027/a-80066324?maca=en-rss-en-world-4025-xml-mrss",
+      "title": "Europe's crucial elections: What to expect in 2027",
+      "url": "https://www.dw.com/en/europe-s-crucial-elections-what-to-expect-in-2027/a-80282488?maca=en-rss-en-world-4025-xml-mrss",
       "source": "DW",
       "category": "World",
       "tone": "light",
-      "published_at": "2027-01-01T06:00:00.000Z"
+      "published_at": "2027-01-01T16:14:00.000Z"
     },
     {
-      "title": "Private Landowners in South Africa’s ‘Flower Kingdom’ Volunteer Their Properties to Conservation",
-      "url": "https://www.goodnewsnetwork.org/private-landowners-in-south-africas-flower-kingdom-volunteer-their-properties-to-conservation/",
+      "title": "Evanescence Raises More Than $500,000 for Charity with its 2026 Tour",
+      "url": "https://www.goodnewsnetwork.org/evanescence-raises-500000-charity-2026-tour/",
       "source": "Good News Network",
       "category": "Good news",
       "tone": "light",
-      "published_at": "2026-12-31T16:30:19.000Z"
+      "published_at": "2027-01-01T17:30:40.000Z"
     },
     {
       "title": "APOD – 2027 January 1: An Atlas of the Southern Summer Sky",
