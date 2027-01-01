@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T21:54:50.053Z",
+  "generated_at": "2027-01-01T02:48:56.375Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -25,7 +25,7 @@
     },
     {
       "title": "BBC Inside Science",
-      "url": "https://www.bbc.co.uk/sounds/play/live:bbc_world_service_west_africa?at_medium=RSS&at_campaign=rss",
+      "url": "https://www.bbc.co.uk/sounds/play/w3ct978t?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
@@ -56,20 +56,20 @@
       "published_at": "2026-12-31T13:00:55.000Z"
     },
     {
-      "title": "Why has the US banned Chinese cars?",
-      "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+      "title": "Will I get the £100 energy payment and when will I receive it?",
+      "url": "https://www.bbc.co.uk/news/articles/c35yn8x748e9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Business",
       "category": "Business",
       "tone": "light",
-      "published_at": "2026-12-31T15:16:36.000Z"
+      "published_at": "2027-01-01T01:36:19.000Z"
     },
     {
-      "title": "'The toughest year for Cubans' - BBC reports from Havana",
-      "url": "https://www.bbc.co.uk/news/videos/crx22yjz8q5eo?at_medium=RSS&at_campaign=rss",
+      "title": "Fireworks, drones and bell tolling at new year celebrations across the world",
+      "url": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2026-12-31T21:09:02.000Z"
+      "published_at": "2026-12-31T22:01:34.000Z"
     },
     {
       "title": "Trees Are Absorbing 25% More Carbon Now Than a Century Ago, 100-year Analysis Shows",
