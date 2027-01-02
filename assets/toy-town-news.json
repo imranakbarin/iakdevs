@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2027-01-02T01:14:43.147Z",
+  "generated_at": "2027-01-02T07:51:46.809Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -24,28 +24,28 @@
       "published_at": "2027-01-01T19:30:23.000Z"
     },
     {
-      "title": "Kashmir's locals become lifeline for tourists stranded in snowfall",
-      "url": "https://www.bbc.co.uk/news/articles/c5x220xz21k4o?at_medium=RSS&at_campaign=rss",
+      "title": "Four new year wildlife walks in Lincolnshire",
+      "url": "https://www.bbc.co.uk/news/articles/cm36grrpd6l1o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2027-01-01T22:23:24.000Z"
+      "published_at": "2027-01-02T07:25:34.000Z"
     },
     {
-      "title": "Lana Del Rey reveals release date for two new albums",
-      "url": "https://www.bbc.co.uk/news/articles/c86229g1n7deo?at_medium=RSS&at_campaign=rss",
+      "title": "Traitors series 5 reviews: 'A delightfully chaotic start' but is novelty 'wearing off'?",
+      "url": "https://www.bbc.co.uk/news/articles/c90kk3nxrxl5o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Culture",
       "category": "Culture",
       "tone": "light",
-      "published_at": "2027-01-01T11:19:42.000Z"
+      "published_at": "2027-01-02T05:27:29.000Z"
     },
     {
-      "title": "Littler to face Humphries in huge semi-final clash",
-      "url": "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o?at_medium=RSS&at_campaign=rss",
+      "title": "Babysitters & nappy-changing owner - England captain's rugby return",
+      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/ck30gy7z12m9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2027-01-02T00:03:42.000Z"
+      "published_at": "2027-01-02T07:31:00.000Z"
     },
     {
       "title": "Exotic quantum vortexes can be modeled with soap bubbles",
@@ -64,12 +64,12 @@
       "published_at": "2027-01-01T10:43:50.000Z"
     },
     {
-      "title": "Europe's crucial elections: What to expect in 2027",
-      "url": "https://www.dw.com/en/europe-s-crucial-elections-what-to-expect-in-2027/a-80282488?maca=en-rss-en-world-4025-xml-mrss",
-      "source": "DW",
+      "title": "David Miliband says 2027 'shaping up to be year of living dangerously'",
+      "url": "https://www.bbc.co.uk/news/articles/cr8661pglw9go?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
       "category": "World",
       "tone": "light",
-      "published_at": "2027-01-01T16:14:00.000Z"
+      "published_at": "2027-01-02T06:01:22.000Z"
     },
     {
       "title": "Evanescence Raises More Than $500,000 for Charity with its 2026 Tour",
@@ -80,12 +80,12 @@
       "published_at": "2027-01-01T17:30:40.000Z"
     },
     {
-      "title": "APOD – 2027 January 1: An Atlas of the Southern Summer Sky",
-      "url": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
+      "title": "APOD: 2027 January 2 – Galaxies in Space",
+      "url": "https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/",
       "source": "NASA",
       "category": "Science",
       "tone": "light",
-      "published_at": "2027-01-01T05:05:00.000Z"
+      "published_at": "2027-01-02T05:05:00.000Z"
     }
   ]
 }
