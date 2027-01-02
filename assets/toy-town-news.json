@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2027-01-01T19:57:32.738Z",
+  "generated_at": "2027-01-02T01:14:43.147Z",
   "status": "ok",
   "successful_sources": [
     "BBC News",
@@ -24,12 +24,12 @@
       "published_at": "2027-01-01T19:30:23.000Z"
     },
     {
-      "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
-      "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+      "title": "Kashmir's locals become lifeline for tourists stranded in snowfall",
+      "url": "https://www.bbc.co.uk/news/articles/c5x220xz21k4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Science",
       "category": "Science",
       "tone": "light",
-      "published_at": "2027-01-01T17:37:50.000Z"
+      "published_at": "2027-01-01T22:23:24.000Z"
     },
     {
       "title": "Lana Del Rey reveals release date for two new albums",
@@ -40,12 +40,12 @@
       "published_at": "2027-01-01T11:19:42.000Z"
     },
     {
-      "title": "Swansea boss plans one beer to mark first home win",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cx244977l9e4o?at_medium=RSS&at_campaign=rss",
+      "title": "Littler to face Humphries in huge semi-final clash",
+      "url": "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Sport",
       "category": "Sport",
       "tone": "light",
-      "published_at": "2027-01-01T19:05:32.000Z"
+      "published_at": "2027-01-02T00:03:42.000Z"
     },
     {
       "title": "Exotic quantum vortexes can be modeled with soap bubbles",
